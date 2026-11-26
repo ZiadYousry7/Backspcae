@@ -10,10 +10,10 @@ import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 
 (String, Tone, IconData) stockStatusView(AppLocalizations l, StockStatus s) => switch (s) {
-      StockStatus.out => (l.stockOut, Tone.danger, Icons.remove_shopping_cart_outlined),
-      StockStatus.low => (l.stockLow, Tone.warning, Icons.trending_down),
-      StockStatus.ok => (l.stockOk, Tone.positive, Icons.check_circle_outline),
-      StockStatus.over => (l.stockOver, Tone.info, Icons.inventory),
+      StockStatus.out => (l.stockOut, Tone.danger, AppIcons.removeShoppingCartOutlined),
+      StockStatus.low => (l.stockLow, Tone.warning, AppIcons.trendingDown),
+      StockStatus.ok => (l.stockOk, Tone.positive, AppIcons.checkCircleOutline),
+      StockStatus.over => (l.stockOver, Tone.info, AppIcons.inventory),
     };
 
 (String, Tone) poStatusView(AppLocalizations l, PoStatus s) => switch (s) {
@@ -43,7 +43,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           actions: [
             IconButton(
               tooltip: l.purchaseAdvisor,
-              icon: const Icon(Icons.auto_awesome),
+              icon: const Icon(AppIcons.autoAwesome),
               onPressed: () => context.push('/advisor/purchase'),
             ),
           ],
@@ -51,7 +51,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => context.push('/product/new'),
-          icon: const Icon(Icons.add),
+          icon: const Icon(AppIcons.add),
           label: Text(l.addProduct),
         ),
         body: TabBarView(children: [_products(context), _purchasing(context)]),
@@ -72,13 +72,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
       Padding(
         padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space3, Tokens.space4, Tokens.space2),
         child: TextField(
-          decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.searchProducts),
+          decoration: InputDecoration(prefixIcon: const Icon(AppIcons.search), hintText: l.searchProducts),
           onChanged: (v) => setState(() => _query = v),
         ),
       ),
       Expanded(
         child: list.isEmpty
-            ? EmptyState(icon: Icons.inventory_2_outlined, title: l.noProducts)
+            ? EmptyState(icon: AppIcons.inventory2Outlined, title: l.noProducts)
             : ListView.separated(
                 padding: const EdgeInsets.only(bottom: 96),
                 itemCount: list.length,
@@ -93,6 +93,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                       : '';
                   return ListTile(
                     onTap: () => context.push('/product/${p.id}'),
+                    leading: IconBadge(AppIcons.package, color: st.$2.color(Theme.of(context).colorScheme)),
                     title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                     subtitle: Text('${p.sku} · ${f.qty(qty)} ${l.pcs}$cases'),
                     trailing: Column(
@@ -104,7 +105,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                         StatusChip(label: st.$1, tone: st.$2, icon: st.$3),
                       ],
                     ),
-                  );
+                  ).enter(i);
                 },
               ),
       ),
@@ -127,26 +128,26 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         child: Card(
           color: Theme.of(context).colorScheme.primaryContainer,
           child: ListTile(
-            leading: const Icon(Icons.auto_awesome),
+            leading: const Icon(AppIcons.autoAwesome),
             title: Text(l.purchaseAdvisor, style: const TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text(l.purchaseAdvisorDesc),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const Icon(AppIcons.chevronRight),
             onTap: () => context.push('/advisor/purchase'),
           ),
         ),
       ),
       ListTile(
-        leading: const Icon(Icons.local_shipping_outlined),
+        leading: const Icon(AppIcons.localShippingOutlined),
         title: Text(l.suppliers),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(AppIcons.chevronRight),
         onTap: () => context.push('/suppliers'),
       ),
       SectionHeader(l.purchaseOrders),
-      if (pos.isEmpty) EmptyState(icon: Icons.assignment_outlined, title: l.noPos),
+      if (pos.isEmpty) EmptyState(icon: AppIcons.assignmentOutlined, title: l.noPos),
       for (final po in pos)
         ListTile(
           onTap: () => context.push('/po/${po.id}'),
-          leading: Icon(po.fromAdvisor ? Icons.auto_awesome : Icons.assignment_outlined),
+          leading: Icon(po.fromAdvisor ? AppIcons.autoAwesome : AppIcons.assignmentOutlined),
           title: Text('${po.number} · ${ledger.suppliers[po.supplierId]?.name ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis),
           subtitle: Text(f.date(po.date)),
           trailing: Column(

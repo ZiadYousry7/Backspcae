@@ -35,7 +35,7 @@ class PoDetailScreen extends ConsumerWidget {
               Text(f.date(po.date)),
               if (po.fromAdvisor) ...[
                 const SizedBox(height: 6),
-                StatusChip(label: l.fromAdvisor, tone: Tone.info, icon: Icons.auto_awesome),
+                StatusChip(label: l.fromAdvisor, tone: Tone.info, icon: AppIcons.autoAwesome),
               ],
               const Divider(height: Tokens.space5),
               ValueRow(l.orderValue, f.money(po.orderValue), bold: true),
@@ -62,7 +62,7 @@ class PoDetailScreen extends ConsumerWidget {
           Text(l.poApproveHint, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: Tokens.space2),
           FilledButton.icon(
-            icon: const Icon(Icons.verified_outlined),
+            icon: const Icon(AppIcons.verifiedOutlined),
             label: Text(l.approve),
             onPressed: () => runPosting(context, ref, (lg) => lg.approvePurchaseOrder(po.id), success: l.msgSaved),
           ),
@@ -71,7 +71,7 @@ class PoDetailScreen extends ConsumerWidget {
           Text(l.receiveHint, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: Tokens.space2),
           FilledButton.icon(
-            icon: const Icon(Icons.move_to_inbox_outlined),
+            icon: const Icon(AppIcons.moveToInboxOutlined),
             label: Text(l.receiveGoods),
             onPressed: () => runPosting(context, ref, (lg) => lg.receivePurchaseOrder(po.id, date: ref.read(clockProvider)()),
                 success: l.msgSaved),
@@ -86,7 +86,7 @@ class PoDetailScreen extends ConsumerWidget {
         ],
         if (po.status == PoStatus.received && po.payable > Decimal.zero)
           FilledButton.icon(
-            icon: const Icon(Icons.payments_outlined),
+            icon: const Icon(AppIcons.paymentsOutlined),
             label: Text(l.paySupplier),
             onPressed: () => _pay(context, ref, po),
           ),

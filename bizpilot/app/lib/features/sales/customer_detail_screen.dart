@@ -28,7 +28,7 @@ class CustomerDetailScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(c.name)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/sale/new?customer=${c.id}'),
-        icon: const Icon(Icons.add_shopping_cart),
+        icon: const Icon(AppIcons.addShoppingCart),
         label: Text(l.newSale),
       ),
       body: ListView(padding: const EdgeInsets.all(Tokens.space4), children: [
@@ -43,7 +43,7 @@ class CustomerDetailScreen extends ConsumerWidget {
               if (balance > Decimal.zero) ...[
                 const SizedBox(height: Tokens.space3),
                 FilledButton.icon(
-                  icon: const Icon(Icons.payments_outlined),
+                  icon: const Icon(AppIcons.paymentsOutlined),
                   label: Text(l.recordPayment),
                   onPressed: () => showPaymentSheet(context, ref, customerId: c.id, openBalance: balance),
                 ),

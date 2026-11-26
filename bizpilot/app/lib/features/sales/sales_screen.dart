@@ -31,7 +31,7 @@ class _SalesScreenState extends ConsumerState<SalesScreen> {
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => context.push('/sale/new'),
-          icon: const Icon(Icons.add),
+          icon: const Icon(AppIcons.add),
           label: Text(l.newSale),
         ),
         body: TabBarView(children: [_invoices(context), const _CustomersList()]),
@@ -77,7 +77,7 @@ class _SalesScreenState extends ConsumerState<SalesScreen> {
       ),
       Expanded(
         child: list.isEmpty
-            ? EmptyState(icon: Icons.receipt_long_outlined, title: l.noInvoices, message: l.noInvoicesHint)
+            ? EmptyState(icon: AppIcons.receiptLongOutlined, title: l.noInvoices, message: l.noInvoicesHint)
             : ListView.separated(
                 padding: const EdgeInsets.only(bottom: 96),
                 itemCount: list.length,
@@ -91,6 +91,7 @@ class _SalesScreenState extends ConsumerState<SalesScreen> {
                       : inv.total;
                   return ListTile(
                     onTap: () => context.push('/invoice/${inv.id}'),
+                    leading: IconBadge(st.$3, color: st.$2.color(Theme.of(context).colorScheme)),
                     title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
                     subtitle: Text('${inv.number ?? l.draftInvoice} · ${f.date(inv.date)}'),
                     trailing: Column(
@@ -102,7 +103,7 @@ class _SalesScreenState extends ConsumerState<SalesScreen> {
                         StatusChip(label: st.$1, tone: st.$2, icon: st.$3),
                       ],
                     ),
-                  );
+                  ).enter(i);
                 },
               ),
       ),
@@ -127,14 +128,14 @@ class _CustomersList extends ConsumerWidget {
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton.icon(
             onPressed: () => _addCustomer(context, ref),
-            icon: const Icon(Icons.person_add_alt),
+            icon: const Icon(AppIcons.personAddAlt),
             label: Text(l.addCustomer),
           ),
         ),
       ),
       Expanded(
         child: customers.isEmpty
-            ? EmptyState(icon: Icons.people_outline, title: l.noCustomers)
+            ? EmptyState(icon: AppIcons.peopleOutline, title: l.noCustomers)
             : ListView.separated(
                 padding: const EdgeInsets.only(bottom: 96),
                 itemCount: customers.length,
@@ -144,7 +145,11 @@ class _CustomersList extends ConsumerWidget {
                   final bal = ledger.customerBalance(c.id);
                   final overdue = ledger.openInvoicesFor(c.id).any((inv) => inv.isOverdue(DateTime.now()));
                   return ListTile(
-                    leading: CircleAvatar(child: Text(c.name.characters.first)),
+                    leading: CircleAvatar(
+                      backgroundColor: [Tokens.teal, Tokens.sky, Tokens.gold, Tokens.positive][i % 4].withValues(alpha: 0.15),
+                      child: Text(c.name.characters.first,
+                          style: TextStyle(color: [Tokens.teal, Tokens.sky, Tokens.gold, Tokens.positive][i % 4], fontWeight: FontWeight.w800)),
+                    ),
                     title: Text(c.name),
                     subtitle: Text(c.phone),
                     trailing: Column(
@@ -152,11 +157,11 @@ class _CustomersList extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(f.money(bal), style: const TextStyle(fontWeight: FontWeight.w700)),
-                        if (overdue) StatusChip(label: l.statusOverdue, tone: Tone.danger, icon: Icons.warning_amber_rounded),
+                        if (overdue) StatusChip(label: l.statusOverdue, tone: Tone.danger, icon: AppIcons.warningAmberRounded),
                       ],
                     ),
                     onTap: () => context.push('/customer/${c.id}'),
-                  );
+                  ).enter(i);
                 },
               ),
       ),

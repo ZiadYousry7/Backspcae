@@ -41,7 +41,7 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
       body: ListView(padding: const EdgeInsets.all(Tokens.space4), children: [
         DropdownButtonFormField<String?>(
           initialValue: _customerId,
-          decoration: InputDecoration(labelText: l.customer, prefixIcon: const Icon(Icons.person_outline)),
+          decoration: InputDecoration(labelText: l.customer, prefixIcon: const Icon(AppIcons.personOutline)),
           items: [
             DropdownMenuItem<String?>(value: null, child: Text(l.walkIn)),
             for (final c in ledger.customers.values) DropdownMenuItem<String?>(value: c.id, child: Text(c.name)),
@@ -56,7 +56,7 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(Tokens.space5),
                 child: Column(children: [
-                  const Icon(Icons.add_shopping_cart, size: 32),
+                  const Icon(AppIcons.addShoppingCart, size: 32),
                   const SizedBox(height: Tokens.space2),
                   Text(l.addItem),
                 ]),
@@ -76,7 +76,7 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
                         style: const TextStyle(fontWeight: FontWeight.w600)),
                     IconButton(
                       tooltip: l.cancel,
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(AppIcons.close),
                       onPressed: () => setState(() => _lines.removeAt(i)),
                     ),
                   ]),
@@ -208,7 +208,7 @@ class _AddLineSheetState extends ConsumerState<_AddLineSheet> {
             padding: const EdgeInsets.symmetric(horizontal: Tokens.space4),
             child: TextField(
               autofocus: false,
-              decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.searchProducts),
+              decoration: InputDecoration(prefixIcon: const Icon(AppIcons.search), hintText: l.searchProducts),
               onChanged: (v) => setState(() => _query = v),
             ),
           ),

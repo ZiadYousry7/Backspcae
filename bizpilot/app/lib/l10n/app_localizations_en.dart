@@ -1038,4 +1038,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pending => 'Pending';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get goodAfternoon => 'Good afternoon';
+
+  @override
+  String get goodEvening => 'Good evening';
+
+  @override
+  String get insightHeadline => 'Today\'s recommendation';
+
+  @override
+  String insightOrder(int count, String amount) {
+    return '$count items need ordering · $amount suggested';
+  }
+
+  @override
+  String get insightAllGood => 'Stock is healthy. Nothing to order today.';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get target => 'Target';
+
+  @override
+  String get featureSales => 'Sales, stock and customers in one place';
+
+  @override
+  String get featureCash => 'Live profit, cash and who owes you';
+
+  @override
+  String get featureAi => 'A smart partner that tells you what to buy';
 }

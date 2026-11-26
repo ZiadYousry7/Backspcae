@@ -26,8 +26,11 @@ class Fmt {
   String decimal(Decimal v, {int decimals = 2}) => number(v.toDouble(), decimals: decimals);
 
   /// Money with currency label, e.g. "EGP 12,345.50" / "12,345.50 ج.م".
-  String money(Decimal v, {bool compact = false, bool cents = true}) {
-    final value = v.toDouble();
+  String money(Decimal v, {bool compact = false, bool cents = true}) =>
+      moneyOf(v.toDouble(), compact: compact, cents: cents);
+
+  /// Same as [money] for animated (double) values.
+  String moneyOf(double value, {bool compact = false, bool cents = true}) {
     String n;
     if (compact && value.abs() >= 10000) {
       n = NumberFormat.compact(locale: _numLocale).format(value);

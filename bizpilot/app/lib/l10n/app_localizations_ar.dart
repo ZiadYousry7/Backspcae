@@ -1034,4 +1034,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pending => 'معلّق';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get goodAfternoon => 'مساء الخير';
+
+  @override
+  String get goodEvening => 'مساء الخير';
+
+  @override
+  String get insightHeadline => 'توصية اليوم';
+
+  @override
+  String insightOrder(int count, String amount) {
+    return '$count أصناف تحتاج طلب · $amount مقترح';
+  }
+
+  @override
+  String get insightAllGood => 'المخزون سليم. لا يلزم طلب شيء اليوم.';
+
+  @override
+  String get review => 'راجِع';
+
+  @override
+  String get target => 'المستهدف';
+
+  @override
+  String get featureSales => 'المبيعات والمخزون والعملاء في مكان واحد';
+
+  @override
+  String get featureCash => 'الربح والنقدية والمستحقات لحظة بلحظة';
+
+  @override
+  String get featureAi => 'شريك ذكي يقولك تشتري إيه وإمتى';
 }

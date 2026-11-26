@@ -28,7 +28,7 @@ class FinanceScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.navFinance)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/expense/new'),
-        icon: const Icon(Icons.add),
+        icon: const Icon(AppIcons.add),
         label: Text(l.recordExpense),
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(Tokens.space4, 0, Tokens.space4, 96), children: [
@@ -85,8 +85,8 @@ class FinanceScreen extends ConsumerWidget {
                   bold: true, tone: k.operatingProfit < Decimal.zero ? Tone.danger : Tone.positive),
               const SizedBox(height: Tokens.space2),
               Wrap(spacing: Tokens.space2, runSpacing: 4, children: [
-                if (!k.costDataComplete) StatusChip(label: l.partialCostData, tone: Tone.warning, icon: Icons.info_outline),
-                StatusChip(label: l.basedOnRecordedExpenses, tone: Tone.info, icon: Icons.info_outline),
+                if (!k.costDataComplete) StatusChip(label: l.partialCostData, tone: Tone.warning, icon: AppIcons.infoOutline),
+                StatusChip(label: l.basedOnRecordedExpenses, tone: Tone.info, icon: AppIcons.infoOutline),
               ]),
               const SizedBox(height: Tokens.space2),
               ValueRow(l.collections, f.money(k.collections)),
@@ -137,7 +137,7 @@ class FinanceScreen extends ConsumerWidget {
                   for (final e in recentExpenses.take(20))
                     ListTile(
                       dense: true,
-                      leading: const Icon(Icons.receipt_outlined),
+                      leading: const Icon(AppIcons.receiptOutlined),
                       title: Text(expenseCategoryLabel(l, e.category)),
                       subtitle: Text([f.date(e.date), if (e.note.isNotEmpty) e.note].join(' · ')),
                       trailing: Text(f.money(e.amount), style: const TextStyle(fontWeight: FontWeight.w600)),

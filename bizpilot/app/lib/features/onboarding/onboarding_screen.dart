@@ -1,3 +1,4 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,82 +30,92 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l = context.l10n;
     final settings = ref.watch(settingsProvider);
     final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
+    const white70 = Color(0xB3FFFFFF);
+    final features = [
+      (AppIcons.receiptFill, l.featureSales, Tokens.tealLight),
+      (AppIcons.chartLineUp, l.featureCash, Tokens.gold),
+      (AppIcons.autoAwesome, l.featureAi, const Color(0xFF9CC2FF)),
+    ];
+
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: ListView(padding: const EdgeInsets.all(Tokens.space5), children: [
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'en', label: Text('English')),
-                    ButtonSegment(value: 'ar', label: Text('العربية')),
-                  ],
-                  selected: {settings.locale.languageCode},
-                  onSelectionChanged: (s) => ref.read(settingsProvider.notifier).setLocale(Locale(s.first)),
-                ),
-              ),
-              const SizedBox(height: Tokens.space6),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(color: Tokens.navy, borderRadius: BorderRadius.circular(18)),
-                  child: const Icon(Icons.explore_outlined, color: Colors.white, size: 36),
-                ),
-              ),
-              const SizedBox(height: Tokens.space4),
-              Text(l.welcomeTitle, style: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-              const SizedBox(height: Tokens.space2),
-              Text(l.tagline, style: t.titleMedium?.copyWith(color: cs.primary, fontWeight: FontWeight.w600)),
-              const SizedBox(height: Tokens.space3),
-              Text(l.welcomeBody, style: t.bodyLarge?.copyWith(color: cs.onSurfaceVariant)),
-              const SizedBox(height: Tokens.space6),
-              if (!_setup) ...[
-                FilledButton.icon(
-                  icon: const Icon(Icons.storefront_outlined),
-                  label: Text(l.exploreDemo),
-                  onPressed: () => ref.read(ledgerProvider.notifier).loadDemo(arabic: settings.isArabic),
-                ),
+      backgroundColor: Tokens.navy,
+      body: AuroraBackground(
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 6, bottom: Tokens.space4),
-                  child: Text(l.exploreDemoHint, textAlign: TextAlign.center, style: t.bodySmall),
+                  padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space3, Tokens.space4, 0),
+                  child: Row(children: [
+                    const BrandMark(size: 34),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(l.appName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18)),
+                    ),
+                    const SizedBox(width: Tokens.space2),
+                    _LanguageSwitch(
+                      code: settings.locale.languageCode,
+                      onChanged: (c) => ref.read(settingsProvider.notifier).setLocale(Locale(c)),
+                    ),
+                  ]),
+                ).animate().fadeIn(duration: Tokens.medium),
+                Expanded(
+                  child: ListView(padding: const EdgeInsets.all(Tokens.space5), children: [
+                    const SizedBox(height: Tokens.space4),
+                    const Center(child: BrandMark(size: 96, glow: true))
+                        .animate()
+                        .scale(begin: const Offset(0.4, 0.4), duration: 900.ms, curve: Curves.elasticOut)
+                        .fadeIn(duration: Tokens.medium)
+                        .then()
+                        .shimmer(duration: 1400.ms, color: Colors.white.withValues(alpha: 0.5)),
+                    const SizedBox(height: Tokens.space5),
+                    Text(l.tagline,
+                            textAlign: TextAlign.center,
+                            style: t.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.25))
+                        .animate()
+                        .fadeIn(delay: 250.ms, duration: Tokens.slow)
+                        .slideY(begin: 0.3, end: 0, curve: Curves.easeOutCubic),
+                    const SizedBox(height: Tokens.space3),
+                    Text(l.welcomeBody, textAlign: TextAlign.center, style: t.bodyLarge?.copyWith(color: white70, height: 1.5))
+                        .animate()
+                        .fadeIn(delay: 400.ms, duration: Tokens.slow),
+                    const SizedBox(height: Tokens.space5),
+                    for (var i = 0; i < features.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Tokens.space3),
+                        child: Container(
+                          padding: const EdgeInsets.all(Tokens.space3),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                          ),
+                          child: Row(children: [
+                            IconBadge(features[i].$1, color: features[i].$3, size: 44, onDark: true),
+                            const SizedBox(width: Tokens.space3),
+                            Expanded(
+                              child: Text(features[i].$2,
+                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 15)),
+                            ),
+                          ]),
+                        ),
+                      )
+                          .animate()
+                          .fadeIn(delay: (550 + i * 140).ms, duration: Tokens.medium)
+                          .slideX(begin: 0.15, end: 0, curve: Curves.easeOutCubic),
+                  ]),
                 ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.add_business_outlined),
-                  label: Text(l.setupMyBusiness),
-                  onPressed: () => setState(() => _setup = true),
-                ),
-              ] else ...[
-                TextField(controller: _name, decoration: InputDecoration(labelText: l.businessName)),
-                const SizedBox(height: Tokens.space3),
-                DropdownButtonFormField<BusinessType>(
-                  initialValue: _type,
-                  decoration: InputDecoration(labelText: l.businessType),
-                  items: [
-                    DropdownMenuItem(value: BusinessType.distribution, child: Text(l.typeDistribution)),
-                    DropdownMenuItem(value: BusinessType.retail, child: Text(l.typeRetail)),
-                    DropdownMenuItem(value: BusinessType.brand, child: Text(l.typeBrand)),
-                    DropdownMenuItem(value: BusinessType.services, child: Text(l.typeServices)),
-                  ],
-                  onChanged: (v) => setState(() => _type = v ?? _type),
-                ),
-                const SizedBox(height: Tokens.space3),
-                DropdownButtonFormField<String>(
-                  initialValue: _currency,
-                  decoration: InputDecoration(labelText: l.currency),
-                  items: const ['EGP', 'SAR', 'AED', 'USD', 'EUR']
-                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
-                      .toList(),
-                  onChanged: (v) => setState(() => _currency = v ?? _currency),
-                ),
-                const SizedBox(height: Tokens.space4),
-                FilledButton(
-                  onPressed: () {
+                _BottomPanel(
+                  setup: _setup,
+                  onExplore: () => ref.read(ledgerProvider.notifier).loadDemo(arabic: settings.isArabic),
+                  onSetup: () => setState(() => _setup = true),
+                  onCancel: () => setState(() => _setup = false),
+                  form: _form(context),
+                  onCreate: () {
                     if (_name.text.trim().isEmpty) {
                       showMessage(context, l.errNameRequired, error: true);
                       return;
@@ -112,20 +123,155 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ref.read(ledgerProvider.notifier).createBusiness(
                         name: _name.text.trim(), type: _type, currency: _currency, arabic: settings.isArabic);
                   },
-                  child: Text(l.createBusiness),
-                ),
-                TextButton(onPressed: () => setState(() => _setup = false), child: Text(l.cancel)),
-                Text(l.localModeNote, textAlign: TextAlign.center, style: t.bodySmall),
-              ],
-              const SizedBox(height: Tokens.space6),
-              Row(children: [
-                Icon(Icons.info_outline, size: 16, color: cs.onSurfaceVariant),
-                const SizedBox(width: 6),
-                Expanded(child: Text(l.disclaimerManagement, style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant))),
+                ).animate().fadeIn(delay: 700.ms, duration: Tokens.medium).slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
               ]),
-            ]),
+            ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _form(BuildContext context) {
+    final l = context.l10n;
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      TextField(
+        controller: _name,
+        decoration: InputDecoration(labelText: l.businessName, prefixIcon: const Icon(AppIcons.storefrontOutlined)),
+      ),
+      const SizedBox(height: Tokens.space3),
+      Row(children: [
+        Expanded(
+          flex: 3,
+          child: DropdownButtonFormField<BusinessType>(
+            initialValue: _type,
+            isExpanded: true,
+            decoration: InputDecoration(labelText: l.businessType),
+            items: [
+              DropdownMenuItem(value: BusinessType.distribution, child: Text(l.typeDistribution, overflow: TextOverflow.ellipsis)),
+              DropdownMenuItem(value: BusinessType.retail, child: Text(l.typeRetail)),
+              DropdownMenuItem(value: BusinessType.brand, child: Text(l.typeBrand, overflow: TextOverflow.ellipsis)),
+              DropdownMenuItem(value: BusinessType.services, child: Text(l.typeServices)),
+            ],
+            onChanged: (v) => setState(() => _type = v ?? _type),
+          ),
+        ),
+        const SizedBox(width: Tokens.space3),
+        Expanded(
+          flex: 2,
+          child: DropdownButtonFormField<String>(
+            initialValue: _currency,
+            decoration: InputDecoration(labelText: l.currency),
+            items: const ['EGP', 'SAR', 'AED', 'USD', 'EUR'].map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+            onChanged: (v) => setState(() => _currency = v ?? _currency),
+          ),
+        ),
+      ]),
+    ]);
+  }
+}
+
+class _LanguageSwitch extends StatelessWidget {
+  const _LanguageSwitch({required this.code, required this.onChanged});
+  final String code;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget seg(String c, String label) {
+      final on = c == code;
+      return Pressable(
+        onTap: () => onChanged(c),
+        child: AnimatedContainer(
+          duration: Tokens.medium,
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(color: on ? Colors.white : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+          child: Text(label,
+              style: TextStyle(color: on ? Tokens.navy : Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(19),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [seg('en', 'English'), seg('ar', 'العربية')]),
+    );
+  }
+}
+
+class _BottomPanel extends StatelessWidget {
+  const _BottomPanel({
+    required this.setup,
+    required this.onExplore,
+    required this.onSetup,
+    required this.onCancel,
+    required this.onCreate,
+    required this.form,
+  });
+  final bool setup;
+  final VoidCallback onExplore, onSetup, onCancel, onCreate;
+  final Widget form;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(Tokens.space5, Tokens.space5, Tokens.space5, Tokens.space4),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 30, offset: const Offset(0, -6))],
+      ),
+      child: AnimatedSize(
+        duration: Tokens.medium,
+        curve: Curves.easeOutCubic,
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (!setup) ...[
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: Tokens.heroGradient,
+                borderRadius: BorderRadius.circular(Tokens.radiusSmall),
+                boxShadow: [BoxShadow(color: Tokens.navy.withValues(alpha: 0.35), blurRadius: 16, offset: const Offset(0, 8))],
+              ),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: Colors.transparent, shadowColor: Colors.transparent),
+                icon: const Icon(AppIcons.storefrontOutlined, color: Colors.white),
+                label: Text(l.exploreDemo, style: const TextStyle(color: Colors.white)),
+                onPressed: onExplore,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: Tokens.space3),
+              child: Text(l.exploreDemoHint, textAlign: TextAlign.center, style: t.bodySmall),
+            ),
+            OutlinedButton.icon(
+              icon: const Icon(AppIcons.addBusinessOutlined),
+              label: Text(l.setupMyBusiness),
+              onPressed: onSetup,
+            ),
+          ] else ...[
+            form,
+            const SizedBox(height: Tokens.space4),
+            FilledButton(onPressed: onCreate, child: Text(l.createBusiness)),
+            TextButton(onPressed: onCancel, child: Text(l.cancel)),
+            Text(l.localModeNote, textAlign: TextAlign.center, style: t.bodySmall),
+          ],
+          const SizedBox(height: Tokens.space3),
+          Row(children: [
+            Icon(AppIcons.infoOutline, size: 15, color: cs.onSurfaceVariant),
+            const SizedBox(width: 6),
+            Expanded(child: Text(l.disclaimerManagement, style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant))),
+          ]),
+        ]),
       ),
     );
   }

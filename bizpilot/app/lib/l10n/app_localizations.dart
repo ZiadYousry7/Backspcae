@@ -2017,6 +2017,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pending'**
   String get pending;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get goodEvening;
+
+  /// No description provided for @insightHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s recommendation'**
+  String get insightHeadline;
+
+  /// No description provided for @insightOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items need ordering · {amount} suggested'**
+  String insightOrder(int count, String amount);
+
+  /// No description provided for @insightAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock is healthy. Nothing to order today.'**
+  String get insightAllGood;
+
+  /// No description provided for @review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review;
+
+  /// No description provided for @target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get target;
+
+  /// No description provided for @featureSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales, stock and customers in one place'**
+  String get featureSales;
+
+  /// No description provided for @featureCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Live profit, cash and who owes you'**
+  String get featureCash;
+
+  /// No description provided for @featureAi.
+  ///
+  /// In en, this message translates to:
+  /// **'A smart partner that tells you what to buy'**
+  String get featureAi;
 }
 
 class _AppLocalizationsDelegate

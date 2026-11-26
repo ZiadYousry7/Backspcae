@@ -503,5 +503,26 @@
   "payablesTitle": "Supplier payables",
   "addSupplier": "Add supplier",
   "noSuppliers": "No suppliers yet",
-  "pending": "Pending"
+  "pending": "Pending",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "insightHeadline": "Today's recommendation",
+  "insightOrder": "{count} items need ordering · {amount} suggested",
+  "@insightOrder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightAllGood": "Stock is healthy. Nothing to order today.",
+  "review": "Review",
+  "target": "Target",
+  "featureSales": "Sales, stock and customers in one place",
+  "featureCash": "Live profit, cash and who owes you",
+  "featureAi": "A smart partner that tells you what to buy"
 }

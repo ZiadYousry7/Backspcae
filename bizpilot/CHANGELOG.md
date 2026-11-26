@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] 2026-11-26: Visual redesign
+- New "flight deck" identity: navy → teal gradients, gold highlights, custom BizPilot logo mark, soft elevated cards.
+- Phosphor icon set (regular/bold/fill) across the app, mirrored automatically in Arabic.
+- Motion: animated aurora backgrounds, count-up numbers, target progress ring, sparkline, staggered card/list entrances, press feedback, floating glass navigation bar with animated selection, cross-fading tabs, shared-axis page transitions. All looping motion stops when the device's "reduce motion" setting is on.
+- Home rebuilt: hero header, quick actions, "today's recommendation" card from the Purchase Advisor, KPI grid.
+- Welcome, Commercial Partner and Purchase Advisor screens redesigned.
+
 ## [0.1.0] 2026-11-26: First working build (Milestone 1 + core of 2 and 3.5)
 Owner instruction "Make an application" taken as approval of the recommended defaults in DECISIONS.md.
 

@@ -21,7 +21,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
     final now = ref.watch(clockProvider)();
     final inv = ledger.invoices[invoiceId];
     if (inv == null) {
-      return Scaffold(appBar: AppBar(), body: EmptyState(icon: Icons.search_off, title: l.errGeneric));
+      return Scaffold(appBar: AppBar(), body: EmptyState(icon: AppIcons.searchOff, title: l.errGeneric));
     }
     final isDraft = inv.status == InvoiceStatus.draft;
     final totals = inv.totals ?? ledger.previewTotals(inv.lines, inv.invoiceDiscount);
@@ -89,14 +89,14 @@ class InvoiceDetailScreen extends ConsumerWidget {
             child: Column(children: [
               for (final p in pays)
                 ListTile(
-                  leading: Icon(p.inflow ? Icons.call_received : Icons.call_made, color: p.inflow ? Tokens.positive : Tokens.danger),
+                  leading: Icon(p.inflow ? AppIcons.callReceived : AppIcons.callMade, color: p.inflow ? Tokens.positive : Tokens.danger),
                   title: Text('${methodLabel(l, p.method)} · ${ledger.accounts[p.accountId]?.name ?? ''}'),
                   subtitle: Text(f.date(p.date)),
                   trailing: Text(f.money(p.allocations[inv.id]!)),
                 ),
               for (final r in rets)
                 ListTile(
-                  leading: const Icon(Icons.assignment_return_outlined),
+                  leading: const Icon(AppIcons.assignmentReturnOutlined),
                   title: Text('${l.returned}: ${ledger.products[r.productId]?.name ?? ''} × ${f.qty(r.qty)}'),
                   subtitle: Text('${f.date(r.date)} · ${r.reason}'),
                   trailing: Text(f.money(r.netValue)),
@@ -107,7 +107,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
         const SizedBox(height: Tokens.space5),
         if (isDraft) ...[
           FilledButton.icon(
-            icon: const Icon(Icons.check),
+            icon: const Icon(AppIcons.check),
             label: Text(l.confirmSale),
             onPressed: () async {
               if (!await confirmDialog(context, title: l.confirmSale, message: l.confirmSaleHint)) return;
@@ -117,7 +117,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
           ),
           const SizedBox(height: Tokens.space2),
           OutlinedButton.icon(
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(AppIcons.deleteOutline),
             label: Text(l.discardDraft),
             onPressed: () {
               if (runPosting(context, ref, (lg) => lg.discardDraft(inv.id))) context.pop();
@@ -126,7 +126,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
         ],
         if (inv.isOpen) ...[
           FilledButton.icon(
-            icon: const Icon(Icons.payments_outlined),
+            icon: const Icon(AppIcons.paymentsOutlined),
             label: Text(l.recordPayment),
             onPressed: () => showPaymentSheet(context, ref, invoiceId: inv.id, openBalance: inv.balance),
           ),
@@ -134,14 +134,14 @@ class InvoiceDetailScreen extends ConsumerWidget {
         ],
         if (inv.status == InvoiceStatus.confirmed) ...[
           OutlinedButton.icon(
-            icon: const Icon(Icons.assignment_return_outlined),
+            icon: const Icon(AppIcons.assignmentReturnOutlined),
             label: Text(l.returnItems),
             onPressed: () => _return(context, ref, inv),
           ),
           const SizedBox(height: Tokens.space2),
           if (inv.paid == Decimal.zero && inv.returnedValue == Decimal.zero)
             TextButton.icon(
-              icon: const Icon(Icons.block, color: Tokens.danger),
+              icon: const Icon(AppIcons.block, color: Tokens.danger),
               label: Text(l.voidInvoice, style: const TextStyle(color: Tokens.danger)),
               onPressed: () async {
                 if (!await confirmDialog(context, title: l.voidInvoice, message: l.voidConfirm)) return;

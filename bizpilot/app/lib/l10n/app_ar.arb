@@ -319,5 +319,16 @@
   "payablesTitle": "مستحقات الموردين",
   "addSupplier": "إضافة مورد",
   "noSuppliers": "لا يوجد موردون بعد",
-  "pending": "معلّق"
+  "pending": "معلّق",
+  "goodMorning": "صباح الخير",
+  "goodAfternoon": "مساء الخير",
+  "goodEvening": "مساء الخير",
+  "insightHeadline": "توصية اليوم",
+  "insightOrder": "{count} أصناف تحتاج طلب · {amount} مقترح",
+  "insightAllGood": "المخزون سليم. لا يلزم طلب شيء اليوم.",
+  "review": "راجِع",
+  "target": "المستهدف",
+  "featureSales": "المبيعات والمخزون والعملاء في مكان واحد",
+  "featureCash": "الربح والنقدية والمستحقات لحظة بلحظة",
+  "featureAi": "شريك ذكي يقولك تشتري إيه وإمتى"
 }

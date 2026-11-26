@@ -118,7 +118,7 @@ class _DiscountCalculatorScreenState extends ConsumerState<DiscountCalculatorScr
                   ValueRow(l.priceFloor(f.pct(minMargin, decimals: 0)), f.money(roundHalfAway(r.priceFloor!))),
                 const Divider(),
                 if (r.belowCost)
-                  StatusChip(label: l.belowCostWarn, tone: Tone.danger, icon: Icons.dangerous_outlined)
+                  StatusChip(label: l.belowCostWarn, tone: Tone.danger, icon: AppIcons.dangerousOutlined)
                 else ...[
                   ValueRow(l.requiredUplift, f.pct(r.requiredUplift, decimals: 0), bold: true, tone: Tone.warning),
                   if (r.requiredUplift != null)
@@ -129,7 +129,7 @@ class _DiscountCalculatorScreenState extends ConsumerState<DiscountCalculatorScr
                     ),
                   if (r.breakEvenQty != null)
                     ValueRow(l.breakEvenQty, f.number(r.breakEvenQty!.toDouble(), decimals: 0)),
-                  if (r.belowFloor) StatusChip(label: l.belowFloorWarn, tone: Tone.warning, icon: Icons.warning_amber_rounded),
+                  if (r.belowFloor) StatusChip(label: l.belowFloorWarn, tone: Tone.warning, icon: AppIcons.warningAmberRounded),
                 ],
                 if (r.incrementalProfit != null) ...[
                   const SizedBox(height: Tokens.space2),

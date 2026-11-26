@@ -1,14 +1,19 @@
 import 'package:bizpilot_calc/bizpilot_calc.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 export '../core/format.dart';
+export '../core/icons.dart';
+export 'fx.dart';
 
+import '../core/icons.dart';
 import '../core/theme.dart';
 import '../data/ledger.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
+import 'fx.dart';
 import '../state/providers.dart';
 
 extension L10nX on BuildContext {
@@ -60,7 +65,7 @@ void showMessage(BuildContext context, String message, {bool error = false}) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       content: Row(children: [
-        Icon(error ? Icons.error_outline : Icons.check_circle_outline, color: cs.onInverseSurface),
+        Icon(error ? AppIcons.errorOutline : AppIcons.checkCircleOutline, color: cs.onInverseSurface),
         const SizedBox(width: Tokens.space2),
         Expanded(child: Text(message)),
       ]),
@@ -131,6 +136,9 @@ class KpiTile extends StatelessWidget {
     this.subtitleTone = Tone.neutral,
     this.badge,
     this.onTap,
+    this.tone = Tone.brand,
+    this.amount,
+    this.format,
   });
   final String title;
   final String value;
@@ -140,44 +148,47 @@ class KpiTile extends StatelessWidget {
   final Widget? badge;
   final VoidCallback? onTap;
 
+  /// Colour of the icon badge.
+  final Tone tone;
+
+  /// When set with [format], the value counts up on first show.
+  final double? amount;
+  final String Function(double)? format;
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Tokens.space3),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Icon(icon, size: 18, color: cs.primary),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: t.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
-              ),
-            ]),
-            const SizedBox(height: Tokens.space2),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(value, style: t.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 2),
-              Text(subtitle!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: t.labelSmall?.copyWith(color: subtitleTone.color(cs), fontWeight: FontWeight.w600)),
-            ],
-            if (badge != null) ...[const SizedBox(height: 4), badge!],
-          ]),
+    final valueStyle = t.titleLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3);
+    return SoftCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(Tokens.space3),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          IconBadge(icon, color: tone.color(cs), size: 34),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(title,
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: t.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
+          ),
+        ]),
+        const Spacer(),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: amount != null && format != null
+              ? CountUp(value: amount!, format: format!, style: valueStyle)
+              : Text(value, style: valueStyle),
         ),
-      ),
+        if (subtitle != null) ...[
+          const SizedBox(height: 2),
+          Text(subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: t.labelSmall?.copyWith(color: subtitleTone.color(cs), fontWeight: FontWeight.w600)),
+        ],
+        if (badge != null) ...[const SizedBox(height: 4), badge!],
+      ]),
     );
   }
 }
@@ -190,12 +201,22 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(4, Tokens.space4, 4, Tokens.space2),
+        padding: const EdgeInsetsDirectional.fromSTEB(4, Tokens.space5, 4, Tokens.space2),
         child: Row(children: [
+          Container(
+            width: 4,
+            height: 18,
+            decoration: BoxDecoration(gradient: Tokens.aiGradient, borderRadius: BorderRadius.circular(4)),
+          ),
+          const SizedBox(width: 8),
           Expanded(
               child: Text(title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
-          if (action != null) TextButton(onPressed: onAction, child: Text(action!)),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+          if (action != null)
+            TextButton(
+              onPressed: onAction,
+              child: Text(action!, style: const TextStyle(fontWeight: FontWeight.w700, color: Tokens.teal)),
+            ),
         ]),
       );
 }
@@ -214,8 +235,11 @@ class EmptyState extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(Tokens.space6),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 48, color: cs.outline),
-          const SizedBox(height: Tokens.space3),
+          IconBadge(icon, color: Tokens.teal, size: 72)
+              .animate()
+              .scale(begin: const Offset(0.6, 0.6), duration: Tokens.slow, curve: Curves.elasticOut)
+              .fadeIn(),
+          const SizedBox(height: Tokens.space4),
           Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
           if (message != null) ...[
             const SizedBox(height: Tokens.space2),
@@ -268,7 +292,7 @@ class DemoBanner extends ConsumerWidget {
       color: Tokens.warning.withValues(alpha: 0.14),
       padding: const EdgeInsets.symmetric(horizontal: Tokens.space4, vertical: 6),
       child: Row(children: [
-        const Icon(Icons.science_outlined, size: 16, color: Tokens.warning),
+        const Icon(AppIcons.scienceOutlined, size: 16, color: Tokens.warning),
         const SizedBox(width: 6),
         Expanded(
             child: Text(text,
@@ -310,14 +334,14 @@ class NumberField extends StatelessWidget {
 (String, Tone, IconData) invoiceStatus(AppLocalizations l, SalesInvoice inv, DateTime now) {
   switch (inv.status) {
     case InvoiceStatus.draft:
-      return (l.statusDraft, Tone.neutral, Icons.edit_note);
+      return (l.statusDraft, Tone.neutral, AppIcons.editNote);
     case InvoiceStatus.voided:
-      return (l.statusVoided, Tone.neutral, Icons.block);
+      return (l.statusVoided, Tone.neutral, AppIcons.block);
     case InvoiceStatus.confirmed:
-      if (inv.isOverdue(now)) return (l.statusOverdue, Tone.danger, Icons.warning_amber_rounded);
-      if (inv.balance <= Decimal.zero) return (l.statusPaid, Tone.positive, Icons.check_circle);
-      if (inv.paid > Decimal.zero) return (l.statusPartial, Tone.warning, Icons.timelapse);
-      return (l.statusUnpaid, Tone.info, Icons.schedule);
+      if (inv.isOverdue(now)) return (l.statusOverdue, Tone.danger, AppIcons.warningAmberRounded);
+      if (inv.balance <= Decimal.zero) return (l.statusPaid, Tone.positive, AppIcons.checkCircle);
+      if (inv.paid > Decimal.zero) return (l.statusPartial, Tone.warning, AppIcons.timelapse);
+      return (l.statusUnpaid, Tone.info, AppIcons.schedule);
   }
 }
 
@@ -341,7 +365,7 @@ String expenseCategoryLabel(AppLocalizations l, String key) => switch (key) {
 const expenseCategories = ['rent', 'salaries', 'fuel', 'utilities', 'marketing', 'other'];
 
 IconData accountIcon(AccountKind k) => switch (k) {
-      AccountKind.cash => Icons.payments_outlined,
-      AccountKind.bank => Icons.account_balance_outlined,
-      AccountKind.wallet => Icons.phone_iphone,
+      AccountKind.cash => AppIcons.paymentsOutlined,
+      AccountKind.bank => AppIcons.accountBalanceOutlined,
+      AccountKind.wallet => AppIcons.phoneIphone,
     };

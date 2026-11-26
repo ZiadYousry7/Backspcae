@@ -1,3 +1,4 @@
+import 'package:animations/animations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +38,19 @@ final routerProvider = Provider<GoRouter>((ref) {
   GoRoute full(String path, Widget Function(GoRouterState s) builder) => GoRoute(
         path: path,
         parentNavigatorKey: _rootKey,
-        builder: (context, state) => builder(state),
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: builder(state),
+          transitionDuration: const Duration(milliseconds: 420),
+          reverseTransitionDuration: const Duration(milliseconds: 320),
+          transitionsBuilder: (context, animation, secondary, child) => SharedAxisTransition(
+            animation: animation,
+            secondaryAnimation: secondary,
+            transitionType: SharedAxisTransitionType.scaled,
+            fillColor: Theme.of(context).scaffoldBackgroundColor,
+            child: child,
+          ),
+        ),
       );
 
   return GoRouter(
@@ -52,9 +65,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
-      StatefulShellRoute.indexedStack(
+      GoRoute(
+        path: '/welcome',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const OnboardingScreen(),
+          transitionsBuilder: (context, a, s, child) => FadeTransition(opacity: a, child: child),
+        ),
+      ),
+      StatefulShellRoute(
         builder: (context, state, shell) => AppShell(shell: shell),
+        navigatorContainerBuilder: (context, shell, children) =>
+            _FadeBranches(index: shell.currentIndex, children: children),
         branches: [
           StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomeScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/sales', builder: (_, _) => const SalesScreen())]),
@@ -80,7 +102,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-/// Bottom-navigation shell. Order mirrors automatically in RTL.
+/// Bottom-navigation shell with a floating glass bar. Order mirrors in RTL.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
@@ -89,21 +111,51 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: Column(children: [
-        const SafeArea(bottom: false, child: DemoBanner()),
-        Expanded(child: MediaQuery.removePadding(context: context, removeTop: true, child: shell)),
-      ]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(icon: const Icon(Icons.space_dashboard_outlined), selectedIcon: const Icon(Icons.space_dashboard), label: l.navHome),
-          NavigationDestination(icon: const Icon(Icons.receipt_long_outlined), selectedIcon: const Icon(Icons.receipt_long), label: l.navSales),
-          NavigationDestination(icon: const Icon(Icons.inventory_2_outlined), selectedIcon: const Icon(Icons.inventory_2), label: l.navInventory),
-          NavigationDestination(icon: const Icon(Icons.account_balance_wallet_outlined), selectedIcon: const Icon(Icons.account_balance_wallet), label: l.navFinance),
-          NavigationDestination(icon: const Icon(Icons.menu), label: l.navMore),
+      extendBody: true,
+      body: shell,
+      bottomNavigationBar: GlassNavBar(
+        index: shell.currentIndex,
+        onSelect: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        items: [
+          (AppIcons.spaceDashboardOutlined, AppIcons.houseFill, l.navHome),
+          (AppIcons.receiptOutlined, AppIcons.receiptFill, l.navSales),
+          (AppIcons.inventory2Outlined, AppIcons.packageFill, l.navInventory),
+          (AppIcons.accountBalanceWalletOutlined, AppIcons.walletFill, l.navFinance),
+          (AppIcons.menu, AppIcons.squaresFourFill, l.navMore),
         ],
       ),
     );
   }
+}
+
+/// Keeps every tab alive (state, scroll) and cross-fades the active one.
+class _FadeBranches extends StatelessWidget {
+  const _FadeBranches({required this.index, required this.children});
+  final int index;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Stack(fit: StackFit.expand, children: [
+        for (var i = 0; i < children.length; i++)
+          IgnorePointer(
+            ignoring: i != index,
+            child: ExcludeSemantics(
+              excluding: i != index,
+              child: TickerMode(
+                enabled: i == index,
+                child: AnimatedOpacity(
+                  opacity: i == index ? 1 : 0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOut,
+                  child: AnimatedScale(
+                    scale: i == index ? 1 : 0.985,
+                    duration: const Duration(milliseconds: 280),
+                    curve: Curves.easeOutCubic,
+                    child: children[i],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]);
 }

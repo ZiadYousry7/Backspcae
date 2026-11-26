@@ -18,18 +18,18 @@ class SuppliersScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.suppliers)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _add(context, ref),
-        icon: const Icon(Icons.add),
+        icon: const Icon(AppIcons.add),
         label: Text(l.addSupplier),
       ),
       body: list.isEmpty
-          ? EmptyState(icon: Icons.local_shipping_outlined, title: l.noSuppliers)
+          ? EmptyState(icon: AppIcons.localShippingOutlined, title: l.noSuppliers)
           : ListView.separated(
               itemCount: list.length,
               separatorBuilder: (_, _) => const Divider(height: 1, indent: 16, endIndent: 16),
               itemBuilder: (context, i) {
                 final s = list[i];
                 return ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.local_shipping_outlined)),
+                  leading: const CircleAvatar(child: Icon(AppIcons.localShippingOutlined)),
                   title: Text(s.name),
                   subtitle: Text('${s.phone} · ${l.leadTime}: ${f.number(s.leadTimeDays)} · ${l.termsDays}: ${f.number(s.termsDays)}'),
                   trailing: Column(

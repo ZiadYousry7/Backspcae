@@ -10,6 +10,9 @@ void main() {
   Future<void> boot(WidgetTester tester) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
+    // Reduce motion: looping ambient animations stop, so pumpAndSettle settles.
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const ProviderScope(child: BizPilotApp()));
     await tester.pumpAndSettle();
@@ -17,7 +20,7 @@ void main() {
 
   testWidgets('onboarding → demo → all tabs render (English, LTR)', (tester) async {
     await boot(tester);
-    expect(find.text('Welcome to BizPilot'), findsOneWidget);
+    expect(find.text('Your business. One dashboard.'), findsOneWidget);
     await tester.tap(find.text('Explore a demo business'));
     await tester.pumpAndSettle();
     expect(find.text('Delta Food Distribution'), findsOneWidget);
@@ -33,7 +36,7 @@ void main() {
     await boot(tester);
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
-    expect(find.text('مرحبًا بك في بيزبايلوت'), findsOneWidget);
+    expect(find.text('أعمالك. في لوحة واحدة.'), findsOneWidget);
     await tester.tap(find.text('جرّب نشاطًا تجريبيًا'));
     await tester.pumpAndSettle();
     expect(find.text('دلتا لتوزيع المواد الغذائية'), findsOneWidget);
@@ -45,7 +48,7 @@ void main() {
     await boot(tester);
     await tester.tap(find.text('Explore a demo business'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Commercial Partner'));
+    await tester.tap(find.byTooltip('Commercial Partner'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Purchase Advisor'));
     await tester.pumpAndSettle();

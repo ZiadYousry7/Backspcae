@@ -42,7 +42,7 @@ class ProductDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
-          IconButton(tooltip: l.edit, icon: const Icon(Icons.edit_outlined), onPressed: () => context.push('/product/${p.id}/edit')),
+          IconButton(tooltip: l.edit, icon: const Icon(AppIcons.editOutlined), onPressed: () => context.push('/product/${p.id}/edit')),
         ],
       ),
       body: ListView(padding: const EdgeInsets.all(Tokens.space4), children: [
@@ -72,17 +72,17 @@ class ProductDetailScreen extends ConsumerWidget {
         const SizedBox(height: Tokens.space3),
         Wrap(spacing: Tokens.space2, runSpacing: Tokens.space2, children: [
           FilledButton.tonalIcon(
-            icon: const Icon(Icons.tune),
+            icon: const Icon(AppIcons.tune),
             label: Text(l.adjustStock),
             onPressed: () => _adjust(context, ref),
           ),
           FilledButton.tonalIcon(
-            icon: const Icon(Icons.auto_awesome),
+            icon: const Icon(AppIcons.autoAwesome),
             label: Text(l.adviseBuy),
             onPressed: () => context.push('/advisor/purchase'),
           ),
           FilledButton.tonalIcon(
-            icon: const Icon(Icons.percent),
+            icon: const Icon(AppIcons.percent),
             label: Text(l.checkDiscount),
             onPressed: () => context.push('/advisor/discount?product=${p.id}'),
           ),
@@ -93,7 +93,7 @@ class ProductDetailScreen extends ConsumerWidget {
             for (final m in moves.take(40))
               ListTile(
                 dense: true,
-                leading: Icon(m.qty > Decimal.zero ? Icons.south_west : Icons.north_east,
+                leading: Icon(m.qty > Decimal.zero ? AppIcons.southWest : AppIcons.northEast,
                     color: m.qty > Decimal.zero ? Tokens.positive : Tokens.danger),
                 title: Text(movLabel(m.type)),
                 subtitle: Text([f.date(m.date), if (m.reason.isNotEmpty && m.reason != 'opening') m.reason].join(' · ')),

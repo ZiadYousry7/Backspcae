@@ -8,9 +8,12 @@ cd "$(dirname "$0")/.."
 flutter build web --release --no-web-resources-cdn
 rm -rf "$OUT" && mkdir -p "$OUT"
 cd build/web
-for f in main.dart.js canvaskit/canvaskit.{js,wasm} canvaskit/chromium/canvaskit.{js,wasm} \
-         canvaskit/webparagraph/canvaskit.{js,wasm} assets/AssetManifest.bin.json assets/FontManifest.json \
-         assets/assets/fonts/*.ttf assets/fonts/MaterialIcons-Regular.otf assets/fonts/fallback/Roboto-Regular.ttf; do
+# Engine + app code, then every asset except ones the preview host can't
+# serve and the app never loads on web (.bin manifest, shaders, NOTICES).
+files=(main.dart.js canvaskit/canvaskit.{js,wasm} canvaskit/chromium/canvaskit.{js,wasm}
+       canvaskit/webparagraph/canvaskit.{js,wasm})
+while IFS= read -r f; do files+=("$f"); done < <(find assets -type f ! -name '*.bin' ! -name '*.frag' ! -name NOTICES | sort)
+for f in "${files[@]}"; do
   mkdir -p "$OUT/$(dirname "$f")" && cp "$f" "$OUT/$f"
 done
 python3 - "$OUT" <<'PY'
