@@ -34,6 +34,8 @@ flutter run -d chrome       # web preview
 
 Shareable demo links (web build): `/?demo=en` or `/?demo=ar` open the demo business directly.
 
+Live preview (private claude.ai page, share it from its Share menu): https://claude.ai/artifact/1ZMkMWE8jC9qMTEXCfvQfZ. Rebuild it with `app/tool/package_preview.sh <dir>`.
+
 ## Test
 
 ```bash

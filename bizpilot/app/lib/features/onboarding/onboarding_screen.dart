@@ -48,11 +48,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 ),
               ),
               const SizedBox(height: Tokens.space6),
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(color: Tokens.navy, borderRadius: BorderRadius.circular(18)),
-                child: const Icon(Icons.explore_outlined, color: Colors.white, size: 36),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(color: Tokens.navy, borderRadius: BorderRadius.circular(18)),
+                  child: const Icon(Icons.explore_outlined, color: Colors.white, size: 36),
+                ),
               ),
               const SizedBox(height: Tokens.space4),
               Text(l.welcomeTitle, style: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),

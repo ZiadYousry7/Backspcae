@@ -1,0 +1,83 @@
+<title>BizPilot</title>
+<meta name="description" content="BizPilot: business management and commercial intelligence for small businesses.">
+<style>
+  /* One-screen app: the Flutter canvas fills the page inside the safe-area padding. */
+  :root {
+    --bg: #F5F7FA;
+    --fg: #0B1F3A;
+    --muted: #5A6B85;
+    --accent: #0B1F3A;
+    --on-accent: #FFFFFF;
+    --track: #DCE3EE;
+    --danger: #C53030;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1420; --fg: #E6ECF5; --muted: #9DB0CC; --accent: #9DB8E8; --on-accent: #0B1F3A; --track: #26324A; --danger: #F08080;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E1420; --fg: #E6ECF5; --muted: #9DB0CC; --accent: #9DB8E8; --on-accent: #0B1F3A; --track: #26324A; --danger: #F08080;
+    color-scheme: dark;
+  }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--fg); overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { position: relative; height: 100%; }
+  #splash {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px)); text-align: center; background: var(--bg); z-index: 2;
+  }
+  .mark { width: 64px; height: 64px; border-radius: 18px; background: var(--accent); color: var(--on-accent);
+    display: grid; place-items: center; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
+  .name { font-size: 22px; font-weight: 800; }
+  .tag { color: var(--muted); font-size: 14px; }
+  .bar { width: 160px; height: 4px; border-radius: 4px; background: var(--track); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: 4px; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+  @media (prefers-reduced-motion: reduce) { .bar span { animation: none; width: 100%; } }
+  #error { max-width: 34ch; color: var(--danger); font-size: 14px; line-height: 1.5; }
+</style>
+<div id="app"></div>
+<div id="splash" role="status" aria-live="polite">
+  <div class="mark" aria-hidden="true">B</div>
+  <div class="name">BizPilot</div>
+  <div class="tag">Your business. One dashboard. · أعمالك في لوحة واحدة</div>
+  <div class="bar" id="bar"><span></span></div>
+  <p id="error" hidden></p>
+</div>
+<script>
+/*__FLUTTER_LOADER__*/
+(function () {
+  var splash = document.getElementById('splash');
+  var host = document.getElementById('app');
+  var error = document.getElementById('error');
+  var started = false;
+  function fail(reason) {
+    if (started) return;
+    document.getElementById('bar').hidden = true;
+    error.textContent = 'The app could not start in this viewer (' + reason + '). Try opening this page in Chrome or Safari, or tell Claude what you see.';
+    error.hidden = false;
+  }
+  var timer = setTimeout(function () { fail('timed out'); }, 40000);
+  document.addEventListener('securitypolicyviolation', function (e) {
+    if (!started && /wasm|eval/i.test(e.violatedDirective + ' ' + e.blockedURI)) fail('the viewer blocked the app engine');
+  });
+  window.addEventListener('error', function (e) { if (!started) console.warn('BizPilot load error', e.message); });
+  try {
+    _flutter.loader.load({
+      onEntrypointLoaded: async function (engineInitializer) {
+        try {
+          var appRunner = await engineInitializer.initializeEngine({ hostElement: host });
+          await appRunner.runApp();
+          started = true;
+          clearTimeout(timer);
+          splash.hidden = true;
+        } catch (e) { fail(String(e && e.message || e).slice(0, 120)); }
+      }
+    });
+  } catch (e) { fail(String(e && e.message || e).slice(0, 120)); }
+})();
+</script>
