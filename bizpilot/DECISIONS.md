@@ -7,7 +7,7 @@ Status values: `OPEN` · `PROPOSED` (default chosen, awaiting approval) · `APPR
 
 ## A. Open decisions (owner answer needed before / during Milestone 1)
 
-**Fast path:** reply "approve defaults" to accept every **Recommended** column, or list only the IDs you want changed.
+**Status 2026-11-26:** the owner said "Make an application", which was taken as approval of the **Recommended** defaults below so building could start. Every item stays open to change. D-13 (data region), D-17 (name search), D-18 (dedicated repo) and D-21 (account ownership) still need an explicit owner action before cloud launch.
 
 | ID | Decision | Options | Recommended default | Why it matters | Needed by |
 |---|---|---|---|---|---|
@@ -39,13 +39,13 @@ Status values: `OPEN` · `PROPOSED` (default chosen, awaiting approval) · `APPR
 
 | ADR | Title | Status | Decision | Consequences |
 |---|---|---|---|---|
-| ADR-001 | Mobile framework | PROPOSED | Flutter + Dart, single codebase iOS/Android | Strong RTL + custom UI; web/desktop possible later |
-| ADR-002 | Backend platform | PROPOSED | Supabase (Postgres, Auth, Storage, Edge Functions) | Relational integrity + RLS; Postgres stays portable (avoid Supabase-only features where possible) |
-| ADR-003 | State management | PROPOSED | Riverpod | Testable providers; `AsyncValue` maps to loading/error/data |
-| ADR-004 | Routing | PROPOSED | go_router with redirect guards + role-based ShellRoutes | Deep links; centralised access rules |
-| ADR-005 | Source of truth | PROPOSED | Append-only ledgers (stock, account transactions) + posting RPCs in single DB transactions; no DELETE on posted docs | Reconciliation by construction; corrections via reversal docs |
-| ADR-006 | Money & quantities | PROPOSED | `numeric(18,4)` + Dart `Decimal`; half-away-from-zero at line level; largest-remainder allocation | No float drift; deterministic totals |
-| ADR-007 | Multi-tenancy | PROPOSED | Shared schema, `business_id` on every tenant row, RLS via `my_business_ids()` / `has_permission()`; CI cross-tenant tests | Isolation enforced in DB, not only app |
+| ADR-001 | Mobile framework | ACCEPTED | Flutter + Dart, single codebase iOS/Android | Strong RTL + custom UI; web/desktop possible later |
+| ADR-002 | Backend platform | ACCEPTED | Supabase (Postgres, Auth, Storage, Edge Functions) | Relational integrity + RLS; Postgres stays portable (avoid Supabase-only features where possible) |
+| ADR-003 | State management | ACCEPTED | Riverpod | Testable providers; `AsyncValue` maps to loading/error/data |
+| ADR-004 | Routing | ACCEPTED | go_router with redirect guards + role-based ShellRoutes | Deep links; centralised access rules |
+| ADR-005 | Source of truth | ACCEPTED (amended) | Append-only ledgers (stock, account transactions, payments) enforced by triggers; posting RPCs run in single transactions as `SECURITY DEFINER` with explicit `has_permission` checks; no DELETE on posted docs | Reconciliation by construction; corrections via reversal docs; RLS cannot silently drop rows mid-posting |
+| ADR-006 | Money & quantities | ACCEPTED | `numeric(18,4)` + Dart `Decimal`; half-away-from-zero at line level; largest-remainder allocation | No float drift; deterministic totals |
+| ADR-007 | Multi-tenancy | ACCEPTED | Shared schema, `business_id` on every tenant row, RLS via `my_business_ids()` / `has_permission()`; CI cross-tenant tests | Isolation enforced in DB, not only app |
 | ADR-008 | AI architecture | PROPOSED | Server-side `ai-gateway`; provider interface; tool allow-list (read / calc / draft only); structured output; computed confidence; full logging; budgets | LLM can't do authoritative math or external actions |
-| ADR-009 | Entitlements | PROPOSED | Server-side `plans` / `subscriptions` / `usage_counters` are truth; store receipts via RevenueCat webhooks | Client can't unlock features; switch providers without app change |
+| ADR-009 | Entitlements | ACCEPTED | Server-side `plans` / `subscriptions` / `usage_counters` are truth; store receipts via RevenueCat webhooks | Client can't unlock features; switch providers without app change |
 | ADR-010 | Observability | PROPOSED | Sentry (crash/perf) + PostHog (opt-in analytics) behind interfaces; no PII in events | Swappable providers; privacy by default |

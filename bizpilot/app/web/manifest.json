@@ -1,11 +1,11 @@
 {
-    "name": "bizpilot",
-    "short_name": "bizpilot",
+    "name": "BizPilot",
+    "short_name": "BizPilot",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5F7FA",
+    "theme_color": "#0B1F3A",
+    "description": "Your business. One dashboard.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

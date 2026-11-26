@@ -918,13 +918,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discountLabel => 'الخصم';
 
   @override
-  String get baselineQty => 'المبيعات المعتادة في الفترة (وحدات)';
+  String get baselineQty => 'الكمية المعتادة';
 
   @override
   String get campaignCost => 'تكلفة الحملة الثابتة';
 
   @override
-  String get expectedQty => 'المبيعات المتوقعة مع الخصم (وحدات)';
+  String get expectedQty => 'الكمية المتوقعة مع الخصم';
 
   @override
   String get newPrice => 'السعر الجديد';

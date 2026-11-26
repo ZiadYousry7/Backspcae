@@ -10,7 +10,15 @@ import 'state/providers.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
-  runApp(const ProviderScope(child: BizPilotApp()));
+  final container = ProviderContainer();
+  // Shareable demo link: https://<host>/?demo=en or ?demo=ar opens the demo
+  // business directly (local data only; nothing is sent anywhere).
+  final demo = Uri.base.queryParameters['demo'];
+  if (demo == 'en' || demo == 'ar') {
+    container.read(settingsProvider.notifier).setLocale(Locale(demo!));
+    container.read(ledgerProvider.notifier).loadDemo(arabic: demo == 'ar');
+  }
+  runApp(UncontrolledProviderScope(container: container, child: const BizPilotApp()));
 }
 
 class BizPilotApp extends ConsumerWidget {

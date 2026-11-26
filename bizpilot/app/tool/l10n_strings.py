@@ -1,3 +1,5 @@
+# BizPilot UI strings: key -> (English, Arabic[, placeholders]).
+# Edit here, then run: python3 tool/gen_arb.py && flutter gen-l10n
 # key: (en, ar, placeholders)  placeholders: dict name->type
 S = {
 "appName": ("BizPilot", "بيزبايلوت"),
@@ -57,7 +59,7 @@ S = {
 "kpiNetSales": ("Net sales", "صافي المبيعات"),
 "kpiGrossProfit": ("Gross profit", "مجمل الربح"),
 "kpiMargin": ("Margin {value}", "هامش {value}", {"value": "String"}),
-"kpiOperatingProfit": ("Operating profit (est.)", "ربح التشغيل (تقديري)"),
+"kpiOperatingProfit": ("Op. profit (est.)", "ربح التشغيل (تقديري)"),
 "kpiExpenses": ("Expenses", "المصروفات"),
 "kpiCash": ("Cash balance", "رصيد النقدية"),
 "kpiReceivables": ("Receivables", "مستحقات العملاء"),
@@ -67,7 +69,7 @@ S = {
 "overdueAmount": ("{amount} overdue", "{amount} متأخرة", {"amount": "String"}),
 "invoicesCount": ("{count} invoices", "{count} فاتورة", {"count": "int"}),
 "partialCostData": ("Partial cost data", "بيانات تكلفة ناقصة"),
-"basedOnRecordedExpenses": ("Based on recorded expenses", "حسب المصروفات المسجلة"),
+"basedOnRecordedExpenses": ("Recorded expenses only", "حسب المصروفات المسجلة"),
 "allAccounts": ("All accounts", "كل الحسابات"),
 "stockItemsAtRisk": ("{count} items at risk", "{count} أصناف في خطر", {"count": "int"}),
 "salesTrend": ("Sales trend", "اتجاه المبيعات"),
@@ -283,9 +285,9 @@ S = {
 "noSupplierWarn": ("No supplier set, so no order can be drafted.", "لم يتم تحديد مورد، لذا لا يمكن إنشاء طلب."),
 "listPrice": ("List price", "سعر القائمة"),
 "discountLabel": ("Discount", "الخصم"),
-"baselineQty": ("Normal sales in the period (units)", "المبيعات المعتادة في الفترة (وحدات)"),
+"baselineQty": ("Normal units sold", "الكمية المعتادة"),
 "campaignCost": ("Fixed campaign cost", "تكلفة الحملة الثابتة"),
-"expectedQty": ("Expected sales with discount (units)", "المبيعات المتوقعة مع الخصم (وحدات)"),
+"expectedQty": ("Units expected with discount", "الكمية المتوقعة مع الخصم"),
 "newPrice": ("New price", "السعر الجديد"),
 "marginBefore": ("Margin before", "الهامش قبل"),
 "marginAfter": ("Margin after", "الهامش بعد"),

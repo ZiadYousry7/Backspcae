@@ -76,7 +76,7 @@ class _DiscountCalculatorScreenState extends ConsumerState<DiscountCalculatorScr
           isExpanded: true,
           decoration: InputDecoration(labelText: l.pickProduct),
           items: [
-            DropdownMenuItem<String?>(value: null, child: Text(l.optional)),
+            const DropdownMenuItem<String?>(value: null, child: Text('—')),
             for (final p in ledger.products.values) DropdownMenuItem<String?>(value: p.id, child: Text(p.name, overflow: TextOverflow.ellipsis)),
           ],
           onChanged: _pick,
@@ -103,7 +103,7 @@ class _DiscountCalculatorScreenState extends ConsumerState<DiscountCalculatorScr
           Expanded(child: NumberField(controller: _campaign, label: l.campaignCost, onChanged: refresh)),
         ]),
         const SizedBox(height: Tokens.space3),
-        NumberField(controller: _expected, label: '${l.expectedQty} (${l.optional})', onChanged: refresh),
+        NumberField(controller: _expected, label: l.expectedQty, helper: l.optional, onChanged: refresh),
         const SizedBox(height: Tokens.space4),
         if (r != null)
           Card(

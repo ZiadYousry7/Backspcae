@@ -100,7 +100,7 @@ Rules: no Supabase calls from widgets. Every screen has loading, empty, error an
 | KPIs | SQL reporting functions over the ledger | Dashboard reconciles to source by construction; tested |
 | Commercial math | `bizpilot_calc` + TS mirror, both tested against `shared/test-vectors/*.json` | Identical results on device and in AI tools |
 
-Posting RPC pattern (each one): `SECURITY INVOKER` → check `has_permission(business_id, 'sales.post')` → lock the document → validate state transition → write ledger rows → update balances → assign number → write `audit_log` → return the posted document. Idempotency key from the client prevents double-posting on retry or double-tap.
+Posting RPC pattern (each one): `SECURITY DEFINER` with pinned `search_path` → explicit `has_permission(business_id, 'sales.post')` → lock the document → validate state transition → write ledger rows → update balances → assign number → write `audit_log` → return the posted document. Idempotency key from the client prevents double-posting on retry or double-tap.
 
 ---
 

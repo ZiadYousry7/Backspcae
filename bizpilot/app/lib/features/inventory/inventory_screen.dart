@@ -87,7 +87,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                   final p = list[i];
                   final qty = ledger.onHand(p.id);
                   final st = stockStatusView(l, classifyStock(available: qty, reorderPoint: p.reorderPoint, maxStock: p.maxStock));
-                  final cases = p.caseSize > 1 ? ' (${f.number(qty.toDouble() / p.caseSize, decimals: 1)} ${l.unitCase(p.caseSize).split(' ').first})' : '';
+                  final caseQty = qty.toDouble() / p.caseSize;
+                  final cases = p.caseSize > 1
+                      ? ' (${f.number(caseQty, decimals: caseQty == caseQty.roundToDouble() ? 0 : 1)} ${l.unitCase(p.caseSize).split(' ').first})'
+                      : '';
                   return ListTile(
                     onTap: () => context.push('/product/${p.id}'),
                     title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),

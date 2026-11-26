@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @kpiOperatingProfit.
   ///
   /// In en, this message translates to:
-  /// **'Operating profit (est.)'**
+  /// **'Op. profit (est.)'**
   String get kpiOperatingProfit;
 
   /// No description provided for @kpiExpenses.
@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @basedOnRecordedExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Based on recorded expenses'**
+  /// **'Recorded expenses only'**
   String get basedOnRecordedExpenses;
 
   /// No description provided for @allAccounts.
@@ -1799,7 +1799,7 @@ abstract class AppLocalizations {
   /// No description provided for @baselineQty.
   ///
   /// In en, this message translates to:
-  /// **'Normal sales in the period (units)'**
+  /// **'Normal units sold'**
   String get baselineQty;
 
   /// No description provided for @campaignCost.
@@ -1811,7 +1811,7 @@ abstract class AppLocalizations {
   /// No description provided for @expectedQty.
   ///
   /// In en, this message translates to:
-  /// **'Expected sales with discount (units)'**
+  /// **'Units expected with discount'**
   String get expectedQty;
 
   /// No description provided for @newPrice.

@@ -78,7 +78,7 @@
       }
     }
   },
-  "kpiOperatingProfit": "Operating profit (est.)",
+  "kpiOperatingProfit": "Op. profit (est.)",
   "kpiExpenses": "Expenses",
   "kpiCash": "Cash balance",
   "kpiReceivables": "Receivables",
@@ -109,7 +109,7 @@
     }
   },
   "partialCostData": "Partial cost data",
-  "basedOnRecordedExpenses": "Based on recorded expenses",
+  "basedOnRecordedExpenses": "Recorded expenses only",
   "allAccounts": "All accounts",
   "stockItemsAtRisk": "{count} items at risk",
   "@stockItemsAtRisk": {
@@ -450,9 +450,9 @@
   "noSupplierWarn": "No supplier set, so no order can be drafted.",
   "listPrice": "List price",
   "discountLabel": "Discount",
-  "baselineQty": "Normal sales in the period (units)",
+  "baselineQty": "Normal units sold",
   "campaignCost": "Fixed campaign cost",
-  "expectedQty": "Expected sales with discount (units)",
+  "expectedQty": "Units expected with discount",
   "newPrice": "New price",
   "marginBefore": "Margin before",
   "marginAfter": "Margin after",

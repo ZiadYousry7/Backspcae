@@ -1,39 +1,63 @@
 # BizPilot
 
 > "Your business. One dashboard."
-> A mobile-first business management + commercial intelligence platform for small and medium businesses (Android + iOS).
+> A mobile-first business management + commercial intelligence app for small and medium businesses (Android, iOS, web preview). Arabic (RTL) and English.
 
-**Status:** Milestone 0 (requirements & product decisions), **awaiting owner approval before Milestone 1.**
-No application code has been written yet. That is deliberate.
+## Status (2026-11-26)
 
-## Milestone 0 documents
+| Area | State |
+|---|---|
+| Milestone 0: architecture, scope, calc spec, decisions | ✅ Done (`docs/`, `DECISIONS.md`) |
+| **Calculation engine** `packages/bizpilot_calc` | ✅ Margin/markup, discount break-even, invoice totals (3 VAT modes), WAC, reorder engine with computed confidence, aging. 28 unit tests |
+| **Flutter app** `app/`, local/demo mode | ✅ Onboarding, Arabic/English + RTL, dashboard, sales (draft → confirm → pay → return/void), customers, inventory and adjustments, purchasing (draft → approve → receive → pay), finance (accounts, management P&L, aging, expenses), **Purchase Advisor**, **Discount & price check**, settings. 15 ledger/widget tests |
+| **Supabase backend** `supabase/` | ✅ Schema, RLS on every table, posting functions (confirm sale, payment, PO create/approve/receive, stock adjust, expense), audit log, append-only ledgers. Isolation and posting tests pass on PostgreSQL 16 |
+| CI | ✅ `.github/workflows/bizpilot.yml`: calc tests, analyze + app tests, DB tests, secret scan |
+| App ↔ Supabase wiring (login, cloud sync) | ⏳ Next. Needs your Supabase project (D-13 region) |
+| Server-side returns/void RPCs, CSV/PDF export, stock counts | ⏳ Milestone 2/3 remainder |
+| Merchandising (M4), AI chat (M5), subscriptions (M6) | ⏳ Planned |
 
-| # | Document | What it answers |
-|---|----------|-----------------|
-| 1 | [docs/01-ARCHITECTURE.md](docs/01-ARCHITECTURE.md) | Stack, tradeoffs, where the "source of truth" lives, data model outline, security, AI design |
-| 2 | [docs/02-MVP-SCOPE.md](docs/02-MVP-SCOPE.md) | MVP boundary, screen inventory (~80 screens), key user flows, default role matrix |
-| 3 | [docs/03-CALCULATIONS.md](docs/03-CALCULATIONS.md) | Exact definitions of every financial, inventory and commercial metric (the deterministic spec) |
-| 4 | [docs/04-BUILD-PLAN.md](docs/04-BUILD-PLAN.md) | Milestones, effort, risk register, what runs locally vs. what needs external accounts |
-| 5 | [DECISIONS.md](DECISIONS.md) | Architecture decision records + **open decisions that need an owner answer** |
-| 6 | [ASSUMPTIONS.md](ASSUMPTIONS.md) | Defaults used until confirmed |
+Until cloud sync is connected, the app runs in **local mode**: data lives in memory on the device and resets on restart (a banner says so).
 
-## Planned repository layout (from Milestone 1)
+## Screenshots
+
+`docs/screenshots/`: home (EN/AR), Purchase Advisor (AR), Finance (EN), captured from the real app at phone size.
+
+## Try it
+
+```bash
+# Flutter 3.50.x stable
+cd bizpilot/app
+flutter pub get
+flutter run                 # Android/iOS device or simulator
+flutter run -d chrome       # web preview
+```
+
+Shareable demo links (web build): `/?demo=en` or `/?demo=ar` open the demo business directly.
+
+## Test
+
+```bash
+cd bizpilot/packages/bizpilot_calc && dart test        # calc engine
+cd bizpilot/app && flutter analyze && flutter test      # app
+bizpilot/supabase/tests/run_local.sh                    # schema + RLS + posting (needs PostgreSQL 15+)
+```
+
+## Layout
 
 ```
 bizpilot/
-  app/                    Flutter app (iOS + Android)
-  packages/bizpilot_calc/ Pure-Dart deterministic calculations (100% unit tested)
+  app/                    Flutter app (feature-first: core/, data/, state/, shared/, features/)
+    tool/l10n_strings.py  All UI strings, English + Arabic side by side → tool/gen_arb.py
+  packages/bizpilot_calc/ Pure-Dart deterministic calculations
   supabase/
-    migrations/           SQL schema, RLS, posting functions
-    functions/            Edge Functions (AI gateway, exports, webhooks)
-    tests/                SQL/RLS tests (cross-tenant leakage tests)
-    seed/                 Demo data
-  shared/test-vectors/    JSON fixtures shared by Dart + TypeScript calc implementations
-  docs/                   Architecture, ADRs, QA plan, release checklist
+    migrations/           Tenancy + RLS, core tables, posting functions
+    tests/                Supabase shim + isolation/posting tests + runner
+  docs/                   Architecture, MVP scope, calculation spec, build plan
+  DECISIONS.md · ASSUMPTIONS.md · CHANGELOG.md · .env.example
 ```
 
-## Important disclaimers (will also appear in-app)
+## Disclaimers (also shown in the app)
 
-- BizPilot finance is **management reporting**, not statutory accounting or tax filing.
-- BizPilot invoices are **not** Egyptian Tax Authority (ETA) e-invoices / e-receipts in the MVP.
-- Forecasts and AI recommendations are estimates with stated assumptions and confidence. They are never guarantees.
+- Management reporting, **not** statutory accounting or tax filing.
+- Invoices are **not** Egyptian Tax Authority e-invoices or e-receipts.
+- Advice is an estimate with stated assumptions and confidence, never a guarantee. BizPilot never sends orders, payments or messages by itself.

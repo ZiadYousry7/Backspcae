@@ -193,7 +193,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kpiOperatingProfit => 'Operating profit (est.)';
+  String get kpiOperatingProfit => 'Op. profit (est.)';
 
   @override
   String get kpiExpenses => 'Expenses';
@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partialCostData => 'Partial cost data';
 
   @override
-  String get basedOnRecordedExpenses => 'Based on recorded expenses';
+  String get basedOnRecordedExpenses => 'Recorded expenses only';
 
   @override
   String get allAccounts => 'All accounts';
@@ -921,13 +921,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discountLabel => 'Discount';
 
   @override
-  String get baselineQty => 'Normal sales in the period (units)';
+  String get baselineQty => 'Normal units sold';
 
   @override
   String get campaignCost => 'Fixed campaign cost';
 
   @override
-  String get expectedQty => 'Expected sales with discount (units)';
+  String get expectedQty => 'Units expected with discount';
 
   @override
   String get newPrice => 'New price';

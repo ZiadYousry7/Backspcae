@@ -1,0 +1,74 @@
+name: BizPilot CI
+
+on:
+  push:
+    paths: ["bizpilot/**", ".github/workflows/bizpilot.yml"]
+  pull_request:
+    paths: ["bizpilot/**", ".github/workflows/bizpilot.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  calc:
+    name: Calc engine (Dart unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+      - working-directory: bizpilot/packages/bizpilot_calc
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart test
+
+  app:
+    name: App (analyze + unit/widget tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+      - working-directory: bizpilot/app
+        run: |
+          flutter pub get
+          python3 tool/gen_arb.py
+          flutter gen-l10n
+          git diff --exit-code lib/l10n || (echo "Generated l10n files are stale: run tool/gen_arb.py && flutter gen-l10n" && exit 1)
+          flutter analyze --fatal-infos
+          flutter test
+
+  database:
+    name: Database (migrations + RLS + posting tests)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - working-directory: bizpilot/supabase
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: ./tests/run_local.sh
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

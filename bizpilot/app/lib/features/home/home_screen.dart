@@ -134,13 +134,16 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: Tokens.space3),
           LayoutBuilder(builder: (context, c) {
             final cols = c.maxWidth >= 900 ? 4 : (c.maxWidth >= 600 ? 3 : 2);
-            return GridView.count(
-              crossAxisCount: cols,
+            return GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: Tokens.space3,
-              crossAxisSpacing: Tokens.space3,
-              childAspectRatio: cols == 2 ? 1.45 : 1.7,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: cols,
+                mainAxisSpacing: Tokens.space3,
+                crossAxisSpacing: Tokens.space3,
+                // Taller only when the partial-cost warning badge is shown.
+                mainAxisExtent: k.costDataComplete ? 108 : 136,
+              ),
               children: tiles,
             );
           }),
