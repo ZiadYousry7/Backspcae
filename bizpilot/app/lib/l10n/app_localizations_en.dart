@@ -1,0 +1,1041 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'BizPilot';
+
+  @override
+  String get tagline => 'Your business. One dashboard.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSales => 'Sales';
+
+  @override
+  String get navInventory => 'Inventory';
+
+  @override
+  String get navFinance => 'Finance';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get demoBanner => 'Demo data · resets when the app restarts';
+
+  @override
+  String get localModeNote =>
+      'Local preview: data stays on this device until cloud sync is connected.';
+
+  @override
+  String get errNameRequired => 'Name is required.';
+
+  @override
+  String get errInvalidAmount => 'Enter a valid amount greater than zero.';
+
+  @override
+  String get errInvalidDiscount => 'Discount must be between 0% and 99%.';
+
+  @override
+  String errInsufficientStock(String name) {
+    return 'Not enough stock for $name.';
+  }
+
+  @override
+  String get errInvalidState =>
+      'This action isn\'t allowed in the document\'s current status.';
+
+  @override
+  String get errEmptyInvoice => 'Add at least one item.';
+
+  @override
+  String get errNothingToPay => 'There is no open balance to pay.';
+
+  @override
+  String get errOverpayment => 'Amount is more than the open balance.';
+
+  @override
+  String get errHasPayments =>
+      'Invoices with payments or returns can\'t be voided. Use a return instead.';
+
+  @override
+  String get errReturnExceeds => 'Return quantity is more than what was sold.';
+
+  @override
+  String get errReasonRequired => 'A reason is required.';
+
+  @override
+  String get errAccountRequired => 'Choose an account.';
+
+  @override
+  String get errSupplierRequired => 'Choose a supplier.';
+
+  @override
+  String get errGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get msgSaved => 'Saved';
+
+  @override
+  String msgInvoiceConfirmed(String number) {
+    return 'Invoice $number confirmed';
+  }
+
+  @override
+  String get msgPaymentRecorded => 'Payment recorded';
+
+  @override
+  String get welcomeTitle => 'Welcome to BizPilot';
+
+  @override
+  String get welcomeBody =>
+      'Sales, stock, cash and smart purchasing advice, in Arabic or English.';
+
+  @override
+  String get chooseLanguage => 'Language';
+
+  @override
+  String get exploreDemo => 'Explore a demo business';
+
+  @override
+  String get exploreDemoHint =>
+      'A food distributor with 75 days of realistic activity';
+
+  @override
+  String get setupMyBusiness => 'Set up my business';
+
+  @override
+  String get businessName => 'Business name';
+
+  @override
+  String get businessType => 'Business type';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get typeDistribution => 'Wholesale / distribution';
+
+  @override
+  String get typeRetail => 'Retail shop';
+
+  @override
+  String get typeBrand => 'Brand / online seller';
+
+  @override
+  String get typeServices => 'Services';
+
+  @override
+  String get createBusiness => 'Create business';
+
+  @override
+  String get disclaimerManagement =>
+      'BizPilot is management reporting, not statutory accounting or tax filing.';
+
+  @override
+  String get rangeToday => 'Today';
+
+  @override
+  String get rangeLast7 => '7 days';
+
+  @override
+  String get rangeThisMonth => 'This month';
+
+  @override
+  String get rangeLastMonth => 'Last month';
+
+  @override
+  String get kpiNetSales => 'Net sales';
+
+  @override
+  String get kpiGrossProfit => 'Gross profit';
+
+  @override
+  String kpiMargin(String value) {
+    return 'Margin $value';
+  }
+
+  @override
+  String get kpiOperatingProfit => 'Operating profit (est.)';
+
+  @override
+  String get kpiExpenses => 'Expenses';
+
+  @override
+  String get kpiCash => 'Cash balance';
+
+  @override
+  String get kpiReceivables => 'Receivables';
+
+  @override
+  String get kpiPayables => 'Payables';
+
+  @override
+  String get kpiInventoryValue => 'Inventory value';
+
+  @override
+  String kpiTarget(String pct) {
+    return '$pct of target';
+  }
+
+  @override
+  String overdueAmount(String amount) {
+    return '$amount overdue';
+  }
+
+  @override
+  String invoicesCount(int count) {
+    return '$count invoices';
+  }
+
+  @override
+  String get partialCostData => 'Partial cost data';
+
+  @override
+  String get basedOnRecordedExpenses => 'Based on recorded expenses';
+
+  @override
+  String get allAccounts => 'All accounts';
+
+  @override
+  String stockItemsAtRisk(int count) {
+    return '$count items at risk';
+  }
+
+  @override
+  String get salesTrend => 'Sales trend';
+
+  @override
+  String get topProducts => 'Top products';
+
+  @override
+  String get alerts => 'Alerts';
+
+  @override
+  String get noAlerts => 'All clear. Nothing needs attention.';
+
+  @override
+  String get quickActions => 'Quick actions';
+
+  @override
+  String alertOutOfStock(int count) {
+    return '$count products out of stock';
+  }
+
+  @override
+  String alertLowStock(int count) {
+    return '$count products at or below reorder point';
+  }
+
+  @override
+  String alertOverdue(int count, String amount) {
+    return '$count overdue invoices ($amount)';
+  }
+
+  @override
+  String alertDraftPos(int count) {
+    return '$count purchase orders awaiting approval';
+  }
+
+  @override
+  String alertDraftInvoices(int count) {
+    return '$count draft invoices not confirmed';
+  }
+
+  @override
+  String get actionNewSale => 'New sale';
+
+  @override
+  String get actionExpense => 'Expense';
+
+  @override
+  String get actionReceivePayment => 'Receive payment';
+
+  @override
+  String get actionAddProduct => 'Add product';
+
+  @override
+  String get aiPartner => 'Commercial Partner';
+
+  @override
+  String get invoices => 'Invoices';
+
+  @override
+  String get customers => 'Customers';
+
+  @override
+  String get filterDrafts => 'Drafts';
+
+  @override
+  String get filterUnpaid => 'Unpaid';
+
+  @override
+  String get filterPaid => 'Paid';
+
+  @override
+  String get walkIn => 'Walk-in customer';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusPaid => 'Paid';
+
+  @override
+  String get statusPartial => 'Partly paid';
+
+  @override
+  String get statusUnpaid => 'Unpaid';
+
+  @override
+  String get statusVoided => 'Voided';
+
+  @override
+  String get statusOverdue => 'Overdue';
+
+  @override
+  String get noInvoices => 'No invoices here yet';
+
+  @override
+  String get noInvoicesHint => 'Create a sale to see it here.';
+
+  @override
+  String get newSale => 'New sale';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get addItem => 'Add item';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get qty => 'Quantity';
+
+  @override
+  String get unitPrice => 'Unit price';
+
+  @override
+  String get discountPct => 'Discount %';
+
+  @override
+  String get invoiceDiscount => 'Invoice discount (amount)';
+
+  @override
+  String get gross => 'Gross';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get net => 'Net';
+
+  @override
+  String get tax => 'VAT';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get estMargin => 'Est. margin';
+
+  @override
+  String get saveDraft => 'Save draft';
+
+  @override
+  String get confirmSale => 'Confirm sale';
+
+  @override
+  String get confirmSaleHint =>
+      'Confirming reduces stock and records revenue. Confirmed invoices can\'t be deleted, only voided or returned.';
+
+  @override
+  String get unitPiece => 'Piece';
+
+  @override
+  String unitCase(int size) {
+    return 'Case ($size pcs)';
+  }
+
+  @override
+  String get pcs => 'pcs';
+
+  @override
+  String get invoice => 'Invoice';
+
+  @override
+  String get draftInvoice => 'Draft invoice';
+
+  @override
+  String get balance => 'Balance';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String get returned => 'Returned';
+
+  @override
+  String get payments => 'Payments';
+
+  @override
+  String get recordPayment => 'Record payment';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get method => 'Method';
+
+  @override
+  String get methodCash => 'Cash';
+
+  @override
+  String get methodBank => 'Bank transfer';
+
+  @override
+  String get methodWallet => 'Mobile wallet';
+
+  @override
+  String get methodCard => 'Card';
+
+  @override
+  String get methodOther => 'Other';
+
+  @override
+  String get returnItems => 'Return items';
+
+  @override
+  String get restock => 'Put back in stock';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get voidInvoice => 'Void invoice';
+
+  @override
+  String get voidConfirm =>
+      'Void this invoice? Stock is returned and the action is kept in the audit trail.';
+
+  @override
+  String get discardDraft => 'Discard draft';
+
+  @override
+  String dueDate(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get grossProfitLabel => 'Gross profit';
+
+  @override
+  String get selectProduct => 'Select product';
+
+  @override
+  String inStock(String qty) {
+    return '$qty in stock';
+  }
+
+  @override
+  String get customerBalance => 'Balance due';
+
+  @override
+  String get openInvoices => 'Open invoices';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get addCustomer => 'Add customer';
+
+  @override
+  String get termsDays => 'Payment terms (days)';
+
+  @override
+  String get noCustomers => 'No customers yet';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get purchasing => 'Purchasing';
+
+  @override
+  String get searchProducts => 'Search products';
+
+  @override
+  String get stockOut => 'Out of stock';
+
+  @override
+  String get stockLow => 'Low stock';
+
+  @override
+  String get stockOk => 'In stock';
+
+  @override
+  String get stockOver => 'Overstock';
+
+  @override
+  String get onHand => 'On hand';
+
+  @override
+  String get avgCost => 'Avg. cost';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get markup => 'Markup';
+
+  @override
+  String get margin => 'Margin';
+
+  @override
+  String get stockValue => 'Stock value';
+
+  @override
+  String get reorderPoint => 'Reorder point';
+
+  @override
+  String get movements => 'Stock movements';
+
+  @override
+  String get adjustStock => 'Adjust stock';
+
+  @override
+  String get adjustQty => 'Quantity change (+/−)';
+
+  @override
+  String get adjustHint => 'Use a negative number for damage or loss.';
+
+  @override
+  String get movOpening => 'Opening balance';
+
+  @override
+  String get movPurchase => 'Purchase receipt';
+
+  @override
+  String get movSale => 'Sale';
+
+  @override
+  String get movReturn => 'Customer return';
+
+  @override
+  String get movAdjustment => 'Adjustment';
+
+  @override
+  String get movVoid => 'Void reversal';
+
+  @override
+  String get addProduct => 'Add product';
+
+  @override
+  String get productName => 'Product name';
+
+  @override
+  String get sku => 'SKU';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get sellingPrice => 'Selling price (per piece)';
+
+  @override
+  String get unitCost => 'Unit cost';
+
+  @override
+  String get caseSize => 'Pieces per case';
+
+  @override
+  String get openingStock => 'Opening stock (pieces)';
+
+  @override
+  String get supplier => 'Supplier';
+
+  @override
+  String get leadTime => 'Lead time (days)';
+
+  @override
+  String get moq => 'Minimum order (pieces)';
+
+  @override
+  String get shelfLife => 'Shelf life (days)';
+
+  @override
+  String get adviseBuy => 'Purchase advice';
+
+  @override
+  String get checkDiscount => 'Check a discount';
+
+  @override
+  String get noProducts => 'No products yet';
+
+  @override
+  String get purchaseOrders => 'Purchase orders';
+
+  @override
+  String get poDraft => 'Awaiting approval';
+
+  @override
+  String get poApproved => 'Approved';
+
+  @override
+  String get poReceived => 'Received';
+
+  @override
+  String get poCancelled => 'Cancelled';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get receiveGoods => 'Receive goods';
+
+  @override
+  String get paySupplier => 'Pay supplier';
+
+  @override
+  String get fromAdvisor => 'From Purchase Advisor';
+
+  @override
+  String get orderValue => 'Order value';
+
+  @override
+  String get payable => 'Payable';
+
+  @override
+  String get poApproveHint =>
+      'Approving doesn\'t send anything. You share the order with your supplier yourself.';
+
+  @override
+  String get receiveHint =>
+      'Receiving adds stock and updates the average cost.';
+
+  @override
+  String get noPos => 'No purchase orders yet';
+
+  @override
+  String get suppliers => 'Suppliers';
+
+  @override
+  String get cancelPo => 'Cancel order';
+
+  @override
+  String get accounts => 'Accounts';
+
+  @override
+  String get profitAndLoss => 'Profit & loss (management)';
+
+  @override
+  String get grossSales => 'Gross sales';
+
+  @override
+  String get discounts => 'Discounts';
+
+  @override
+  String get returnsLabel => 'Returns';
+
+  @override
+  String get netSales => 'Net sales';
+
+  @override
+  String get cogs => 'Cost of goods sold';
+
+  @override
+  String get grossProfit => 'Gross profit';
+
+  @override
+  String get inventoryLosses => 'Inventory losses';
+
+  @override
+  String get operatingExpenses => 'Operating expenses';
+
+  @override
+  String get operatingProfit => 'Operating profit (estimate)';
+
+  @override
+  String get receivablesAging => 'Receivables aging';
+
+  @override
+  String get agingCurrent => 'Not due';
+
+  @override
+  String get aging1to30 => '1–30 days';
+
+  @override
+  String get aging31to60 => '31–60 days';
+
+  @override
+  String get aging61to90 => '61–90 days';
+
+  @override
+  String get aging90 => '90+ days';
+
+  @override
+  String get expensesLabel => 'Expenses';
+
+  @override
+  String get recordExpense => 'Record expense';
+
+  @override
+  String get catRent => 'Rent';
+
+  @override
+  String get catSalaries => 'Salaries';
+
+  @override
+  String get catFuel => 'Fuel & transport';
+
+  @override
+  String get catUtilities => 'Utilities';
+
+  @override
+  String get catMarketing => 'Marketing';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get collections => 'Collections';
+
+  @override
+  String get advisorIntro =>
+      'Advice from your own data. Every number is calculated by BizPilot, not guessed by AI, and you approve every action.';
+
+  @override
+  String get purchaseAdvisor => 'Purchase Advisor';
+
+  @override
+  String get purchaseAdvisorDesc => 'What to buy, how much and when.';
+
+  @override
+  String get discountCalculator => 'Discount & price check';
+
+  @override
+  String get discountCalculatorDesc => 'Is this discount worth it?';
+
+  @override
+  String get aiChat => 'Ask BizPilot (AI chat)';
+
+  @override
+  String get aiChatDesc =>
+      'Arabic & English chat that explains your numbers. Available once an AI provider is connected.';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get urgencyCritical => 'Order now';
+
+  @override
+  String get urgencyHigh => 'Order this week';
+
+  @override
+  String get urgencyNormal => 'Plan ahead';
+
+  @override
+  String get urgencyNone => 'No need';
+
+  @override
+  String get recommendedQty => 'Recommended';
+
+  @override
+  String rangeQty(String low, String high) {
+    return 'Range $low–$high';
+  }
+
+  @override
+  String get daysCover => 'Days of cover';
+
+  @override
+  String daysValue(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get avgDemand => 'Avg. daily demand';
+
+  @override
+  String get confidence => 'Confidence';
+
+  @override
+  String get confHigh => 'High';
+
+  @override
+  String get confMedium => 'Medium';
+
+  @override
+  String get confLow => 'Low';
+
+  @override
+  String get totalToBuy => 'Suggested purchase value';
+
+  @override
+  String cashAvailable(String amount) {
+    return 'Cash available: $amount';
+  }
+
+  @override
+  String get cashWarning =>
+      'Suggested purchases exceed available cash. Prioritise critical items.';
+
+  @override
+  String get createDraftPos => 'Create draft orders';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String draftsCreated(int count) {
+    return '$count draft purchase orders created. Approve them in Purchasing.';
+  }
+
+  @override
+  String get nothingToOrder => 'Nothing to order right now.';
+
+  @override
+  String get howCalculated => 'How this is calculated';
+
+  @override
+  String get assumptionsLabel => 'Assumptions';
+
+  @override
+  String get missingInputs => 'Missing inputs';
+
+  @override
+  String dataSource(int days) {
+    return 'Source: confirmed sales and stock ledger, last $days days.';
+  }
+
+  @override
+  String get noAutoSend =>
+      'BizPilot never sends orders automatically. You approve and send.';
+
+  @override
+  String get inbound => 'Incoming (approved orders)';
+
+  @override
+  String get safetyStock => 'Safety stock';
+
+  @override
+  String get orderUpTo => 'Order-up-to level';
+
+  @override
+  String get confidenceMethod =>
+      'Score = 40% history coverage + 30% input completeness + 30% (1 − forecast error).';
+
+  @override
+  String get asNoSeasonality =>
+      'No seasonality or promotion adjustment applied.';
+
+  @override
+  String asStockoutExcluded(String days) {
+    return '$days out-of-stock days excluded from the demand average.';
+  }
+
+  @override
+  String get asLeadDefault => 'Lead time unknown: 7 days assumed.';
+
+  @override
+  String asShortHistory(String days) {
+    return 'Short history: safety stock set to $days days of demand.';
+  }
+
+  @override
+  String get asShelfLifeCap => 'Quantity capped by shelf life.';
+
+  @override
+  String get asMaxStockCap => 'Quantity capped by maximum stock.';
+
+  @override
+  String get missUnitCost => 'Unit cost';
+
+  @override
+  String get missLeadTime => 'Supplier lead time';
+
+  @override
+  String get missMoq => 'MOQ / case size';
+
+  @override
+  String get missSupplier => 'Preferred supplier';
+
+  @override
+  String get noSupplierWarn => 'No supplier set, so no order can be drafted.';
+
+  @override
+  String get listPrice => 'List price';
+
+  @override
+  String get discountLabel => 'Discount';
+
+  @override
+  String get baselineQty => 'Normal sales in the period (units)';
+
+  @override
+  String get campaignCost => 'Fixed campaign cost';
+
+  @override
+  String get expectedQty => 'Expected sales with discount (units)';
+
+  @override
+  String get newPrice => 'New price';
+
+  @override
+  String get marginBefore => 'Margin before';
+
+  @override
+  String get marginAfter => 'Margin after';
+
+  @override
+  String get requiredUplift => 'Extra volume needed to keep profit';
+
+  @override
+  String get breakEvenQty => 'Break-even units';
+
+  @override
+  String priceFloor(String pct) {
+    return 'Price floor (min. margin $pct)';
+  }
+
+  @override
+  String get belowCostWarn =>
+      'This price is at or below cost. No extra volume can recover the profit.';
+
+  @override
+  String get belowFloorWarn => 'Below your minimum margin policy.';
+
+  @override
+  String get incrementalProfit => 'Profit impact vs. normal';
+
+  @override
+  String explanationUplift(String pct, String mult) {
+    return 'To earn the same gross profit you need to sell $pct more units ($mult× normal).';
+  }
+
+  @override
+  String get pickProduct => 'Pick a product (optional)';
+
+  @override
+  String get scenarioNote =>
+      'Scenarios are estimates. No price sensitivity is assumed: enter your own expected volume.';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get easternDigits => 'Eastern Arabic digits (٠١٢٣)';
+
+  @override
+  String get businessProfile => 'Business profile';
+
+  @override
+  String get taxMode => 'VAT mode';
+
+  @override
+  String get taxNone => 'No VAT';
+
+  @override
+  String get taxExclusive => 'Prices exclude VAT';
+
+  @override
+  String get taxInclusive => 'Prices include VAT';
+
+  @override
+  String get taxRate => 'VAT rate %';
+
+  @override
+  String get minMargin => 'Minimum margin %';
+
+  @override
+  String get allowNegativeStock => 'Allow selling without stock';
+
+  @override
+  String get monthlyTarget => 'Monthly sales target';
+
+  @override
+  String get about => 'About & disclaimers';
+
+  @override
+  String get disclaimerTax =>
+      'Invoices here are not Egyptian Tax Authority e-invoices or e-receipts.';
+
+  @override
+  String get disclaimerAi =>
+      'Advice is an estimate with stated assumptions, never a guarantee.';
+
+  @override
+  String get signOut => 'Leave this business';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get noData => 'No data for this period';
+
+  @override
+  String get payablesTitle => 'Supplier payables';
+
+  @override
+  String get addSupplier => 'Add supplier';
+
+  @override
+  String get noSuppliers => 'No suppliers yet';
+
+  @override
+  String get pending => 'Pending';
+}

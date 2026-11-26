@@ -1,0 +1,507 @@
+{
+  "@@locale": "en",
+  "appName": "BizPilot",
+  "tagline": "Your business. One dashboard.",
+  "navHome": "Home",
+  "navSales": "Sales",
+  "navInventory": "Inventory",
+  "navFinance": "Finance",
+  "navMore": "More",
+  "save": "Save",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "close": "Close",
+  "add": "Add",
+  "edit": "Edit",
+  "all": "All",
+  "optional": "Optional",
+  "seeAll": "See all",
+  "demoBanner": "Demo data · resets when the app restarts",
+  "localModeNote": "Local preview: data stays on this device until cloud sync is connected.",
+  "errNameRequired": "Name is required.",
+  "errInvalidAmount": "Enter a valid amount greater than zero.",
+  "errInvalidDiscount": "Discount must be between 0% and 99%.",
+  "errInsufficientStock": "Not enough stock for {name}.",
+  "@errInsufficientStock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errInvalidState": "This action isn't allowed in the document's current status.",
+  "errEmptyInvoice": "Add at least one item.",
+  "errNothingToPay": "There is no open balance to pay.",
+  "errOverpayment": "Amount is more than the open balance.",
+  "errHasPayments": "Invoices with payments or returns can't be voided. Use a return instead.",
+  "errReturnExceeds": "Return quantity is more than what was sold.",
+  "errReasonRequired": "A reason is required.",
+  "errAccountRequired": "Choose an account.",
+  "errSupplierRequired": "Choose a supplier.",
+  "errGeneric": "Something went wrong. Please try again.",
+  "msgSaved": "Saved",
+  "msgInvoiceConfirmed": "Invoice {number} confirmed",
+  "@msgInvoiceConfirmed": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPaymentRecorded": "Payment recorded",
+  "welcomeTitle": "Welcome to BizPilot",
+  "welcomeBody": "Sales, stock, cash and smart purchasing advice, in Arabic or English.",
+  "chooseLanguage": "Language",
+  "exploreDemo": "Explore a demo business",
+  "exploreDemoHint": "A food distributor with 75 days of realistic activity",
+  "setupMyBusiness": "Set up my business",
+  "businessName": "Business name",
+  "businessType": "Business type",
+  "currency": "Currency",
+  "typeDistribution": "Wholesale / distribution",
+  "typeRetail": "Retail shop",
+  "typeBrand": "Brand / online seller",
+  "typeServices": "Services",
+  "createBusiness": "Create business",
+  "disclaimerManagement": "BizPilot is management reporting, not statutory accounting or tax filing.",
+  "rangeToday": "Today",
+  "rangeLast7": "7 days",
+  "rangeThisMonth": "This month",
+  "rangeLastMonth": "Last month",
+  "kpiNetSales": "Net sales",
+  "kpiGrossProfit": "Gross profit",
+  "kpiMargin": "Margin {value}",
+  "@kpiMargin": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiOperatingProfit": "Operating profit (est.)",
+  "kpiExpenses": "Expenses",
+  "kpiCash": "Cash balance",
+  "kpiReceivables": "Receivables",
+  "kpiPayables": "Payables",
+  "kpiInventoryValue": "Inventory value",
+  "kpiTarget": "{pct} of target",
+  "@kpiTarget": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueAmount": "{amount} overdue",
+  "@overdueAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicesCount": "{count} invoices",
+  "@invoicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "partialCostData": "Partial cost data",
+  "basedOnRecordedExpenses": "Based on recorded expenses",
+  "allAccounts": "All accounts",
+  "stockItemsAtRisk": "{count} items at risk",
+  "@stockItemsAtRisk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesTrend": "Sales trend",
+  "topProducts": "Top products",
+  "alerts": "Alerts",
+  "noAlerts": "All clear. Nothing needs attention.",
+  "quickActions": "Quick actions",
+  "alertOutOfStock": "{count} products out of stock",
+  "@alertOutOfStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertLowStock": "{count} products at or below reorder point",
+  "@alertLowStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertOverdue": "{count} overdue invoices ({amount})",
+  "@alertOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDraftPos": "{count} purchase orders awaiting approval",
+  "@alertDraftPos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertDraftInvoices": "{count} draft invoices not confirmed",
+  "@alertDraftInvoices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionNewSale": "New sale",
+  "actionExpense": "Expense",
+  "actionReceivePayment": "Receive payment",
+  "actionAddProduct": "Add product",
+  "aiPartner": "Commercial Partner",
+  "invoices": "Invoices",
+  "customers": "Customers",
+  "filterDrafts": "Drafts",
+  "filterUnpaid": "Unpaid",
+  "filterPaid": "Paid",
+  "walkIn": "Walk-in customer",
+  "statusDraft": "Draft",
+  "statusPaid": "Paid",
+  "statusPartial": "Partly paid",
+  "statusUnpaid": "Unpaid",
+  "statusVoided": "Voided",
+  "statusOverdue": "Overdue",
+  "noInvoices": "No invoices here yet",
+  "noInvoicesHint": "Create a sale to see it here.",
+  "newSale": "New sale",
+  "customer": "Customer",
+  "date": "Date",
+  "addItem": "Add item",
+  "items": "Items",
+  "qty": "Quantity",
+  "unitPrice": "Unit price",
+  "discountPct": "Discount %",
+  "invoiceDiscount": "Invoice discount (amount)",
+  "gross": "Gross",
+  "discount": "Discount",
+  "net": "Net",
+  "tax": "VAT",
+  "total": "Total",
+  "estMargin": "Est. margin",
+  "saveDraft": "Save draft",
+  "confirmSale": "Confirm sale",
+  "confirmSaleHint": "Confirming reduces stock and records revenue. Confirmed invoices can't be deleted, only voided or returned.",
+  "unitPiece": "Piece",
+  "unitCase": "Case ({size} pcs)",
+  "@unitCase": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "pcs": "pcs",
+  "invoice": "Invoice",
+  "draftInvoice": "Draft invoice",
+  "balance": "Balance",
+  "paid": "Paid",
+  "returned": "Returned",
+  "payments": "Payments",
+  "recordPayment": "Record payment",
+  "amount": "Amount",
+  "account": "Account",
+  "method": "Method",
+  "methodCash": "Cash",
+  "methodBank": "Bank transfer",
+  "methodWallet": "Mobile wallet",
+  "methodCard": "Card",
+  "methodOther": "Other",
+  "returnItems": "Return items",
+  "restock": "Put back in stock",
+  "reason": "Reason",
+  "voidInvoice": "Void invoice",
+  "voidConfirm": "Void this invoice? Stock is returned and the action is kept in the audit trail.",
+  "discardDraft": "Discard draft",
+  "dueDate": "Due {date}",
+  "@dueDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "grossProfitLabel": "Gross profit",
+  "selectProduct": "Select product",
+  "inStock": "{qty} in stock",
+  "@inStock": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "customerBalance": "Balance due",
+  "openInvoices": "Open invoices",
+  "phone": "Phone",
+  "addCustomer": "Add customer",
+  "termsDays": "Payment terms (days)",
+  "noCustomers": "No customers yet",
+  "products": "Products",
+  "purchasing": "Purchasing",
+  "searchProducts": "Search products",
+  "stockOut": "Out of stock",
+  "stockLow": "Low stock",
+  "stockOk": "In stock",
+  "stockOver": "Overstock",
+  "onHand": "On hand",
+  "avgCost": "Avg. cost",
+  "price": "Price",
+  "markup": "Markup",
+  "margin": "Margin",
+  "stockValue": "Stock value",
+  "reorderPoint": "Reorder point",
+  "movements": "Stock movements",
+  "adjustStock": "Adjust stock",
+  "adjustQty": "Quantity change (+/−)",
+  "adjustHint": "Use a negative number for damage or loss.",
+  "movOpening": "Opening balance",
+  "movPurchase": "Purchase receipt",
+  "movSale": "Sale",
+  "movReturn": "Customer return",
+  "movAdjustment": "Adjustment",
+  "movVoid": "Void reversal",
+  "addProduct": "Add product",
+  "productName": "Product name",
+  "sku": "SKU",
+  "category": "Category",
+  "sellingPrice": "Selling price (per piece)",
+  "unitCost": "Unit cost",
+  "caseSize": "Pieces per case",
+  "openingStock": "Opening stock (pieces)",
+  "supplier": "Supplier",
+  "leadTime": "Lead time (days)",
+  "moq": "Minimum order (pieces)",
+  "shelfLife": "Shelf life (days)",
+  "adviseBuy": "Purchase advice",
+  "checkDiscount": "Check a discount",
+  "noProducts": "No products yet",
+  "purchaseOrders": "Purchase orders",
+  "poDraft": "Awaiting approval",
+  "poApproved": "Approved",
+  "poReceived": "Received",
+  "poCancelled": "Cancelled",
+  "approve": "Approve",
+  "receiveGoods": "Receive goods",
+  "paySupplier": "Pay supplier",
+  "fromAdvisor": "From Purchase Advisor",
+  "orderValue": "Order value",
+  "payable": "Payable",
+  "poApproveHint": "Approving doesn't send anything. You share the order with your supplier yourself.",
+  "receiveHint": "Receiving adds stock and updates the average cost.",
+  "noPos": "No purchase orders yet",
+  "suppliers": "Suppliers",
+  "cancelPo": "Cancel order",
+  "accounts": "Accounts",
+  "profitAndLoss": "Profit & loss (management)",
+  "grossSales": "Gross sales",
+  "discounts": "Discounts",
+  "returnsLabel": "Returns",
+  "netSales": "Net sales",
+  "cogs": "Cost of goods sold",
+  "grossProfit": "Gross profit",
+  "inventoryLosses": "Inventory losses",
+  "operatingExpenses": "Operating expenses",
+  "operatingProfit": "Operating profit (estimate)",
+  "receivablesAging": "Receivables aging",
+  "agingCurrent": "Not due",
+  "aging1to30": "1–30 days",
+  "aging31to60": "31–60 days",
+  "aging61to90": "61–90 days",
+  "aging90": "90+ days",
+  "expensesLabel": "Expenses",
+  "recordExpense": "Record expense",
+  "catRent": "Rent",
+  "catSalaries": "Salaries",
+  "catFuel": "Fuel & transport",
+  "catUtilities": "Utilities",
+  "catMarketing": "Marketing",
+  "catOther": "Other",
+  "note": "Note",
+  "collections": "Collections",
+  "advisorIntro": "Advice from your own data. Every number is calculated by BizPilot, not guessed by AI, and you approve every action.",
+  "purchaseAdvisor": "Purchase Advisor",
+  "purchaseAdvisorDesc": "What to buy, how much and when.",
+  "discountCalculator": "Discount & price check",
+  "discountCalculatorDesc": "Is this discount worth it?",
+  "aiChat": "Ask BizPilot (AI chat)",
+  "aiChatDesc": "Arabic & English chat that explains your numbers. Available once an AI provider is connected.",
+  "comingSoon": "Coming soon",
+  "urgencyCritical": "Order now",
+  "urgencyHigh": "Order this week",
+  "urgencyNormal": "Plan ahead",
+  "urgencyNone": "No need",
+  "recommendedQty": "Recommended",
+  "rangeQty": "Range {low}–{high}",
+  "@rangeQty": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "daysCover": "Days of cover",
+  "daysValue": "{days} days",
+  "@daysValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "avgDemand": "Avg. daily demand",
+  "confidence": "Confidence",
+  "confHigh": "High",
+  "confMedium": "Medium",
+  "confLow": "Low",
+  "totalToBuy": "Suggested purchase value",
+  "cashAvailable": "Cash available: {amount}",
+  "@cashAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashWarning": "Suggested purchases exceed available cash. Prioritise critical items.",
+  "createDraftPos": "Create draft orders",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "draftsCreated": "{count} draft purchase orders created. Approve them in Purchasing.",
+  "@draftsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingToOrder": "Nothing to order right now.",
+  "howCalculated": "How this is calculated",
+  "assumptionsLabel": "Assumptions",
+  "missingInputs": "Missing inputs",
+  "dataSource": "Source: confirmed sales and stock ledger, last {days} days.",
+  "@dataSource": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "noAutoSend": "BizPilot never sends orders automatically. You approve and send.",
+  "inbound": "Incoming (approved orders)",
+  "safetyStock": "Safety stock",
+  "orderUpTo": "Order-up-to level",
+  "confidenceMethod": "Score = 40% history coverage + 30% input completeness + 30% (1 − forecast error).",
+  "asNoSeasonality": "No seasonality or promotion adjustment applied.",
+  "asStockoutExcluded": "{days} out-of-stock days excluded from the demand average.",
+  "@asStockoutExcluded": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "asLeadDefault": "Lead time unknown: 7 days assumed.",
+  "asShortHistory": "Short history: safety stock set to {days} days of demand.",
+  "@asShortHistory": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "asShelfLifeCap": "Quantity capped by shelf life.",
+  "asMaxStockCap": "Quantity capped by maximum stock.",
+  "missUnitCost": "Unit cost",
+  "missLeadTime": "Supplier lead time",
+  "missMoq": "MOQ / case size",
+  "missSupplier": "Preferred supplier",
+  "noSupplierWarn": "No supplier set, so no order can be drafted.",
+  "listPrice": "List price",
+  "discountLabel": "Discount",
+  "baselineQty": "Normal sales in the period (units)",
+  "campaignCost": "Fixed campaign cost",
+  "expectedQty": "Expected sales with discount (units)",
+  "newPrice": "New price",
+  "marginBefore": "Margin before",
+  "marginAfter": "Margin after",
+  "requiredUplift": "Extra volume needed to keep profit",
+  "breakEvenQty": "Break-even units",
+  "priceFloor": "Price floor (min. margin {pct})",
+  "@priceFloor": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "belowCostWarn": "This price is at or below cost. No extra volume can recover the profit.",
+  "belowFloorWarn": "Below your minimum margin policy.",
+  "incrementalProfit": "Profit impact vs. normal",
+  "explanationUplift": "To earn the same gross profit you need to sell {pct} more units ({mult}× normal).",
+  "@explanationUplift": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "pickProduct": "Pick a product (optional)",
+  "scenarioNote": "Scenarios are estimates. No price sensitivity is assumed: enter your own expected volume.",
+  "settings": "Settings",
+  "language": "Language",
+  "easternDigits": "Eastern Arabic digits (٠١٢٣)",
+  "businessProfile": "Business profile",
+  "taxMode": "VAT mode",
+  "taxNone": "No VAT",
+  "taxExclusive": "Prices exclude VAT",
+  "taxInclusive": "Prices include VAT",
+  "taxRate": "VAT rate %",
+  "minMargin": "Minimum margin %",
+  "allowNegativeStock": "Allow selling without stock",
+  "monthlyTarget": "Monthly sales target",
+  "about": "About & disclaimers",
+  "disclaimerTax": "Invoices here are not Egyptian Tax Authority e-invoices or e-receipts.",
+  "disclaimerAi": "Advice is an estimate with stated assumptions, never a guarantee.",
+  "signOut": "Leave this business",
+  "reports": "Reports",
+  "noData": "No data for this period",
+  "payablesTitle": "Supplier payables",
+  "addSupplier": "Add supplier",
+  "noSuppliers": "No suppliers yet",
+  "pending": "Pending"
+}

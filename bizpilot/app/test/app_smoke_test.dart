@@ -1,0 +1,55 @@
+import 'package:bizpilot/main.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  setUpAll(() async => initializeDateFormatting());
+
+  Future<void> boot(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const ProviderScope(child: BizPilotApp()));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('onboarding → demo → all tabs render (English, LTR)', (tester) async {
+    await boot(tester);
+    expect(find.text('Welcome to BizPilot'), findsOneWidget);
+    await tester.tap(find.text('Explore a demo business'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delta Food Distribution'), findsOneWidget);
+    expect(find.text('Net sales'), findsOneWidget);
+    for (final tab in ['Sales', 'Inventory', 'Finance', 'More', 'Home']) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Arabic switches the whole app to RTL', (tester) async {
+    await boot(tester);
+    await tester.tap(find.text('العربية'));
+    await tester.pumpAndSettle();
+    expect(find.text('مرحبًا بك في بيزبايلوت'), findsOneWidget);
+    await tester.tap(find.text('جرّب نشاطًا تجريبيًا'));
+    await tester.pumpAndSettle();
+    expect(find.text('دلتا لتوزيع المواد الغذائية'), findsOneWidget);
+    final dir = Directionality.of(tester.element(find.text('صافي المبيعات')));
+    expect(dir, TextDirection.rtl);
+  });
+
+  testWidgets('purchase advisor opens from home and shows recommendations', (tester) async {
+    await boot(tester);
+    await tester.tap(find.text('Explore a demo business'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Commercial Partner'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Purchase Advisor'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Create draft orders'), findsOneWidget);
+    expect(find.text('Order now'), findsWidgets);
+  });
+}

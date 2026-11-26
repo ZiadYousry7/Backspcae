@@ -1,0 +1,42 @@
+name: bizpilot
+description: "BizPilot: business management and commercial intelligence for SMBs."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  bizpilot_calc:
+    path: ../packages/bizpilot_calc
+  decimal: ^3.2.7
+  fl_chart: ^1.3.1
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  intl: ^0.20.3
+  material_ui: ^1.1.0
+  uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic_400Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic_600SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic_700Bold.ttf
+          weight: 700
