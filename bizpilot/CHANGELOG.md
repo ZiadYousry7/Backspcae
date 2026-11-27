@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0] 2026-11-27: Stability fix, simpler "Clear Blue" UI, motion tied to work
+### Fixed
+- Preview crashed / overheated phones: the animated full-screen background repainted the whole app every frame (idle 3 fps under a 6x CPU throttle). Backgrounds are now static, looping effects removed, backdrop blur removed, unused icon fonts no longer loaded. Same test: idle 55 fps, JS heap 40 → 33 MB, faster start.
+- Saving a form opened directly by link no longer tries to go back to a missing screen.
+- Account dropdowns no longer overflow on narrow screens.
+### Changed
+- Light, readable blue theme; Home simplified to one summary card (tap or swipe between sales / profit / cash), 4 quick actions, today's recommendation, up to 3 alerts, 4 indicators and the chart.
+### Added
+- Success animation after every operation (check draws itself, sparks, fade), chart grow-in animation.
+
 ## [0.3.0] 2026-11-27: Midnight Blue redesign, interactive motion, Easy Access
 - New single "Midnight Blue" look: deep blue canvas with drifting light, glass cards, electric-blue / cyan glows.
 - Interactive motion: 3D tilt + glare that follows the finger on cards, swipeable 3D card deck (sales, profit, cash), sliding segmented controls, chart you can switch (line / bars) and scrub with haptic ticks, pull-to-refresh, swipe an unpaid invoice to record a payment.

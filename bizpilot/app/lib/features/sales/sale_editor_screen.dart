@@ -153,8 +153,8 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
       }
     });
     if (!ok) return;
-    showMessage(context, number != null ? l.msgInvoiceConfirmed(number!) : l.msgSaved);
-    context.pop();
+    showSuccess(context, number != null ? l.msgInvoiceConfirmed(number!) : l.msgSaved);
+    if (context.canPop()) context.pop();
     if (id != null) context.push('/invoice/$id');
   }
 

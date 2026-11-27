@@ -17,8 +17,19 @@ for f in "${files[@]}"; do
   mkdir -p "$OUT/$(dirname "$f")" && cp "$f" "$OUT/$f"
 done
 python3 - "$OUT" <<'PY'
-import sys
+import json, os, sys
 out = sys.argv[1]
+# Drop icon-font weights the app never uses (they are loaded at startup).
+unused = {'PhosphorDuotone', 'PhosphorLight', 'PhosphorThin'}
+fm_path = os.path.join(out, 'assets', 'FontManifest.json')
+fm = json.load(open(fm_path))
+for fam in fm:
+    if fam['family'].split('/')[-1] in unused:
+        for f in fam['fonts']:
+            p = os.path.join(out, 'assets', f['asset'])
+            if os.path.exists(p):
+                os.remove(p)
+json.dump([f for f in fm if f['family'].split('/')[-1] not in unused], open(fm_path, 'w'))
 boot = open('flutter_bootstrap.js').read()
 loader = boot[:boot.rindex('_flutter.loader.load(')].rstrip()
 tpl = open('../../tool/preview/index.template.html').read()

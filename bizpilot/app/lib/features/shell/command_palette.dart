@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,17 +19,11 @@ Future<void> showCommandPalette(BuildContext context, {required void Function(in
       pageBuilder: (_, _, _) => _Palette(goBranch: goBranch),
       transitionBuilder: (context, a, _, child) {
         final c = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-        return AnimatedBuilder(
-          animation: c,
-          builder: (context, _) => BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 12 * c.value, sigmaY: 12 * c.value),
-            child: ColoredBox(
-              color: Tokens.bg0.withValues(alpha: 0.6 * c.value),
-              child: SlideTransition(
-                position: Tween(begin: const Offset(0, -0.04), end: Offset.zero).animate(c),
-                child: FadeTransition(opacity: c, child: child),
-              ),
-            ),
+        return ColoredBox(
+          color: Tokens.ink.withValues(alpha: 0.38 * c.value),
+          child: SlideTransition(
+            position: Tween(begin: const Offset(0, -0.04), end: Offset.zero).animate(c),
+            child: FadeTransition(opacity: c, child: child),
           ),
         );
       },
@@ -104,7 +96,7 @@ class _PaletteState extends ConsumerState<_Palette> {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(AppIcons.close),
                     ),
-                    fillColor: const Color(0xFF0E1E50),
+                    fillColor: Colors.white,
                   ),
                 ),
                 const SizedBox(height: Tokens.space3),

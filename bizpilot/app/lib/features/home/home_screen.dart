@@ -35,6 +35,8 @@ List<double> _smooth(List<double> v) => [
         }(),
     ];
 
+/// Home: one clear summary card, quick actions, what needs attention, then
+/// the details. Motion only on entry or when the user touches something.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -54,6 +56,17 @@ class HomeScreen extends ConsumerWidget {
     final hour = DateTime.now().hour;
     final greeting = hour < 12 ? l.goodMorning : (hour < 17 ? l.goodAfternoon : l.goodEvening);
     final atRisk = k.lowStock.length + k.outOfStock.length;
+
+    final alerts = <(IconData, Tone, String, VoidCallback)>[
+      if (k.outOfStock.isNotEmpty)
+        (AppIcons.prohibit, Tone.danger, l.alertOutOfStock(k.outOfStock.length), () => context.push('/advisor/purchase')),
+      if (k.overdueCount > 0)
+        (AppIcons.warningAmberRounded, Tone.danger, l.alertOverdue(k.overdueCount, f.money(k.overdueReceivables, compact: true)), () => goBranch(3)),
+      if (k.lowStock.isNotEmpty)
+        (AppIcons.trendingDown, Tone.warning, l.alertLowStock(k.lowStock.length), () => context.push('/advisor/purchase')),
+      if (k.draftPos > 0) (AppIcons.clipboardText, Tone.info, l.alertDraftPos(k.draftPos), () => goBranch(2)),
+      if (k.draftInvoices > 0) (AppIcons.editNote, Tone.info, l.alertDraftInvoices(k.draftInvoices), () => goBranch(1)),
+    ].take(3).toList();
 
     final tiles = <Widget>[
       KpiTile(
@@ -96,85 +109,36 @@ class HomeScreen extends ConsumerWidget {
         subtitleTone: Tone.warning,
         onTap: () => goBranch(2),
       ),
-      KpiTile(
-        title: l.collections,
-        value: f.money(k.collections, compact: true),
-        amount: k.collections.toDouble(),
-        format: compact,
-        icon: AppIcons.money,
-        tone: Tone.positive,
-        subtitle: l.invoicesCount(k.invoiceCount),
-        onTap: () => goBranch(1),
-      ),
-      KpiTile(
-        title: l.kpiOperatingProfit,
-        value: f.money(k.operatingProfit, compact: true),
-        amount: k.operatingProfit.toDouble(),
-        format: compact,
-        icon: AppIcons.coins,
-        tone: Tone.info,
-        subtitle: l.basedOnRecordedExpenses,
-        subtitleTone: k.operatingProfit < Decimal.zero ? Tone.danger : Tone.neutral,
-        onTap: () => goBranch(3),
-      ),
-    ];
-
-    final alerts = <(IconData, Tone, String, VoidCallback)>[
-      if (k.outOfStock.isNotEmpty)
-        (AppIcons.prohibit, Tone.danger, l.alertOutOfStock(k.outOfStock.length), () => context.push('/advisor/purchase')),
-      if (k.lowStock.isNotEmpty)
-        (AppIcons.trendingDown, Tone.warning, l.alertLowStock(k.lowStock.length), () => context.push('/advisor/purchase')),
-      if (k.overdueCount > 0)
-        (AppIcons.warningAmberRounded, Tone.danger, l.alertOverdue(k.overdueCount, f.money(k.overdueReceivables, compact: true)), () => goBranch(3)),
-      if (k.draftPos > 0) (AppIcons.clipboardText, Tone.info, l.alertDraftPos(k.draftPos), () => goBranch(2)),
-      if (k.draftInvoices > 0) (AppIcons.editNote, Tone.info, l.alertDraftInvoices(k.draftInvoices), () => goBranch(1)),
     ];
 
     return Scaffold(
       body: RefreshIndicator(
-        color: Tokens.cyan,
-        backgroundColor: Tokens.surfaceHigh,
+        color: Tokens.blue,
         onRefresh: () async {
           HapticFeedback.mediumImpact();
           ref.read(ledgerProvider.notifier).run((_) {});
-          await Future<void>.delayed(const Duration(milliseconds: 500));
+          await Future<void>.delayed(const Duration(milliseconds: 400));
         },
         child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(), slivers: [
           SliverSafeArea(
             bottom: false,
             sliver: SliverPadding(
-              padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space3, Tokens.space4, 0),
+              padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space3, Tokens.space4, 140),
               sliver: SliverList.list(children: [
-                // ---------------------------------------------------- header
                 Row(children: [
-                  const BrandMark(size: 46, glow: true),
+                  const BrandMark(size: 44),
                   const SizedBox(width: Tokens.space3),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(greeting, style: const TextStyle(color: Tokens.muted, fontSize: 13)),
                       Text(ledger.business.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                          maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                     ]),
                   ),
-                  _RoundButton(
-                    icon: AppIcons.search,
-                    label: l.searchTitle,
-                    onTap: () => showCommandPalette(context, goBranch: goBranch),
-                  ),
+                  _RoundButton(icon: AppIcons.search, label: l.searchTitle, onTap: () => showCommandPalette(context, goBranch: goBranch)),
                   const SizedBox(width: 8),
                   _RoundButton(icon: AppIcons.gearFill, label: l.navMore, onTap: () => goBranch(4)),
-                  const SizedBox(width: 8),
-                  _AiButton(label: l.aiPartner),
-                ]).animate().fadeIn(duration: Tokens.medium).slideY(begin: -0.4, end: 0, curve: Curves.easeOutCubic),
-                if (ledger.business.isDemo) ...[
-                  const SizedBox(height: Tokens.space3),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: _Chip(icon: AppIcons.scienceOutlined, text: l.demoBanner, color: Tokens.warning),
-                  ),
-                ],
+                ]).animate().fadeIn(duration: Tokens.medium).slideY(begin: -0.3, end: 0, curve: Curves.easeOutCubic),
                 const SizedBox(height: Tokens.space4),
                 SlidingSegments(
                   labels: [for (final p in RangePreset.values) _rangeLabel(l, p)],
@@ -182,63 +146,59 @@ class HomeScreen extends ConsumerWidget {
                   onChanged: (i) => ref.read(rangeProvider.notifier).set(RangePreset.values[i]),
                 ).enter(1),
                 const SizedBox(height: Tokens.space4),
-              ]),
-            ),
-          ),
-          // ------------------------------------------------- swipeable deck
-          SliverToBoxAdapter(child: _Deck(k: k, preset: preset).enter(2, dy: 0.12)),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space4, Tokens.space4, 140),
-            sliver: SliverList.list(children: [
-              _QuickRow(goBranch: goBranch).enter(3),
-              const SizedBox(height: Tokens.space4),
-              _InsightCard(count: advice.length, value: f.money(adviceValue, compact: true)).enter(4),
-              SectionHeader(_rangeLabel(l, preset)),
-              LayoutBuilder(builder: (context, c) {
-                final cols = c.maxWidth >= 900 ? 3 : 2;
-                return GridView(
+                _HeroCard(k: k, preset: preset).enter(2, dy: 0.1),
+                if (ledger.business.isDemo) ...[
+                  const SizedBox(height: Tokens.space2),
+                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    const Icon(AppIcons.scienceOutlined, size: 13, color: Tokens.faint),
+                    const SizedBox(width: 6),
+                    Flexible(child: Text(l.demoBanner, style: const TextStyle(color: Tokens.faint, fontSize: 11))),
+                  ]),
+                ],
+                const SizedBox(height: Tokens.space4),
+                _QuickRow(goBranch: goBranch).enter(3),
+                const SizedBox(height: Tokens.space4),
+                _InsightCard(count: advice.length, value: f.money(adviceValue, compact: true)).enter(4),
+                SectionHeader(l.alerts),
+                SoftCard(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: alerts.isEmpty
+                      ? ListTile(leading: const IconBadge(AppIcons.checkCircle, color: Tokens.positive), title: Text(l.noAlerts))
+                      : Column(children: [
+                          for (var i = 0; i < alerts.length; i++)
+                            ListTile(
+                              leading: IconBadge(alerts[i].$1, color: alerts[i].$2.color(Theme.of(context).colorScheme)),
+                              title: Text(alerts[i].$3, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                              trailing: const Icon(AppIcons.chevronRight, size: 16, color: Tokens.faint),
+                              onTap: alerts[i].$4,
+                            ).enter(i, dy: 0.15),
+                        ]),
+                ).enter(5),
+                SectionHeader(_rangeLabel(l, preset)),
+                GridView(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.zero,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: cols,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
                     mainAxisSpacing: Tokens.space3,
                     crossAxisSpacing: Tokens.space3,
                     mainAxisExtent: 128,
                   ),
-                  children: [for (var i = 0; i < tiles.length; i++) TiltCard(maxAngle: 0.12, child: tiles[i]).enter(i + 5)],
-                );
-              }),
-              SectionHeader(l.salesTrend),
-              _TrendCard(k: k),
-              SectionHeader(l.alerts),
-              SoftCard(
-                padding: const EdgeInsets.symmetric(vertical: Tokens.space2),
-                child: alerts.isEmpty
-                    ? ListTile(leading: const IconBadge(AppIcons.checkCircle, color: Tokens.positive), title: Text(l.noAlerts))
-                    : Column(children: [
-                        for (var i = 0; i < alerts.length; i++)
-                          ListTile(
-                            leading: IconBadge(alerts[i].$1, color: alerts[i].$2.color(Theme.of(context).colorScheme)),
-                            title: Text(alerts[i].$3, style: const TextStyle(fontWeight: FontWeight.w600)),
-                            trailing: const Icon(AppIcons.chevronRight, size: 16, color: Tokens.muted),
-                            onTap: alerts[i].$4,
-                          ).enter(i, dy: 0.15),
-                      ]),
-              ),
-              SectionHeader(l.topProducts),
-              SoftCard(child: _TopProducts(k: k, f: f)),
-              const SizedBox(height: Tokens.space4),
-              Text(l.disclaimerManagement, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-            ]),
+                  children: [for (var i = 0; i < tiles.length; i++) tiles[i].enter(i + 6)],
+                ),
+                SectionHeader(l.salesTrend),
+                RepaintBoundary(child: _TrendCard(k: k, preset: preset)),
+                const SizedBox(height: Tokens.space4),
+                Text(l.disclaimerManagement, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+              ]),
+            ),
           ),
         ]),
       ),
     );
   }
 }
-
-// ============================================================ header bits
 
 class _RoundButton extends StatelessWidget {
   const _RoundButton({required this.icon, required this.label, required this.onTap});
@@ -259,340 +219,194 @@ class _RoundButton extends StatelessWidget {
               width: 46,
               height: 46,
               decoration: BoxDecoration(
-                color: const Color(0xFF0E1E50),
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Tokens.line),
+                boxShadow: Tokens.softShadow(context),
               ),
-              child: Icon(icon, size: 21, color: Tokens.ice),
+              child: Icon(icon, size: 21, color: Tokens.text),
             ),
           ),
         ),
       );
 }
 
-class _AiButton extends StatelessWidget {
-  const _AiButton({required this.label});
-  final String label;
+// ============================================================ hero card
 
-  @override
-  Widget build(BuildContext context) {
-    Widget button = Pressable(
-      onTap: () => context.push('/advisor'),
-      scale: 0.9,
-      child: Container(
-        width: 46,
-        height: 46,
-        decoration: BoxDecoration(
-          gradient: Tokens.aiGradient,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-          boxShadow: Tokens.glow(Tokens.cyan, strength: 0.55, blur: 20),
-        ),
-        child: const Icon(AppIcons.autoAwesome, size: 22, color: Colors.white),
-      ),
-    );
-    if (!reduceMotion(context)) {
-      button = button.animate(onPlay: (c) => c.repeat()).shimmer(delay: 2200.ms, duration: 1400.ms, color: Colors.white.withValues(alpha: 0.6));
-    }
-    return Tooltip(message: label, child: Semantics(button: true, label: label, child: button));
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.icon, required this.text, required this.color});
-  final IconData icon;
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: color.withValues(alpha: 0.3)),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 14, color: color),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700)),
-          ),
-        ]),
-      );
-}
-
-// ================================================================== deck
-
-/// Three "bank-card" summaries. Swipe: cards rotate in 3D (cover-flow);
-/// touch: the card tilts toward the finger.
-class _Deck extends ConsumerStatefulWidget {
-  const _Deck({required this.k, required this.preset});
+/// One summary card. Tap a chip (or swipe the card) to switch between
+/// sales, profit and cash; the number animates to the new value.
+class _HeroCard extends ConsumerStatefulWidget {
+  const _HeroCard({required this.k, required this.preset});
   final Kpis k;
   final RangePreset preset;
   @override
-  ConsumerState<_Deck> createState() => _DeckState();
+  ConsumerState<_HeroCard> createState() => _HeroCardState();
 }
 
-class _DeckState extends ConsumerState<_Deck> {
-  final _pc = PageController(viewportFraction: 0.86);
-  int _page = 0;
+class _HeroCardState extends ConsumerState<_HeroCard> {
+  int _metric = 0;
 
-  @override
-  void dispose() {
-    _pc.dispose();
-    super.dispose();
+  void _select(int i) {
+    if (i == _metric) return;
+    HapticFeedback.selectionClick();
+    setState(() => _metric = i);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final cards = [_salesCard(context), _profitCard(context), _cashCard(context)];
-    return Column(children: [
-      SizedBox(
-        height: 224,
-        child: PageView.builder(
-          controller: _pc,
-          clipBehavior: Clip.none,
-          itemCount: cards.length,
-          onPageChanged: (i) {
-            HapticFeedback.selectionClick();
-            setState(() => _page = i);
-          },
-          itemBuilder: (context, i) => AnimatedBuilder(
-            animation: _pc,
-            builder: (context, child) {
-              final page = _pc.hasClients && _pc.position.haveDimensions ? (_pc.page ?? 0) : 0.0;
-              final d = (i - page).clamp(-1.0, 1.0);
-              final m = Matrix4.identity()
-                ..setEntry(3, 2, 0.0012)
-                ..rotateY(-d * 0.45)
-                ..scaleByDouble(1 - 0.1 * d.abs(), 1 - 0.1 * d.abs(), 1, 1);
-              return Opacity(
-                opacity: (1 - 0.35 * d.abs()).clamp(0.0, 1.0),
-                child: Transform(alignment: Alignment.center, transform: m, child: child),
-              );
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: TiltCard(maxAngle: 0.14, radius: 28, child: cards[i]),
-            ),
-          ),
-        ),
-      ),
-      const SizedBox(height: Tokens.space3),
-      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        for (var i = 0; i < cards.length; i++)
-          GestureDetector(
-            onTap: () => _pc.animateToPage(i, duration: Tokens.medium, curve: Curves.easeOutCubic),
-            child: AnimatedContainer(
-              duration: Tokens.medium,
-              curve: Curves.easeOutBack,
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              width: i == _page ? 26 : 8,
-              height: 8,
-              decoration: BoxDecoration(
-                gradient: i == _page ? Tokens.aiGradient : null,
-                color: i == _page ? null : const Color(0x33FFFFFF),
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-          ),
-      ]),
-      const SizedBox(height: 6),
-      Text(l.tapToExplore, style: const TextStyle(color: Tokens.faint, fontSize: 11)),
-    ]);
-  }
-
-  Widget _face({required int index, required String label, required IconData icon, required List<Widget> body}) => Container(
-        decoration: BoxDecoration(
-          gradient: Tokens.deck[index],
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
-          boxShadow: Tokens.glow(Tokens.deck[index].colors.first, strength: 0.45, blur: 30),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(children: [
-          // Decorative light rings (card "hologram").
-          PositionedDirectional(
-            end: -60,
-            top: -70,
-            child: Container(
-              width: 220,
-              height: 220,
-              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white.withValues(alpha: 0.10), width: 28)),
-            ),
-          ),
-          PositionedDirectional(
-            end: 30,
-            bottom: -90,
-            child: Container(
-              width: 180,
-              height: 180,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.06)),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(Tokens.space4 + 2),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(11)),
-                  child: Icon(icon, size: 18, color: Colors.white),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(label,
-                      maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xDDFFFFFF), fontWeight: FontWeight.w700)),
-                ),
-                const BrandMark(size: 26),
-              ]),
-              const Spacer(),
-              ...body,
-            ]),
-          ),
-        ]),
-      );
-
-  Widget _salesCard(BuildContext context) {
     final l = context.l10n;
     final f = ref.watch(fmtProvider);
     final k = widget.k;
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    return _face(index: 0, label: l.salesCard, icon: AppIcons.trendingUp, body: [
-      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l.kpiNetSales, style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 13)),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: CountUp(
-                key: ValueKey('ns${widget.preset}'),
-                value: k.netSales.toDouble(),
-                format: (v) => f.moneyOf(v, cents: false),
-                style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.8, height: 1.15),
+    final labels = [l.kpiNetSales, l.kpiGrossProfit, l.kpiCash];
+    final values = [k.netSales.toDouble(), k.grossProfit.toDouble(), k.cashBalance.toDouble()];
+    final notes = [
+      k.targetProgress != null ? l.kpiTarget(f.pct(k.targetProgress, decimals: 0)) : l.invoicesCount(k.invoiceCount),
+      l.kpiMargin(f.pct(k.grossMargin)),
+      k.overdueReceivables > Decimal.zero ? l.overdueAmount(f.money(k.overdueReceivables, compact: true)) : l.allAccounts,
+    ];
+    final ring = switch (_metric) {
+      0 => k.targetProgress?.toDouble(),
+      1 => ((k.grossMargin?.toDouble() ?? 0) / 0.4),
+      _ => null,
+    };
+    final ringLabel = switch (_metric) {
+      0 => f.pct(k.targetProgress, decimals: 0),
+      1 => f.pct(k.grossMargin, decimals: 0),
+      _ => '',
+    };
+
+    return TiltCard(
+      maxAngle: 0.07,
+      radius: 28,
+      child: GestureDetector(
+        onHorizontalDragEnd: (d) {
+          final v = d.primaryVelocity ?? 0;
+          if (v.abs() < 200) return;
+          final forward = (v < 0) != rtl;
+          _select(((_metric + (forward ? 1 : -1)) % 3 + 3) % 3);
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: Tokens.deck[_metric],
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: Tokens.glow(Tokens.deck[_metric].colors.last, strength: 0.35, blur: 26),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(children: [
+            PositionedDirectional(
+              end: -60,
+              top: -70,
+              child: Container(
+                width: 210,
+                height: 210,
+                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white.withValues(alpha: 0.10), width: 26)),
               ),
             ),
-          ]),
-        ),
-        if (k.targetProgress != null)
-          RingProgress(
-            key: ValueKey('ring${widget.preset}'),
-            progress: k.targetProgress!.toDouble(),
-            size: 62,
-            stroke: 7,
-            child: Text(f.pct(k.targetProgress, decimals: 0),
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13)),
-          ),
-      ]),
-      const SizedBox(height: 4),
-      Sparkline(
-        key: ValueKey('sp${widget.preset}'),
-        values: _smooth([for (final d in k.salesByDay) d.$2.toDouble()]),
-        color: const Color(0xFFBFF3FF),
-        height: 46,
-        rtl: rtl,
-      ),
-    ]);
-  }
-
-  Widget _profitCard(BuildContext context) {
-    final l = context.l10n;
-    final f = ref.watch(fmtProvider);
-    final k = widget.k;
-    final margin = (k.grossMargin?.toDouble() ?? 0).clamp(0.0, 1.0);
-    return _face(index: 1, label: l.profitCard, icon: AppIcons.chartLineUp, body: [
-      Text(l.kpiGrossProfit, style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 13)),
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
-        child: CountUp(
-          key: ValueKey('gp${widget.preset}'),
-          value: k.grossProfit.toDouble(),
-          format: (v) => f.moneyOf(v, cents: false),
-          style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.8, height: 1.15),
-        ),
-      ),
-      const SizedBox(height: 10),
-      Row(children: [
-        Flexible(
-          child: Text(l.kpiMargin(f.pct(k.grossMargin)),
-              maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text('${l.kpiOperatingProfit} ${f.money(k.operatingProfit, compact: true)}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.end,
-              style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 12)),
-        ),
-      ]),
-      const SizedBox(height: 8),
-      _Bar(value: margin / 0.4, colors: const [Color(0xFFBFF3FF), Colors.white]),
-    ]);
-  }
-
-  Widget _cashCard(BuildContext context) {
-    final l = context.l10n;
-    final f = ref.watch(fmtProvider);
-    final k = widget.k;
-    final overdueShare = k.receivables > Decimal.zero ? k.overdueReceivables.toDouble() / k.receivables.toDouble() : 0.0;
-    return _face(index: 2, label: l.cashCard, icon: AppIcons.wallet, body: [
-      Text(l.kpiCash, style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 13)),
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
-        child: CountUp(
-          value: k.cashBalance.toDouble(),
-          format: (v) => f.moneyOf(v, cents: false),
-          style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.8, height: 1.15),
-        ),
-      ),
-      const SizedBox(height: 10),
-      Row(children: [
-        Expanded(child: _MiniStat(label: l.kpiReceivables, value: f.money(k.receivables, compact: true))),
-        Expanded(child: _MiniStat(label: l.kpiPayables, value: f.money(k.payables, compact: true))),
-      ]),
-      const SizedBox(height: 8),
-      _Bar(value: overdueShare, colors: const [Color(0xFFFCA5A5), Color(0xFFFDE68A)]),
-    ]);
-  }
-}
-
-class _MiniStat extends StatelessWidget {
-  const _MiniStat({required this.label, required this.value});
-  final String label, value;
-  @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 11)),
-        Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 15)),
-      ]);
-}
-
-class _Bar extends StatelessWidget {
-  const _Bar({required this.value, required this.colors});
-  final double value;
-  final List<Color> colors;
-  @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
-        duration: reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 1100),
-        curve: Curves.easeOutCubic,
-        builder: (_, v, _) => ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: Stack(children: [
-            Container(height: 6, color: Colors.white.withValues(alpha: 0.18)),
-            FractionallySizedBox(
-              widthFactor: v,
-              child: Container(height: 6, decoration: BoxDecoration(gradient: LinearGradient(colors: colors))),
+            Padding(
+              padding: const EdgeInsets.all(Tokens.space4 + 2),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: Tokens.medium,
+                      transitionBuilder: (child, a) => FadeTransition(
+                        opacity: a,
+                        child: SlideTransition(position: Tween(begin: const Offset(0, 0.25), end: Offset.zero).animate(a), child: child),
+                      ),
+                      child: Column(
+                        key: ValueKey('m$_metric${widget.preset}'),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(labels[_metric], style: const TextStyle(color: Color(0xD9FFFFFF), fontSize: 14, fontWeight: FontWeight.w600)),
+                          const SizedBox(height: 2),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: CountUp(
+                              value: values[_metric],
+                              format: (v) => f.moneyOf(v, cents: false),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -0.8, height: 1.15),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(notes[_metric], style: const TextStyle(color: Color(0xE6FFFFFF), fontSize: 13, fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  AnimatedSwitcher(
+                    duration: Tokens.medium,
+                    transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
+                    child: ring == null
+                        ? const SizedBox(key: ValueKey('noring'), width: 8)
+                        : RingProgress(
+                            key: ValueKey('ring$_metric${widget.preset}'),
+                            progress: ring,
+                            size: 66,
+                            stroke: 7,
+                            gradient: const [Color(0xFFBAE6FD), Colors.white],
+                            child: Text(ringLabel, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 14)),
+                          ),
+                  ),
+                ]),
+                const SizedBox(height: Tokens.space3),
+                AnimatedSize(
+                  duration: Tokens.medium,
+                  curve: Curves.easeOutCubic,
+                  child: _metric == 0
+                      ? Sparkline(
+                          key: ValueKey('sp${widget.preset}'),
+                          values: _smooth([for (final d in k.salesByDay) d.$2.toDouble()]),
+                          color: Colors.white,
+                          height: 44,
+                          rtl: rtl,
+                        )
+                      : const SizedBox(height: 4, width: double.infinity),
+                ),
+                const SizedBox(height: Tokens.space3),
+                Row(children: [
+                  for (var i = 0; i < 3; i++)
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.only(end: i < 2 ? 8 : 0),
+                        child: Semantics(
+                          button: true,
+                          selected: i == _metric,
+                          child: Pressable(
+                            onTap: () => _select(i),
+                            scale: 0.94,
+                            child: AnimatedContainer(
+                              duration: Tokens.medium,
+                              curve: Curves.easeOutCubic,
+                              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 6),
+                              decoration: BoxDecoration(
+                                color: i == _metric ? Colors.white : Colors.white.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Text(labels[i],
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                    color: i == _metric ? Tokens.deck[_metric].colors.first : Colors.white,
+                                  )),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ]),
+              ]),
             ),
           ]),
         ),
-      );
+      ),
+    );
+  }
 }
 
 // ============================================================ quick row
@@ -622,12 +436,10 @@ class _QuickRow extends StatelessWidget {
                 onTap: actions[i].$4,
                 scale: 0.88,
                 child: Column(children: [
-                  IconBadge(actions[i].$1, color: actions[i].$3, size: 54, solid: i == 0),
+                  IconBadge(actions[i].$1, color: actions[i].$3, size: 52, solid: i == 0),
                   const SizedBox(height: 8),
                   Text(actions[i].$2,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Tokens.text)),
+                      textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                 ]),
               ),
             ),
@@ -647,34 +459,25 @@ class _InsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    Widget orb = Container(
-      width: 50,
-      height: 50,
-      decoration: BoxDecoration(gradient: Tokens.aiGradient, borderRadius: BorderRadius.circular(17), boxShadow: Tokens.glow(Tokens.cyan, strength: 0.5, blur: 18)),
-      child: const Icon(AppIcons.autoAwesome, color: Colors.white, size: 26),
-    );
-    if (!reduceMotion(context)) {
-      orb = orb.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.08, duration: 1200.ms, curve: Curves.easeInOut);
-    }
     return Pressable(
       onTap: () => context.push('/advisor/purchase'),
       child: Container(
         padding: const EdgeInsets.all(1.6),
-        decoration: BoxDecoration(
-          gradient: Tokens.aiGradient,
-          borderRadius: BorderRadius.circular(Tokens.radius),
-          boxShadow: Tokens.glow(Tokens.blue, strength: 0.3, blur: 26),
-        ),
+        decoration: BoxDecoration(gradient: Tokens.aiGradient, borderRadius: BorderRadius.circular(Tokens.radius), boxShadow: Tokens.softShadow(context)),
         child: Container(
           padding: const EdgeInsets.all(Tokens.space4),
-          decoration: BoxDecoration(gradient: Tokens.glassGradient, borderRadius: BorderRadius.circular(Tokens.radius - 1.6)),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Tokens.radius - 1.6)),
           child: Row(children: [
-            orb,
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(gradient: Tokens.aiGradient, borderRadius: BorderRadius.circular(16)),
+              child: const Icon(AppIcons.autoAwesome, color: Colors.white, size: 24),
+            ).animate().scale(begin: const Offset(0.4, 0.4), duration: 700.ms, delay: 300.ms, curve: Curves.elasticOut),
             const SizedBox(width: Tokens.space3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(l.insightHeadline.toUpperCase(),
-                    style: const TextStyle(color: Tokens.cyan, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.8)),
+                Text(l.insightHeadline, style: const TextStyle(color: Tokens.blue, fontSize: 12, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(count > 0 ? l.insightOrder(count, value) : l.insightAllGood,
                     style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, height: 1.35)),
@@ -683,7 +486,7 @@ class _InsightCard extends StatelessWidget {
             const SizedBox(width: Tokens.space2),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              decoration: BoxDecoration(gradient: Tokens.heroGradient, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: Tokens.blue, borderRadius: BorderRadius.circular(12)),
               child: Text(l.review, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12)),
             ),
           ]),
@@ -695,10 +498,12 @@ class _InsightCard extends StatelessWidget {
 
 // =========================================================== trend chart
 
-/// Interactive chart: switch line / bars, touch to read any day (haptic tick).
+/// Switch line / bars; touch to read any day (haptic tick). The chart grows
+/// in once when it appears or when the period changes.
 class _TrendCard extends ConsumerStatefulWidget {
-  const _TrendCard({required this.k});
+  const _TrendCard({required this.k, required this.preset});
   final Kpis k;
+  final RangePreset preset;
   @override
   ConsumerState<_TrendCard> createState() => _TrendCardState();
 }
@@ -725,103 +530,100 @@ class _TrendCardState extends ConsumerState<_TrendCard> {
     final maxY = empty ? 1.0 : data.map((d) => d.$2.toDouble()).reduce(math.max);
     const tooltipStyle = TextStyle(color: Colors.white, fontFamily: Tokens.fontFamily, fontSize: 12, fontWeight: FontWeight.w700);
 
-    Widget chart;
-    if (empty) {
-      chart = SizedBox(height: 190, child: Center(child: Text(l.noData)));
-    } else if (_mode == 0) {
-      final spots = [for (var i = 0; i < n; i++) FlSpot(xOf(i).toDouble(), data[i].$2.toDouble())]..sort((a, b) => a.x.compareTo(b.x));
-      chart = LineChart(
-        LineChartData(
-          minY: 0,
-          maxY: maxY * 1.18,
-          gridData: FlGridData(
-            show: true,
-            drawVerticalLine: false,
-            getDrawingHorizontalLine: (_) => const FlLine(color: Color(0x1AFFFFFF), strokeWidth: 1, dashArray: [4, 4]),
-          ),
-          borderData: FlBorderData(show: false),
-          titlesData: const FlTitlesData(show: false),
-          lineTouchData: LineTouchData(
-            touchCallback: (e, r) => _tick(r?.lineBarSpots?.firstOrNull?.spotIndex),
-            getTouchedSpotIndicator: (bar, idx) => [
-              for (final _ in idx)
-                TouchedSpotIndicatorData(
-                  const FlLine(color: Color(0x8022D3EE), strokeWidth: 1.5, dashArray: [4, 4]),
-                  FlDotData(
-                    show: true,
-                    getDotPainter: (s, p, b, i) => FlDotCirclePainter(radius: 6, color: Colors.white, strokeWidth: 3, strokeColor: Tokens.blue),
-                  ),
-                ),
-            ],
-            touchTooltipData: LineTouchTooltipData(
-              getTooltipColor: (_) => const Color(0xFF1C3A8F),
-              getTooltipItems: (spots) => [
-                for (final s in spots)
-                  LineTooltipItem('${f.shortDate(data[iOf(s.x)].$1)}\n${f.moneyOf(s.y, compact: true)}', tooltipStyle),
-              ],
+    Widget chartFor(double g) {
+      if (empty) return Center(child: Text(l.noData));
+      if (_mode == 0) {
+        final spots = [for (var i = 0; i < n; i++) FlSpot(xOf(i).toDouble(), data[i].$2.toDouble() * g)]..sort((a, b) => a.x.compareTo(b.x));
+        return LineChart(
+          LineChartData(
+            minY: 0,
+            maxY: maxY * 1.18,
+            gridData: FlGridData(
+              show: true,
+              drawVerticalLine: false,
+              getDrawingHorizontalLine: (_) => const FlLine(color: Tokens.line, strokeWidth: 1, dashArray: [4, 4]),
             ),
-          ),
-          lineBarsData: [
-            LineChartBarData(
-              spots: spots,
-              isCurved: true,
-              preventCurveOverShooting: true,
-              gradient: const LinearGradient(colors: [Tokens.cyan, Tokens.blue, Tokens.indigo]),
-              barWidth: 3.5,
-              isStrokeCapRound: true,
-              dotData: FlDotData(show: n <= 8),
-              shadow: const Shadow(color: Color(0x803B82F6), blurRadius: 12, offset: Offset(0, 6)),
-              belowBarData: BarAreaData(
-                show: true,
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Tokens.blue.withValues(alpha: 0.35), Tokens.blue.withValues(alpha: 0)],
-                ),
+            borderData: FlBorderData(show: false),
+            titlesData: const FlTitlesData(show: false),
+            lineTouchData: LineTouchData(
+              touchCallback: (e, r) => _tick(r?.lineBarSpots?.firstOrNull?.spotIndex),
+              getTouchedSpotIndicator: (bar, idx) => [
+                for (final _ in idx)
+                  TouchedSpotIndicatorData(
+                    const FlLine(color: Color(0x662563EB), strokeWidth: 1.5, dashArray: [4, 4]),
+                    FlDotData(
+                      show: true,
+                      getDotPainter: (s, p, b, i) => FlDotCirclePainter(radius: 6, color: Colors.white, strokeWidth: 3, strokeColor: Tokens.blue),
+                    ),
+                  ),
+              ],
+              touchTooltipData: LineTouchTooltipData(
+                getTooltipColor: (_) => Tokens.ink,
+                getTooltipItems: (spots) => [
+                  for (final s in spots) LineTooltipItem('${f.shortDate(data[iOf(s.x)].$1)}\n${f.moneyOf(s.y, compact: true)}', tooltipStyle),
+                ],
               ),
             ),
-          ],
-        ),
-        duration: reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 600),
-      );
-    } else {
-      chart = BarChart(
+            lineBarsData: [
+              LineChartBarData(
+                spots: spots,
+                isCurved: true,
+                preventCurveOverShooting: true,
+                gradient: const LinearGradient(colors: [Tokens.cyan, Tokens.blue, Tokens.indigo]),
+                barWidth: 3.5,
+                isStrokeCapRound: true,
+                dotData: FlDotData(show: n <= 8),
+                belowBarData: BarAreaData(
+                  show: true,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Tokens.blue.withValues(alpha: 0.18), Tokens.blue.withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          duration: Duration.zero,
+        );
+      }
+      return BarChart(
         BarChartData(
           maxY: maxY * 1.18,
           gridData: FlGridData(
             show: true,
             drawVerticalLine: false,
-            getDrawingHorizontalLine: (_) => const FlLine(color: Color(0x1AFFFFFF), strokeWidth: 1, dashArray: [4, 4]),
+            getDrawingHorizontalLine: (_) => const FlLine(color: Tokens.line, strokeWidth: 1, dashArray: [4, 4]),
           ),
           borderData: FlBorderData(show: false),
           titlesData: const FlTitlesData(show: false),
           barTouchData: BarTouchData(
             touchCallback: (e, r) => _tick(r?.spot?.touchedBarGroupIndex),
             touchTooltipData: BarTouchTooltipData(
-              getTooltipColor: (_) => const Color(0xFF1C3A8F),
-              getTooltipItem: (g, gi, rod, ri) =>
-                  BarTooltipItem('${f.shortDate(data[iOf(g.x.toDouble())].$1)}\n${f.moneyOf(rod.toY, compact: true)}', tooltipStyle),
+              getTooltipColor: (_) => Tokens.ink,
+              getTooltipItem: (gr, gi, rod, ri) =>
+                  BarTooltipItem('${f.shortDate(data[iOf(gr.x.toDouble())].$1)}\n${f.moneyOf(rod.toY, compact: true)}', tooltipStyle),
             ),
           ),
           barGroups: [
             for (var x = 0; x < n; x++)
               BarChartGroupData(x: x, barRods: [
                 BarChartRodData(
-                  toY: data[iOf(x.toDouble())].$2.toDouble(),
+                  toY: data[iOf(x.toDouble())].$2.toDouble() * g,
                   width: math.max(4, 220 / n),
                   borderRadius: BorderRadius.circular(6),
                   gradient: const LinearGradient(begin: Alignment.bottomCenter, end: Alignment.topCenter, colors: [Tokens.royal, Tokens.cyan]),
-                  backDrawRodData: BackgroundBarChartRodData(show: true, toY: maxY * 1.18, color: const Color(0x0DFFFFFF)),
+                  backDrawRodData: BackgroundBarChartRodData(show: true, toY: maxY * 1.18, color: const Color(0xFFF1F5FD)),
                 ),
               ]),
           ],
         ),
-        duration: reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 600),
+        duration: Duration.zero,
       );
     }
 
     return SoftCard(
-      padding: const EdgeInsets.fromLTRB(Tokens.space3, Tokens.space3, Tokens.space3, Tokens.space3),
+      padding: const EdgeInsets.all(Tokens.space3),
       child: Column(children: [
         Row(children: [
           Expanded(
@@ -830,75 +632,28 @@ class _TrendCardState extends ConsumerState<_TrendCard> {
               Text(f.money(widget.k.netSales, compact: true), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
             ]),
           ),
-          SizedBox(
-            width: 150,
-            child: SlidingSegments(labels: [l.chartLine, l.chartBars], index: _mode, onChanged: (i) => setState(() => _mode = i)),
-          ),
+          SizedBox(width: 150, child: SlidingSegments(labels: [l.chartLine, l.chartBars], index: _mode, onChanged: (i) => setState(() => _mode = i))),
         ]),
         const SizedBox(height: Tokens.space3),
         SizedBox(
           height: 190,
-          child: AnimatedSwitcher(
-            duration: Tokens.medium,
-            transitionBuilder: (child, a) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: child)),
-            child: KeyedSubtree(key: ValueKey(_mode), child: chart),
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey('grow$_mode${widget.preset}'),
+            tween: Tween(begin: reduceMotion(context) ? 1 : 0, end: 1),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (_, g, _) => chartFor(g),
           ),
         ),
         if (!empty) ...[
           const SizedBox(height: Tokens.space2),
           Row(children: [
-            Text(f.shortDate(data.first.$1), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Tokens.muted)),
+            Text(f.shortDate(data.first.$1), style: const TextStyle(color: Tokens.muted, fontSize: 11)),
             const Spacer(),
-            Text(f.shortDate(data.last.$1), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Tokens.muted)),
+            Text(f.shortDate(data.last.$1), style: const TextStyle(color: Tokens.muted, fontSize: 11)),
           ]),
         ],
       ]),
     );
-  }
-}
-
-// ========================================================= top products
-
-class _TopProducts extends StatelessWidget {
-  const _TopProducts({required this.k, required this.f});
-  final Kpis k;
-  final Fmt f;
-
-  @override
-  Widget build(BuildContext context) {
-    if (k.topProducts.isEmpty) return Text(context.l10n.noData);
-    final max = k.topProducts.first.$2.toDouble();
-    const colors = [Tokens.cyan, Tokens.blueBright, Tokens.indigo, Tokens.blue, Tokens.ice];
-    return Column(children: [
-      for (var i = 0; i < k.topProducts.length; i++)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          child: Row(children: [
-            Container(
-              width: 30,
-              height: 30,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: colors[i].withValues(alpha: 0.16), borderRadius: BorderRadius.circular(10)),
-              child: Text('${i + 1}', style: TextStyle(color: colors[i], fontWeight: FontWeight.w800, fontSize: 13)),
-            ),
-            const SizedBox(width: Tokens.space3),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  Expanded(
-                    child: Text(k.topProducts[i].$1.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ),
-                  Text(f.money(k.topProducts[i].$2, compact: true), style: const TextStyle(fontWeight: FontWeight.w800)),
-                ]),
-                const SizedBox(height: 6),
-                _Bar(
-                  value: max <= 0 ? 0 : k.topProducts[i].$2.toDouble() / max,
-                  colors: [colors[i], colors[(i + 1) % colors.length]],
-                ),
-              ]),
-            ),
-          ]),
-        ).enter(i, dy: 0.1),
-    ]);
   }
 }

@@ -47,10 +47,14 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
         const SizedBox(height: Tokens.space3),
         DropdownButtonFormField<String>(
           initialValue: _accountId,
+          isExpanded: true,
           decoration: InputDecoration(labelText: l.account),
           items: [
             for (final a in ledger.accounts.values)
-              DropdownMenuItem(value: a.id, child: Text('${a.name} · ${f.money(ledger.accountBalance(a.id), compact: true)}')),
+              DropdownMenuItem(
+                value: a.id,
+                child: Text('${a.name} · ${f.money(ledger.accountBalance(a.id), compact: true)}', overflow: TextOverflow.ellipsis),
+              ),
           ],
           onChanged: (v) => setState(() => _accountId = v),
         ),
@@ -76,7 +80,7 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
               ),
               success: l.msgSaved,
             );
-            if (ok) context.pop();
+            if (ok) context.canPop() ? context.pop() : context.go('/home');
           },
           child: Text(l.save),
         ),

@@ -162,7 +162,7 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
                   ..shelfLifeDays = asInt(_shelf);
               }
             }, success: l.msgSaved);
-            if (ok) context.pop();
+            if (ok) context.canPop() ? context.pop() : context.go('/home');
           },
           child: Text(l.save),
         ),

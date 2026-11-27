@@ -77,7 +77,7 @@ void showMessage(BuildContext context, String message, {bool error = false}) {
 bool runPosting(BuildContext context, WidgetRef ref, void Function(Ledger l) action, {String? success}) {
   try {
     ref.read(ledgerProvider.notifier).run(action);
-    if (success != null) showMessage(context, success);
+    if (success != null) showSuccess(context, success);
     return true;
   } catch (e) {
     showMessage(context, errorText(context.l10n, e), error: true);

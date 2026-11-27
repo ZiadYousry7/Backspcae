@@ -20,7 +20,7 @@ Until cloud sync is connected, the app runs in **local mode**: data lives in mem
 
 ## Screenshots
 
-`docs/screenshots/`: welcome, home (EN/AR), quick access (AR), sales list, captured from the real app at phone size.
+`docs/screenshots/`: welcome (AR), home (EN/AR), quick access (AR), success animation (EN), captured from the real app at phone size.
 
 ## Try it
 

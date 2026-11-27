@@ -1,48 +1,48 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// BizPilot design tokens — "Midnight Blue".
+/// BizPilot design tokens — "Clear Blue".
 ///
-/// One deliberate visual world: a deep midnight-blue canvas, glass cards and
-/// electric-blue / cyan light. Semantic colours always come with an icon and a
-/// label (never colour alone).
+/// Light, calm and readable: cool blue-white canvas, white cards and one
+/// strong royal-blue for primary actions and hero areas. Semantic colours
+/// always come with an icon and a label (never colour alone).
 class Tokens {
   const Tokens._();
 
-  // Canvas
-  static const bg0 = Color(0xFF030918);
-  static const bg1 = Color(0xFF071230);
-  static const bg2 = Color(0xFF0B1C4D);
-  static const surface = Color(0xFF0F2152);
-  static const surfaceHigh = Color(0xFF15296A);
-  static const line = Color(0x1FFFFFFF);
+  // Canvas (light, cool blue-white)
+  static const bg0 = Color(0xFFE6EDFB);
+  static const bg1 = Color(0xFFF4F7FD);
+  static const bg2 = Color(0xFFEAF0FC);
+  static const surface = Color(0xFFFFFFFF);
+  static const surfaceHigh = Color(0xFFEEF3FD);
+  static const line = Color(0xFFE2E8F4);
 
   // Blues
-  static const blue = Color(0xFF3B82F6);
-  static const blueBright = Color(0xFF60A5FA);
-  static const royal = Color(0xFF2547F4);
-  static const indigo = Color(0xFF6366F1);
-  static const cyan = Color(0xFF22D3EE);
-  static const ice = Color(0xFFBFDBFE);
+  static const blue = Color(0xFF2563EB);
+  static const blueBright = Color(0xFF3B82F6);
+  static const royal = Color(0xFF1D4ED8);
+  static const indigo = Color(0xFF4F46E5);
+  static const cyan = Color(0xFF0EA5E9);
+  static const ice = Color(0xFFDBEAFE);
 
   // Text
-  static const text = Color(0xFFF1F5FF);
-  static const muted = Color(0xFF9BAAD0);
-  static const faint = Color(0xFF6B7BA6);
+  static const text = Color(0xFF0B1B3F);
+  static const muted = Color(0xFF5B6B8C);
+  static const faint = Color(0xFF8A97B3);
 
-  // Semantic (tuned for dark backgrounds)
-  static const positive = Color(0xFF34D399);
-  static const warning = Color(0xFFFBBF24);
-  static const danger = Color(0xFFF87171);
-  static const info = Color(0xFF60A5FA);
+  // Semantic
+  static const positive = Color(0xFF059669);
+  static const warning = Color(0xFFD97706);
+  static const danger = Color(0xFFDC2626);
+  static const info = Color(0xFF2563EB);
 
   // Legacy names still used by some screens.
-  static const navy = Color(0xFF0B1C4D);
-  static const ink = bg0;
-  static const navyLight = surfaceHigh;
+  static const navy = text;
+  static const ink = Color(0xFF07123A);
+  static const navyLight = Color(0xFF1E3A8A);
   static const teal = cyan;
-  static const tealLight = Color(0xFF7DE8F7);
-  static const gold = warning;
+  static const tealLight = Color(0xFFBAE6FD);
+  static const gold = Color(0xFFFBBF24);
   static const sky = blueBright;
 
   // Spacing
@@ -63,43 +63,43 @@ class Tokens {
   static const medium = Duration(milliseconds: 340);
   static const slow = Duration(milliseconds: 700);
 
-  /// App canvas behind every screen.
+  /// App canvas behind every screen (static: no per-frame repaint).
   static const canvasGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF0A1A4A), Color(0xFF061232), Color(0xFF030918)],
-    stops: [0, 0.45, 1],
+    colors: [Color(0xFFE9F0FF), Color(0xFFF4F7FD), Color(0xFFF7F9FE)],
+    stops: [0, 0.35, 1],
   );
 
-  /// Primary hero: royal → electric blue → cyan.
+  /// Primary hero: royal → bright blue.
   static const heroGradient = LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: [Color(0xFF1E3FD8), Color(0xFF2F6BF0), Color(0xFF1AB3E6)],
+    colors: [Color(0xFF1E40AF), Color(0xFF2563EB), Color(0xFF3B82F6)],
     stops: [0, 0.55, 1],
   );
 
   static const aiGradient = LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: [Color(0xFF22D3EE), Color(0xFF3B82F6), Color(0xFF6366F1)],
+    colors: [Color(0xFF0EA5E9), Color(0xFF2563EB), Color(0xFF4F46E5)],
   );
 
-  /// Card faces for the swipeable hero deck.
   static const deck = [
-    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF2547F4), Color(0xFF1B2FA8), Color(0xFF14207A)]),
-    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0EA5E9), Color(0xFF2563EB), Color(0xFF1E3A8A)]),
-    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF6366F1), Color(0xFF3B5BDB), Color(0xFF1E2A78)]),
+    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF1E40AF), Color(0xFF2563EB), Color(0xFF3B82F6)]),
+    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0369A1), Color(0xFF0EA5E9)]),
+    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF3730A3), Color(0xFF4F46E5)]),
   ];
 
   static const glassGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF14296A), Color(0xFF0D1C4A)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFFFFFFF), Color(0xFFFBFCFF)],
   );
 
   static List<BoxShadow> softShadow(BuildContext context) => const [
-        BoxShadow(color: Color(0x66000615), blurRadius: 28, offset: Offset(0, 14)),
+        BoxShadow(color: Color(0x141D4ED8), blurRadius: 24, offset: Offset(0, 10)),
+        BoxShadow(color: Color(0x0A0B1B3F), blurRadius: 4, offset: Offset(0, 1)),
       ];
 
   static List<BoxShadow> glow(Color c, {double strength = 0.55, double blur = 26}) => [
@@ -120,42 +120,42 @@ extension ToneColors on Tone {
       };
 }
 
-/// Single, deliberate dark-blue theme (the [brightness] argument is kept for
+/// Single, deliberate light-blue theme (the [brightness] argument is kept for
 /// API compatibility; both slots return the same look).
 ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
   const cs = ColorScheme(
-    brightness: Brightness.dark,
-    primary: Tokens.blueBright,
-    onPrimary: Tokens.bg0,
-    primaryContainer: Color(0xFF1C3A8F),
-    onPrimaryContainer: Color(0xFFDCE8FF),
+    brightness: Brightness.light,
+    primary: Tokens.blue,
+    onPrimary: Colors.white,
+    primaryContainer: Tokens.ice,
+    onPrimaryContainer: Color(0xFF1E3A8A),
     secondary: Tokens.cyan,
-    onSecondary: Tokens.bg0,
+    onSecondary: Colors.white,
     tertiary: Tokens.indigo,
     onTertiary: Colors.white,
     error: Tokens.danger,
-    onError: Tokens.bg0,
+    onError: Colors.white,
     surface: Tokens.surface,
     onSurface: Tokens.text,
     onSurfaceVariant: Tokens.muted,
-    outline: Color(0x40FFFFFF),
+    outline: Color(0xFFCBD5E6),
     outlineVariant: Tokens.line,
-    surfaceContainerLowest: Tokens.bg1,
-    surfaceContainerLow: Color(0xFF0C1A45),
-    surfaceContainer: Tokens.surface,
-    surfaceContainerHigh: Tokens.surfaceHigh,
-    surfaceContainerHighest: Color(0xFF1B3279),
-    inverseSurface: Color(0xFFE6EEFF),
-    onInverseSurface: Tokens.bg1,
-    shadow: Colors.black,
+    surfaceContainerLowest: Colors.white,
+    surfaceContainerLow: Color(0xFFF8FAFF),
+    surfaceContainer: Tokens.surfaceHigh,
+    surfaceContainerHigh: Color(0xFFE6EDFB),
+    surfaceContainerHighest: Color(0xFFDDE6F8),
+    inverseSurface: Tokens.ink,
+    onInverseSurface: Colors.white,
+    shadow: Color(0xFF0B1B3F),
   );
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: cs,
-    brightness: Brightness.dark,
+    brightness: Brightness.light,
     fontFamily: Tokens.fontFamily,
     scaffoldBackgroundColor: Colors.transparent,
-    canvasColor: Tokens.bg1,
+    canvasColor: Colors.white,
     // Sparkle ripple needs a shader asset; the web preview host can't serve it.
     splashFactory: kIsWeb ? InkRipple.splashFactory : InkSparkle.splashFactory,
   );
@@ -200,7 +200,7 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
     iconTheme: const IconThemeData(color: Tokens.text),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xFF0C1A45),
+      fillColor: const Color(0xFFF7F9FE),
       labelStyle: const TextStyle(color: Tokens.muted),
       hintStyle: const TextStyle(color: Tokens.faint),
       prefixIconColor: Tokens.muted,
@@ -225,7 +225,7 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
         foregroundColor: Tokens.text,
         minimumSize: const Size(56, 56),
         textStyle: const TextStyle(fontFamily: ff, fontWeight: FontWeight.w700, fontSize: 15),
-        side: const BorderSide(color: Color(0x33FFFFFF), width: 1.4),
+        side: const BorderSide(color: Color(0xFFCBD5E6), width: 1.4),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radiusSmall)),
       ),
     ),
@@ -243,9 +243,9 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     chipTheme: base.chipTheme.copyWith(
-      backgroundColor: const Color(0xFF0C1A45),
-      selectedColor: Tokens.blue,
-      checkmarkColor: Colors.white,
+      backgroundColor: Colors.white,
+      selectedColor: Tokens.ice,
+      checkmarkColor: Tokens.blue,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       side: const BorderSide(color: Tokens.line),
       labelStyle: const TextStyle(fontFamily: ff, fontWeight: FontWeight.w600, color: Tokens.text),
@@ -261,23 +261,23 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
       splashBorderRadius: BorderRadius.circular(14),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: Color(0xFF0D1C4A),
+      backgroundColor: Colors.white,
       showDragHandle: true,
-      dragHandleColor: Color(0x55FFFFFF),
+      dragHandleColor: Color(0xFFCBD5E6),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: const Color(0xFF0D1C4A),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26), side: const BorderSide(color: Tokens.line)),
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: const Color(0xFF1C3A8F),
+      backgroundColor: Tokens.ink,
       contentTextStyle: const TextStyle(fontFamily: ff, color: Colors.white),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
-        backgroundColor: const Color(0xFF0C1A45),
+        backgroundColor: Colors.white,
         foregroundColor: Tokens.muted,
         selectedBackgroundColor: Tokens.blue,
         selectedForegroundColor: Colors.white,
@@ -286,12 +286,12 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : Tokens.muted),
-      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Tokens.blue : const Color(0xFF0C1A45)),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Tokens.blue : const Color(0xFFE2E8F4)),
     ),
     sliderTheme: base.sliderTheme.copyWith(
       activeTrackColor: Tokens.blueBright,
-      inactiveTrackColor: const Color(0x33FFFFFF),
-      thumbColor: Colors.white,
+      inactiveTrackColor: Tokens.ice,
+      thumbColor: Tokens.blue,
       overlayColor: Tokens.blue.withValues(alpha: 0.2),
     ),
     checkboxTheme: CheckboxThemeData(
@@ -301,7 +301,7 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: Tokens.blueBright),
     tooltipTheme: TooltipThemeData(
-      decoration: BoxDecoration(color: const Color(0xFF1C3A8F), borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(color: Tokens.ink, borderRadius: BorderRadius.circular(10)),
       textStyle: const TextStyle(fontFamily: ff, color: Colors.white),
     ),
   );

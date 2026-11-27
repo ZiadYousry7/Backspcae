@@ -86,7 +86,7 @@ class _PurchaseAdvisorScreenState extends ConsumerState<PurchaseAdvisorScreen> {
                       count = draftOrdersFromAdvice(lg, selectedItems, ref.read(clockProvider)()).length;
                     });
                     if (ok) {
-                      showMessage(context, l.draftsCreated(count));
+                      showSuccess(context, l.draftsCreated(count));
                       context.pop();
                       context.go('/inventory');
                     }

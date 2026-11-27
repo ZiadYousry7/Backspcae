@@ -51,15 +51,28 @@ void main() {
     expect(dir, TextDirection.rtl);
   });
 
-  testWidgets('purchase advisor opens from home and shows recommendations', (tester) async {
+  testWidgets('recommendation card opens the purchase advisor', (tester) async {
     await boot(tester);
     await tester.tap(find.text('Explore a demo business'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Commercial Partner'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Purchase Advisor'));
+    // Today's recommendation card leads straight to the Purchase Advisor.
+    await tester.tap(find.text('Review'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Create draft orders'), findsOneWidget);
     expect(find.text('Order now'), findsWidgets);
+  });
+
+  testWidgets('recording an expense shows the success animation, then it clears', (tester) async {
+    await boot(tester);
+    await tester.tap(find.text('Explore a demo business'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Expense').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, '250');
+    await tester.tap(find.text('Save'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Saved'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Saved'), findsNothing);
   });
 }

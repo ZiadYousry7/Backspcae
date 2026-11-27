@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +18,7 @@ Future<void> showQuickAccess(BuildContext context, {required void Function(int b
     (AppIcons.plusSquare, l.actionAddProduct, Tokens.cyan, () => router.push('/product/new')),
     (AppIcons.basketFill, l.purchaseAdvisor, Tokens.indigo, () => router.push('/advisor/purchase')),
     (AppIcons.percentFill, l.discountCalculator, Tokens.blueBright, () => router.push('/advisor/discount')),
-    (AppIcons.search, l.searchTitle, Tokens.ice, () => showCommandPalette(context, goBranch: goBranch)),
+    (AppIcons.search, l.searchTitle, Tokens.royal, () => showCommandPalette(context, goBranch: goBranch)),
     (AppIcons.gearFill, l.navMore, Tokens.muted, () => goBranch(4)),
   ];
   return showGeneralDialog<void>(
@@ -31,15 +29,13 @@ Future<void> showQuickAccess(BuildContext context, {required void Function(int b
     transitionDuration: const Duration(milliseconds: 380),
     pageBuilder: (dialogContext, _, _) => _QuickAccessPanel(actions: actions),
     transitionBuilder: (context, a, _, child) {
+      // No blur: backdrop blur is very costly on phones. A dim + slide is cheap.
       final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-      return AnimatedBuilder(
-        animation: curved,
-        builder: (context, _) => BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 14 * curved.value, sigmaY: 14 * curved.value),
-          child: ColoredBox(
-            color: Tokens.bg0.withValues(alpha: 0.55 * curved.value),
-            child: FadeTransition(opacity: curved, child: child),
-          ),
+      return ColoredBox(
+        color: Tokens.ink.withValues(alpha: 0.38 * curved.value),
+        child: SlideTransition(
+          position: Tween(begin: const Offset(0, 0.12), end: Offset.zero).animate(curved),
+          child: FadeTransition(opacity: curved, child: child),
         ),
       );
     },
@@ -62,61 +58,77 @@ class _QuickAccessPanel extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
             child: Material(
-              color: Colors.transparent,
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  const Icon(AppIcons.lightning, color: Tokens.cyan, size: 20),
-                  const SizedBox(width: 8),
-                  Text(l.quickAccess, style: Theme.of(context).textTheme.titleLarge),
-                ]).animate().fadeIn(duration: Tokens.fast).slideY(begin: 0.4, end: 0),
-                const SizedBox(height: Tokens.space4),
-                GridView.count(
-                  crossAxisCount: 4,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 0.78,
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(30),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var i = 0; i < actions.length; i++)
-                      Pressable(
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          actions[i].$4();
-                        },
-                        child: Column(children: [
-                          IconBadge(actions[i].$1, color: actions[i].$3, size: 58, solid: i < 2),
-                          const SizedBox(height: 8),
-                          Text(actions[i].$2,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Tokens.text)),
-                        ]),
-                      )
-                          .animate()
-                          .fadeIn(delay: (30 * i).ms, duration: 220.ms)
-                          .scaleXY(begin: 0.5, end: 1, delay: (30 * i).ms, duration: 420.ms, curve: Curves.easeOutBack)
-                          .slideY(begin: 0.6, end: 0, delay: (30 * i).ms, duration: 380.ms, curve: Curves.easeOutCubic),
+                    Row(
+                      children: [
+                        const Icon(AppIcons.lightning, color: Tokens.blue, size: 20),
+                        const SizedBox(width: 8),
+                        Text(l.quickAccess, style: Theme.of(context).textTheme.titleLarge),
+                      ],
+                    ).animate().fadeIn(duration: Tokens.fast).slideY(begin: 0.4, end: 0),
+                    const SizedBox(height: Tokens.space4),
+                    GridView(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        mainAxisSpacing: 14,
+                        crossAxisSpacing: 8,
+                        mainAxisExtent: 112,
+                      ),
+                      children: [
+                        for (var i = 0; i < actions.length; i++)
+                          Pressable(
+                                onTap: () {
+                                  Navigator.of(context).pop();
+                                  actions[i].$4();
+                                },
+                                child: Column(
+                                  children: [
+                                    IconBadge(actions[i].$1, color: actions[i].$3, size: 54, solid: i < 2),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      actions[i].$2,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Tokens.text),
+                                    ),
+                                  ],
+                                ),
+                              )
+                              .animate()
+                              .fadeIn(delay: (30 * i).ms, duration: 220.ms)
+                              .scaleXY(begin: 0.5, end: 1, delay: (30 * i).ms, duration: 420.ms, curve: Curves.easeOutBack)
+                              .slideY(begin: 0.6, end: 0, delay: (30 * i).ms, duration: 380.ms, curve: Curves.easeOutCubic),
+                      ],
+                    ),
+                    const SizedBox(height: Tokens.space4),
+                    Center(
+                      child: Pressable(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Tokens.surfaceHigh,
+                            border: Border.all(color: Tokens.line),
+                          ),
+                          child: const Icon(AppIcons.close, color: Tokens.text),
+                        ),
+                      ).animate().rotate(begin: -0.25, end: 0, duration: 380.ms, curve: Curves.easeOutBack).fadeIn(),
+                    ),
                   ],
                 ),
-                const SizedBox(height: Tokens.space4),
-                Center(
-                  child: Pressable(
-                    onTap: () => Navigator.of(context).pop(),
-                    child: Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xFF13286A),
-                        border: Border.all(color: Tokens.line),
-                      ),
-                      child: const Icon(AppIcons.close, color: Colors.white),
-                    ),
-                  ).animate().rotate(begin: -0.25, end: 0, duration: 380.ms, curve: Curves.easeOutBack).fadeIn(),
-                ),
-              ]),
+              ),
             ),
           ),
         ),

@@ -64,6 +64,7 @@ class _PaymentSheetState extends ConsumerState<_PaymentSheet> {
         const SizedBox(height: Tokens.space3),
         DropdownButtonFormField<String>(
           initialValue: _accountId,
+          isExpanded: true,
           decoration: InputDecoration(labelText: l.account),
           items: [
             for (final a in ledger.accounts.values)

@@ -21,111 +21,63 @@ extension EnterFx on Widget {
           .scaleXY(begin: 0.96, end: 1, duration: Tokens.medium, curve: Curves.easeOutCubic);
 }
 
-/// The midnight-blue canvas behind every screen, with slow drifting light.
-class AppCanvas extends StatefulWidget {
+/// The canvas behind every screen. Static on purpose: a full-screen
+/// animated background forces the whole app to repaint every frame, which
+/// overheats phones and can get the page killed.
+class AppCanvas extends StatelessWidget {
   const AppCanvas({super.key, required this.child});
   final Widget child;
-  @override
-  State<AppCanvas> createState() => _AppCanvasState();
-}
-
-class _AppCanvasState extends State<AppCanvas> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 18));
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (reduceMotion(context)) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
         decoration: const BoxDecoration(gradient: Tokens.canvasGradient),
-        child: AnimatedBuilder(
-          animation: _c,
-          builder: (_, child) => CustomPaint(painter: _GlowPainter(_c.value, subtle: true), child: child),
-          child: widget.child,
-        ),
+        child: CustomPaint(painter: const _GlowPainter(subtle: true), child: RepaintBoundary(child: child)),
       );
 }
 
-/// Same drifting light, on a custom gradient (hero areas, onboarding).
-class AuroraBackground extends StatefulWidget {
+/// Hero background: gradient + soft static light (painted once).
+class AuroraBackground extends StatelessWidget {
   const AuroraBackground({super.key, required this.child, this.gradient = Tokens.heroGradient});
   final Widget child;
   final Gradient gradient;
-  @override
-  State<AuroraBackground> createState() => _AuroraBackgroundState();
-}
-
-class _AuroraBackgroundState extends State<AuroraBackground> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 14));
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (reduceMotion(context)) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(gradient: widget.gradient),
-        child: AnimatedBuilder(
-          animation: _c,
-          builder: (_, child) => CustomPaint(painter: _GlowPainter(_c.value), child: child),
-          child: widget.child,
-        ),
+        decoration: BoxDecoration(gradient: gradient),
+        child: CustomPaint(painter: const _GlowPainter(), child: RepaintBoundary(child: child)),
       );
 }
 
 class _GlowPainter extends CustomPainter {
-  _GlowPainter(this.t, {this.subtle = false});
-  final double t;
+  const _GlowPainter({this.subtle = false});
   final bool subtle;
 
   @override
   void paint(Canvas canvas, Size s) {
-    final k = subtle ? 0.55 : 1.0;
     void orb(Color c, double cx, double cy, double r, double a) {
       final center = Offset(s.width * cx, s.height * cy);
       canvas.drawCircle(
         center,
         r,
         Paint()
-          ..shader = RadialGradient(colors: [c.withValues(alpha: a * k), c.withValues(alpha: 0)])
+          ..shader = RadialGradient(colors: [c.withValues(alpha: a), c.withValues(alpha: 0)])
               .createShader(Rect.fromCircle(center: center, radius: r)),
       );
     }
 
-    final a = t * math.pi * 2;
     final m = math.max(s.width, 360.0);
-    orb(Tokens.blue, 0.9 + 0.06 * math.sin(a), 0.08 + 0.04 * math.cos(a), m * 0.75, 0.45);
-    orb(Tokens.cyan, 0.05 + 0.06 * math.cos(a * 0.8), subtle ? 0.45 : 0.9, m * 0.55, 0.28);
-    orb(Tokens.indigo, 0.6 + 0.08 * math.sin(a * 1.3), subtle ? 0.85 : 0.5, m * 0.5, 0.3);
+    if (subtle) {
+      orb(Tokens.blueBright, 0.95, 0.02, m * 0.7, 0.16);
+      orb(Tokens.cyan, 0.0, 0.3, m * 0.5, 0.08);
+    } else {
+      orb(Colors.white, 0.92, 0.05, m * 0.7, 0.22);
+      orb(Tokens.cyan, 0.05, 0.95, m * 0.6, 0.35);
+      orb(const Color(0xFF93C5FD), 0.55, 0.55, m * 0.4, 0.18);
+    }
   }
 
   @override
-  bool shouldRepaint(_GlowPainter o) => o.t != t;
+  bool shouldRepaint(_GlowPainter o) => o.subtle != subtle;
 }
 
 /// Interactive 3D tilt: the card leans toward the finger / cursor and a soft
@@ -364,11 +316,11 @@ class IconBadge extends StatelessWidget {
               : LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [color.withValues(alpha: 0.28), color.withValues(alpha: 0.10)],
+                  colors: [color.withValues(alpha: 0.16), color.withValues(alpha: 0.07)],
                 ),
           borderRadius: BorderRadius.circular(size * 0.34),
-          border: Border.all(color: color.withValues(alpha: solid ? 0 : 0.35)),
-          boxShadow: solid ? Tokens.glow(color, strength: 0.45, blur: 18) : null,
+          border: Border.all(color: color.withValues(alpha: solid ? 0 : 0.18)),
+          boxShadow: solid ? Tokens.glow(color, strength: 0.35, blur: 16) : null,
         ),
         alignment: Alignment.center,
         child: Icon(icon, size: size * 0.5, color: solid ? Colors.white : color),
@@ -478,7 +430,7 @@ class SlidingSegments extends StatelessWidget {
         height: 46,
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: const Color(0xFF0A1740),
+          color: Tokens.surfaceHigh,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Tokens.line),
         ),
@@ -497,7 +449,7 @@ class SlidingSegments extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: Tokens.heroGradient,
                   borderRadius: BorderRadius.circular(12),
-                  boxShadow: Tokens.glow(Tokens.blue, strength: 0.5, blur: 14),
+                  boxShadow: Tokens.glow(Tokens.blue, strength: 0.3, blur: 12),
                 ),
               ),
             ),
@@ -567,7 +519,7 @@ class BlueNavBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: on ? Tokens.heroGradient : null,
                   borderRadius: BorderRadius.circular(14),
-                  boxShadow: on ? Tokens.glow(Tokens.blue, strength: 0.55, blur: 16) : null,
+                  boxShadow: on ? Tokens.glow(Tokens.blue, strength: 0.3, blur: 12) : null,
                 ),
                 child: Icon(on ? items[i].$2 : items[i].$1, size: 22, color: on ? Colors.white : Tokens.muted),
               ),
@@ -580,7 +532,7 @@ class BlueNavBar extends StatelessWidget {
                     fontFamily: Tokens.fontFamily,
                     fontSize: 11,
                     fontWeight: on ? FontWeight.w800 : FontWeight.w500,
-                    color: on ? Colors.white : Tokens.muted,
+                    color: on ? Tokens.blue : Tokens.muted,
                   )),
             ]),
           ),
@@ -596,10 +548,10 @@ class BlueNavBar extends StatelessWidget {
           Container(
             height: 70,
             decoration: BoxDecoration(
-              color: const Color(0xF20A1640),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: const Color(0x26FFFFFF)),
-              boxShadow: const [BoxShadow(color: Color(0x99000615), blurRadius: 30, offset: Offset(0, 12))],
+              border: Border.all(color: Tokens.line),
+              boxShadow: const [BoxShadow(color: Color(0x261D4ED8), blurRadius: 30, offset: Offset(0, 12))],
             ),
             child: Row(children: [item(0), item(1), const SizedBox(width: 76), item(2), item(3)]),
           ),
@@ -619,8 +571,8 @@ class BlueNavBar extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: Tokens.aiGradient,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Tokens.bg1, width: 4),
-                      boxShadow: Tokens.glow(Tokens.cyan, strength: 0.6, blur: 22),
+                      border: Border.all(color: Colors.white, width: 4),
+                      boxShadow: Tokens.glow(Tokens.blue, strength: 0.4, blur: 18),
                     ),
                     child: const Icon(Icons.add_rounded, color: Colors.white, size: 32),
                   ),
@@ -651,7 +603,7 @@ class SoftCard extends StatelessWidget {
       decoration: BoxDecoration(borderRadius: radius, boxShadow: Tokens.softShadow(context)),
       child: Material(
         color: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: radius, side: const BorderSide(color: Color(0x24FFFFFF))),
+        shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: gradient == null ? Tokens.line : Colors.transparent)),
         clipBehavior: Clip.antiAlias,
         child: Ink(
           decoration: BoxDecoration(gradient: gradient ?? (color == null ? Tokens.glassGradient : null), color: color),
@@ -661,4 +613,145 @@ class SoftCard extends StatelessWidget {
     );
     return onTap == null ? box : Pressable(onTap: onTap, child: box);
   }
+}
+
+/// Confirmation after an operation: a blue disc pops in, a check draws
+/// itself, sparks fly out, then everything fades. One controller, no timers;
+/// shown on the root overlay so it survives the screen closing behind it.
+void showSuccess(BuildContext context, String message) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return;
+  HapticFeedback.mediumImpact();
+  late OverlayEntry entry;
+  entry = OverlayEntry(builder: (_) => _SuccessBurst(message: message, onDone: () => entry.remove()));
+  overlay.insert(entry);
+}
+
+class _SuccessBurst extends StatefulWidget {
+  const _SuccessBurst({required this.message, required this.onDone});
+  final String message;
+  final VoidCallback onDone;
+  @override
+  State<_SuccessBurst> createState() => _SuccessBurstState();
+}
+
+class _SuccessBurstState extends State<_SuccessBurst> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500))
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed) widget.onDone();
+    });
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_c.isAnimating && _c.value == 0) {
+      if (reduceMotion(context)) _c.duration = const Duration(milliseconds: 900);
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final t = _c.value;
+            final pop = Curves.easeOutBack.transform((t / 0.28).clamp(0.0, 1.0));
+            final check = Curves.easeOutCubic.transform(((t - 0.18) / 0.3).clamp(0.0, 1.0));
+            final burst = Curves.easeOut.transform(((t - 0.3) / 0.45).clamp(0.0, 1.0));
+            final out = ((t - 0.8) / 0.2).clamp(0.0, 1.0);
+            final opacity = ((t / 0.08).clamp(0.0, 1.0)) * (1 - out);
+            return ColoredBox(
+              color: Tokens.ink.withValues(alpha: 0.18 * opacity),
+              child: Center(
+                child: Opacity(
+                  opacity: opacity,
+                  child: Transform.scale(
+                    scale: 0.6 + 0.4 * pop,
+                    child: Material(
+                      color: Colors.white,
+                      elevation: 0,
+                      borderRadius: BorderRadius.circular(28),
+                      child: Container(
+                        width: 220,
+                        padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(28),
+                          boxShadow: const [BoxShadow(color: Color(0x331D4ED8), blurRadius: 40, offset: Offset(0, 16))],
+                        ),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          SizedBox(width: 96, height: 96, child: CustomPaint(painter: _CheckPainter(pop, check, burst))),
+                          const SizedBox(height: 14),
+                          Text(widget.message,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontFamily: Tokens.fontFamily, fontWeight: FontWeight.w800, fontSize: 16, color: Tokens.text)),
+                        ]),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      );
+}
+
+class _CheckPainter extends CustomPainter {
+  _CheckPainter(this.pop, this.check, this.burst);
+  final double pop, check, burst;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final c = s.center(Offset.zero);
+    final r = s.shortestSide * 0.34;
+    // Sparks.
+    if (burst > 0 && burst < 1) {
+      for (var i = 0; i < 10; i++) {
+        final a = i * math.pi * 2 / 10;
+        final d = r * (1.05 + 0.55 * burst);
+        canvas.drawCircle(
+          c + Offset(math.cos(a), math.sin(a)) * d,
+          3.2 * (1 - burst),
+          Paint()..color = (i.isEven ? Tokens.blueBright : Tokens.cyan).withValues(alpha: 1 - burst),
+        );
+      }
+    }
+    // Halo + disc.
+    canvas.drawCircle(c, r * 1.32 * pop, Paint()..color = Tokens.blue.withValues(alpha: 0.12));
+    canvas.drawCircle(
+      c,
+      r * pop,
+      Paint()
+        ..shader = const LinearGradient(colors: [Tokens.cyan, Tokens.blue, Tokens.royal])
+            .createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+    // Check mark drawing itself.
+    if (check > 0) {
+      final path = Path()
+        ..moveTo(c.dx - r * 0.42, c.dy + r * 0.02)
+        ..lineTo(c.dx - r * 0.1, c.dy + r * 0.34)
+        ..lineTo(c.dx + r * 0.46, c.dy - r * 0.32);
+      final metric = path.computeMetrics().first;
+      canvas.drawPath(
+        metric.extractPath(0, metric.length * check),
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = r * 0.17
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CheckPainter o) => o.pop != pop || o.check != check || o.burst != burst;
 }
