@@ -32,14 +32,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final t = Theme.of(context).textTheme;
     const white70 = Color(0xB3FFFFFF);
     final features = [
-      (AppIcons.receiptFill, l.featureSales, Tokens.tealLight),
-      (AppIcons.chartLineUp, l.featureCash, Tokens.gold),
-      (AppIcons.autoAwesome, l.featureAi, const Color(0xFF9CC2FF)),
+      (AppIcons.receiptFill, l.featureSales, Tokens.blueBright),
+      (AppIcons.chartLineUp, l.featureCash, Tokens.mint),
+      (AppIcons.autoAwesome, l.featureAi, const Color(0xFF6FA8FF)),
     ];
 
     return Scaffold(
-      backgroundColor: Tokens.navy,
+      backgroundColor: Tokens.brandNavy,
       body: AuroraBackground(
+        gradient: Tokens.navyGradient,
         child: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -48,15 +49,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space3, Tokens.space4, 0),
                   child: Row(children: [
-                    const BrandMark(size: 34),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(l.appName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18)),
-                    ),
-                    const SizedBox(width: Tokens.space2),
+                    const Spacer(),
                     _LanguageSwitch(
                       code: settings.locale.languageCode,
                       onChanged: (c) => ref.read(settingsProvider.notifier).setLocale(Locale(c)),
@@ -66,23 +59,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 Expanded(
                   child: ListView(padding: const EdgeInsets.all(Tokens.space5), children: [
                     const SizedBox(height: Tokens.space4),
-                    const Center(child: BrandMark(size: 96, glow: true))
-                        .animate()
-                        .scale(begin: const Offset(0.4, 0.4), duration: 900.ms, curve: Curves.elasticOut)
-                        .fadeIn(duration: Tokens.medium)
-                        .then()
-                        .shimmer(duration: 1400.ms, color: Colors.white.withValues(alpha: 0.5)),
+                    const Center(child: LogoAssemble(size: 150)),
+                    const SizedBox(height: Tokens.space3),
+                    Center(
+                      child: ShaderMask(
+                        shaderCallback: (r) => const LinearGradient(colors: [Tokens.mint, Tokens.blueBright, Color(0xFF4D8BFF)]).createShader(r),
+                        child: Text(l.appName,
+                            style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+                      ),
+                    ).animate().fadeIn(delay: 1100.ms, duration: Tokens.slow).slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
                     const SizedBox(height: Tokens.space5),
                     Text(l.tagline,
                             textAlign: TextAlign.center,
                             style: t.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.25))
                         .animate()
-                        .fadeIn(delay: 250.ms, duration: Tokens.slow)
+                        .fadeIn(delay: 1300.ms, duration: Tokens.slow)
                         .slideY(begin: 0.3, end: 0, curve: Curves.easeOutCubic),
                     const SizedBox(height: Tokens.space3),
                     Text(l.welcomeBody, textAlign: TextAlign.center, style: t.bodyLarge?.copyWith(color: white70, height: 1.5))
                         .animate()
-                        .fadeIn(delay: 400.ms, duration: Tokens.slow),
+                        .fadeIn(delay: 1450.ms, duration: Tokens.slow),
                     const SizedBox(height: Tokens.space5),
                     for (var i = 0; i < features.length; i++)
                       Padding(
@@ -105,7 +101,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ),
                       )
                           .animate()
-                          .fadeIn(delay: (550 + i * 140).ms, duration: Tokens.medium)
+                          .fadeIn(delay: (1550 + i * 140).ms, duration: Tokens.medium)
                           .slideX(begin: 0.15, end: 0, curve: Curves.easeOutCubic),
                   ]),
                 ),
@@ -123,7 +119,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ref.read(ledgerProvider.notifier).createBusiness(
                         name: _name.text.trim(), type: _type, currency: _currency, arabic: settings.isArabic);
                   },
-                ).animate().fadeIn(delay: 700.ms, duration: Tokens.medium).slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
+                ).animate().fadeIn(delay: 1700.ms, duration: Tokens.medium).slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
               ]),
             ),
           ),
@@ -238,7 +234,7 @@ class _BottomPanel extends StatelessWidget {
           if (!setup) ...[
             DecoratedBox(
               decoration: BoxDecoration(
-                gradient: Tokens.heroGradient,
+                gradient: Tokens.brandGradient,
                 borderRadius: BorderRadius.circular(Tokens.radiusSmall),
                 boxShadow: [BoxShadow(color: Tokens.navy.withValues(alpha: 0.35), blurRadius: 16, offset: const Offset(0, 8))],
               ),

@@ -42,11 +42,7 @@ class AdvisorHubScreen extends StatelessWidget {
           child: ClipRRect(
             borderRadius: const BorderRadius.vertical(bottom: Radius.circular(34)),
             child: AuroraBackground(
-              gradient: const LinearGradient(
-                begin: AlignmentDirectional.topStart,
-                end: AlignmentDirectional.bottomEnd,
-                colors: [Color(0xFF0B1F3A), Color(0xFF0F4C6B), Color(0xFF12A39B)],
-              ),
+              gradient: Tokens.navyGradient,
               child: SafeArea(
                 bottom: false,
                 child: Padding(

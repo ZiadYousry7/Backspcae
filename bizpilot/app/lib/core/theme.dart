@@ -17,13 +17,16 @@ class Tokens {
   static const surfaceHigh = Color(0xFFEEF3FD);
   static const line = Color(0xFFE2E8F4);
 
-  // Blues
-  static const blue = Color(0xFF2563EB);
-  static const blueBright = Color(0xFF3B82F6);
-  static const royal = Color(0xFF1D4ED8);
-  static const indigo = Color(0xFF4F46E5);
-  static const cyan = Color(0xFF0EA5E9);
-  static const ice = Color(0xFFDBEAFE);
+  // Brand (sampled from the BizPilot logo)
+  static const mint = Color(0xFF00ECBB);
+  static const blue = Color(0xFF015AFF);
+  static const blueBright = Color(0xFF00A5FF);
+  static const royal = Color(0xFF0040D8);
+  static const brandNavy = Color(0xFF000026);
+  static const indigo = Color(0xFF2A3FD6);
+  static const cyan = Color(0xFF00A5FF);
+  static const ice = Color(0xFFDCEAFF);
+  static const mintDeep = Color(0xFF00A389);
 
   // Text
   static const text = Color(0xFF0B1B3F);
@@ -34,14 +37,14 @@ class Tokens {
   static const positive = Color(0xFF059669);
   static const warning = Color(0xFFD97706);
   static const danger = Color(0xFFDC2626);
-  static const info = Color(0xFF2563EB);
+  static const info = Color(0xFF015AFF);
 
   // Legacy names still used by some screens.
   static const navy = text;
-  static const ink = Color(0xFF07123A);
+  static const ink = brandNavy;
   static const navyLight = Color(0xFF1E3A8A);
   static const teal = cyan;
-  static const tealLight = Color(0xFFBAE6FD);
+  static const tealLight = Color(0xFF9FF7E2);
   static const gold = Color(0xFFFBBF24);
   static const sky = blueBright;
 
@@ -71,24 +74,34 @@ class Tokens {
     stops: [0, 0.35, 1],
   );
 
-  /// Primary hero: royal → bright blue.
+  /// Primary hero: the logo's blue family.
   static const heroGradient = LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: [Color(0xFF1E40AF), Color(0xFF2563EB), Color(0xFF3B82F6)],
+    colors: [Color(0xFF0040D8), Color(0xFF015AFF), Color(0xFF00A5FF)],
     stops: [0, 0.55, 1],
   );
 
-  static const aiGradient = LinearGradient(
-    begin: AlignmentDirectional.topStart,
-    end: AlignmentDirectional.bottomEnd,
-    colors: [Color(0xFF0EA5E9), Color(0xFF2563EB), Color(0xFF4F46E5)],
+  /// The logo itself: mint → sky → blue. Signature for brand moments
+  /// (centre button, AI, success, charts).
+  static const brandGradient = LinearGradient(
+    begin: AlignmentDirectional.topEnd,
+    end: AlignmentDirectional.bottomStart,
+    colors: [Color(0xFF00ECBB), Color(0xFF00A5FF), Color(0xFF015AFF)],
+  );
+  static const aiGradient = brandGradient;
+
+  /// Logo background: deep navy.
+  static const navyGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF020A4A), Color(0xFF000026), Color(0xFF00001A)],
   );
 
   static const deck = [
-    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF1E40AF), Color(0xFF2563EB), Color(0xFF3B82F6)]),
-    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0369A1), Color(0xFF0EA5E9)]),
-    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF3730A3), Color(0xFF4F46E5)]),
+    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0040D8), Color(0xFF015AFF), Color(0xFF00A5FF)]),
+    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF006A63), Color(0xFF00A389), Color(0xFF00C9A3)]),
+    LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF000026), Color(0xFF0A1F7A), Color(0xFF015AFF)]),
   ];
 
   static const glassGradient = LinearGradient(
@@ -128,8 +141,8 @@ ThemeData buildTheme([Brightness brightness = Brightness.dark]) {
     primary: Tokens.blue,
     onPrimary: Colors.white,
     primaryContainer: Tokens.ice,
-    onPrimaryContainer: Color(0xFF1E3A8A),
-    secondary: Tokens.cyan,
+    onPrimaryContainer: Color(0xFF002A8F),
+    secondary: Tokens.mintDeep,
     onSecondary: Colors.white,
     tertiary: Tokens.indigo,
     onTertiary: Colors.white,

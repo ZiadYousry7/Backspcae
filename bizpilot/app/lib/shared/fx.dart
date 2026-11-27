@@ -67,12 +67,12 @@ class _GlowPainter extends CustomPainter {
 
     final m = math.max(s.width, 360.0);
     if (subtle) {
-      orb(Tokens.blueBright, 0.95, 0.02, m * 0.7, 0.16);
-      orb(Tokens.cyan, 0.0, 0.3, m * 0.5, 0.08);
+      orb(Tokens.blueBright, 0.95, 0.02, m * 0.7, 0.14);
+      orb(Tokens.mint, 0.0, 0.3, m * 0.5, 0.08);
     } else {
-      orb(Colors.white, 0.92, 0.05, m * 0.7, 0.22);
-      orb(Tokens.cyan, 0.05, 0.95, m * 0.6, 0.35);
-      orb(const Color(0xFF93C5FD), 0.55, 0.55, m * 0.4, 0.18);
+      orb(Tokens.blue, 0.95, 0.05, m * 0.75, 0.45);
+      orb(Tokens.mint, 0.0, 0.85, m * 0.6, 0.22);
+      orb(Tokens.blueBright, 0.6, 0.45, m * 0.45, 0.18);
     }
   }
 
@@ -327,46 +327,52 @@ class IconBadge extends StatelessWidget {
       );
 }
 
-/// BizPilot mark: a navigation arrow on an electric-blue tile.
+/// The BizPilot logo (transparent, flat brand colours).
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 44, this.glow = false});
   final double size;
   final bool glow;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => SizedBox(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF22D3EE), Color(0xFF3B82F6), Color(0xFF2547F4)],
-          ),
-          borderRadius: BorderRadius.circular(size * 0.3),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-          boxShadow: glow ? Tokens.glow(Tokens.blue, strength: 0.6, blur: size * 0.7) : null,
-        ),
-        child: CustomPaint(painter: _ArrowPainter()),
+        child: Image.asset('assets/brand/logo_mark.png', fit: BoxFit.contain, filterQuality: FilterQuality.medium, semanticLabel: 'BizPilot'),
       );
 }
 
-class _ArrowPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size s) {
-    final w = s.width, h = s.height;
-    final path = Path()
-      ..moveTo(w * 0.72, h * 0.24)
-      ..lineTo(w * 0.56, h * 0.76)
-      ..lineTo(w * 0.47, h * 0.53)
-      ..lineTo(w * 0.24, h * 0.44)
-      ..close();
-    canvas.drawPath(path, Paint()..color = Colors.white);
-    canvas.drawCircle(Offset(w * 0.28, h * 0.74), w * 0.07, Paint()..color = const Color(0xFFBFF3FF));
-  }
+/// Brand intro: the three pieces of the logo fly in from different sides and
+/// lock together, then the whole mark breathes once. Runs once (finite).
+class LogoAssemble extends StatelessWidget {
+  const LogoAssemble({super.key, this.size = 140, this.delayMs = 0});
+  final double size;
+  final int delayMs;
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  Widget build(BuildContext context) {
+    Widget part(String name, Offset from, double turn, int i) => Positioned.fill(
+          child: Image.asset('assets/brand/logo_part_$name.png', fit: BoxFit.contain, filterQuality: FilterQuality.medium)
+              .animate(delay: Duration(milliseconds: delayMs + 140 * i))
+              .fadeIn(duration: 260.ms)
+              .slide(begin: from, end: Offset.zero, duration: 820.ms, curve: Curves.easeOutBack)
+              .rotate(begin: turn, end: 0, duration: 820.ms, curve: Curves.easeOutBack),
+        );
+    if (reduceMotion(context)) return BrandMark(size: size);
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(children: [
+        part('sky', const Offset(-0.9, 0.1), -0.06, 0),
+        part('blue', const Offset(0.5, 0.9), 0.05, 1),
+        part('mint', const Offset(0.6, -0.9), 0.06, 2),
+      ]).animate(delay: Duration(milliseconds: delayMs + 1250)).scaleXY(begin: 1, end: 1.06, duration: 260.ms, curve: Curves.easeOut).then().scaleXY(
+            begin: 1.06,
+            end: 1,
+            duration: 420.ms,
+            curve: Curves.elasticOut,
+          ),
+    );
+  }
 }
 
 /// Minimal animated sparkline with gradient fill.
@@ -720,7 +726,7 @@ class _CheckPainter extends CustomPainter {
         canvas.drawCircle(
           c + Offset(math.cos(a), math.sin(a)) * d,
           3.2 * (1 - burst),
-          Paint()..color = (i.isEven ? Tokens.blueBright : Tokens.cyan).withValues(alpha: 1 - burst),
+          Paint()..color = (i % 3 == 0 ? Tokens.mint : (i % 3 == 1 ? Tokens.blueBright : Tokens.blue)).withValues(alpha: 1 - burst),
         );
       }
     }
@@ -730,8 +736,11 @@ class _CheckPainter extends CustomPainter {
       c,
       r * pop,
       Paint()
-        ..shader = const LinearGradient(colors: [Tokens.cyan, Tokens.blue, Tokens.royal])
-            .createShader(Rect.fromCircle(center: c, radius: r)),
+        ..shader = const LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [Tokens.mint, Tokens.blueBright, Tokens.blue],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
     );
     // Check mark drawing itself.
     if (check > 0) {

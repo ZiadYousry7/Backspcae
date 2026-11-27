@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] 2026-11-27: Brand identity from the owner's logo
+- Logo cut out cleanly (flat brand colours, 2x) and used everywhere: Home header, More, welcome screen, launch screens, app icons (Android, iOS, web) and favicon.
+- Colour system rebuilt from the logo: mint #00ECBB, sky #00A5FF, blue #015AFF, navy #000026 (see docs/brand/README.md).
+- Intro animation: the three pieces of the logo fly in and lock together, then the name appears in the logo gradient.
+- Brand gradient on the centre "+" button, Commercial Partner, success check and charts; web loading screen on navy with the logo.
+
 ## [0.4.0] 2026-11-27: Stability fix, simpler "Clear Blue" UI, motion tied to work
 ### Fixed
 - Preview crashed / overheated phones: the animated full-screen background repainted the whole app every frame (idle 3 fps under a 6x CPU throttle). Backgrounds are now static, looping effects removed, backdrop blur removed, unused icon fonts no longer loaded. Same test: idle 55 fps, JS heap 40 → 33 MB, faster start.

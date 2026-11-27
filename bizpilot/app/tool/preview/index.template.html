@@ -2,39 +2,39 @@
 <meta name="description" content="BizPilot: business management and commercial intelligence for small businesses.">
 <style>
   /* One-screen app: the Flutter canvas fills the page inside the safe-area padding. */
-  /* Single deliberate look: clear light blue, matching the app. */
+  /* Brand splash: the logo on its own navy, matching the app's welcome screen. */
   :root {
-    --bg: #F4F7FD;
-    --fg: #0B1B3F;
-    --muted: #5B6B8C;
-    --accent: #2563EB;
+    --bg: #000026;
+    --fg: #F1F5FF;
+    --muted: #9FB2D9;
+    --accent: #015AFF;
     --on-accent: #FFFFFF;
-    --track: #DBEAFE;
-    --danger: #DC2626;
-    color-scheme: light;
+    --track: #10215F;
+    --danger: #FF8A8A;
+    color-scheme: dark;
   }
   [hidden] { display: none !important; }
   html, body { height: 100%; }
-  body { background: linear-gradient(180deg, #E9F0FF 0%, var(--bg) 40%) fixed; background-color: var(--bg); color: var(--fg); overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { background: radial-gradient(90% 60% at 85% 0%, #0A2A9A 0%, rgba(0,0,38,0) 60%), radial-gradient(70% 50% at 0% 100%, rgba(0,236,187,.18) 0%, rgba(0,0,38,0) 60%), var(--bg); background-color: var(--bg); color: var(--fg); overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   #app { position: relative; height: 100%; }
   #splash {
     position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 14px; padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px)); text-align: center; background: var(--bg); z-index: 2;
   }
-  .mark { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #22D3EE, #3B82F6 55%, #2547F4); box-shadow: 0 10px 30px rgba(37,99,235,.35); color: var(--on-accent);
-    display: grid; place-items: center; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
-  .name { font-size: 22px; font-weight: 800; }
+  .mark { width: 104px; height: 132px; background: url(assets/assets/brand/logo_mark.png) center / contain no-repeat; filter: drop-shadow(0 12px 32px rgba(1,90,255,.45)); animation: pop .9s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.55) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  .name { font-size: 26px; font-weight: 800; background: linear-gradient(90deg, #00ECBB, #00A5FF, #4D8BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .tag { color: var(--muted); font-size: 14px; }
   .bar { width: 160px; height: 4px; border-radius: 4px; background: var(--track); overflow: hidden; }
-  .bar span { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: 4px; animation: slide 1.2s ease-in-out infinite; }
+  .bar span { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, #00ECBB, #00A5FF, #015AFF); border-radius: 4px; animation: slide 1.2s ease-in-out infinite; }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
-  @media (prefers-reduced-motion: reduce) { .bar span { animation: none; width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .bar span, .mark { animation: none; } .bar span { width: 100%; } }
   #error { max-width: 34ch; color: var(--danger); font-size: 14px; line-height: 1.5; }
 </style>
 <div id="app"></div>
 <div id="splash" role="status" aria-live="polite">
-  <div class="mark" aria-hidden="true">B</div>
+  <div class="mark" role="img" aria-label="BizPilot"></div>
   <div class="name">BizPilot</div>
   <div class="tag">Your business. One dashboard. · أعمالك في لوحة واحدة</div>
   <div class="bar" id="bar"><span></span></div>

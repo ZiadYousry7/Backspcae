@@ -26,7 +26,7 @@ class MoreScreen extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(Tokens.space4, Tokens.space2, Tokens.space4, Tokens.space3),
           child: SoftCard(
-            gradient: Tokens.heroGradient,
+            gradient: Tokens.navyGradient,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 const BrandMark(size: 48, glow: true),
