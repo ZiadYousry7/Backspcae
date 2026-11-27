@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0] 2026-11-27: Midnight Blue redesign, interactive motion, Easy Access
+- New single "Midnight Blue" look: deep blue canvas with drifting light, glass cards, electric-blue / cyan glows.
+- Interactive motion: 3D tilt + glare that follows the finger on cards, swipeable 3D card deck (sales, profit, cash), sliding segmented controls, chart you can switch (line / bars) and scrub with haptic ticks, pull-to-refresh, swipe an unpaid invoice to record a payment.
+- Easy Access: raised "+" in the navigation bar opens every frequent action over a blurred backdrop; global search (actions, products, customers, invoices) from Home and Quick Access.
+- Loading splash matches the new look. Reduce-motion still stops all looping/pointer effects.
+
 ## [0.2.0] 2026-11-26: Visual redesign
 - New "flight deck" identity: navy → teal gradients, gold highlights, custom BizPilot logo mark, soft elevated cards.
 - Phosphor icon set (regular/bold/fill) across the app, mirrored automatically in Arabic.

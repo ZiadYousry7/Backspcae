@@ -524,5 +524,17 @@
   "target": "Target",
   "featureSales": "Sales, stock and customers in one place",
   "featureCash": "Live profit, cash and who owes you",
-  "featureAi": "A smart partner that tells you what to buy"
+  "featureAi": "A smart partner that tells you what to buy",
+  "quickAccess": "Quick access",
+  "searchAll": "Search products, customers, invoices…",
+  "searchTitle": "Search",
+  "actionsLabel": "Actions",
+  "noResults": "No matches. Try another word.",
+  "swipeToPay": "Swipe to record a payment",
+  "chartLine": "Line",
+  "chartBars": "Bars",
+  "tapToExplore": "Swipe the cards · touch the chart",
+  "cashCard": "Cash position",
+  "profitCard": "Profitability",
+  "salesCard": "Sales performance"
 }

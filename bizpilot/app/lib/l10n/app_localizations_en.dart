@@ -1073,4 +1073,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureAi => 'A smart partner that tells you what to buy';
+
+  @override
+  String get quickAccess => 'Quick access';
+
+  @override
+  String get searchAll => 'Search products, customers, invoices…';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get actionsLabel => 'Actions';
+
+  @override
+  String get noResults => 'No matches. Try another word.';
+
+  @override
+  String get swipeToPay => 'Swipe to record a payment';
+
+  @override
+  String get chartLine => 'Line';
+
+  @override
+  String get chartBars => 'Bars';
+
+  @override
+  String get tapToExplore => 'Swipe the cards · touch the chart';
+
+  @override
+  String get cashCard => 'Cash position';
+
+  @override
+  String get profitCard => 'Profitability';
+
+  @override
+  String get salesCard => 'Sales performance';
 }

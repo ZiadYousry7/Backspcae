@@ -24,11 +24,18 @@ void main() {
     await tester.tap(find.text('Explore a demo business'));
     await tester.pumpAndSettle();
     expect(find.text('Delta Food Distribution'), findsOneWidget);
-    expect(find.text('Net sales'), findsOneWidget);
-    for (final tab in ['Sales', 'Inventory', 'Finance', 'More', 'Home']) {
+    expect(find.text('Net sales'), findsWidgets);
+    for (final tab in ['Sales', 'Inventory', 'Finance', 'Home']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }
+    // Easy Access: the centre "+" opens every quick action.
+    await tester.tap(find.byTooltip('Quick access'));
+    await tester.pumpAndSettle();
+    expect(find.text('Purchase Advisor'), findsOneWidget);
+    await tester.tap(find.text('More').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Leave this business'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -40,7 +47,7 @@ void main() {
     await tester.tap(find.text('جرّب نشاطًا تجريبيًا'));
     await tester.pumpAndSettle();
     expect(find.text('دلتا لتوزيع المواد الغذائية'), findsOneWidget);
-    final dir = Directionality.of(tester.element(find.text('صافي المبيعات')));
+    final dir = Directionality.of(tester.element(find.text('صافي المبيعات').first));
     expect(dir, TextDirection.rtl);
   });
 

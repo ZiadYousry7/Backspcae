@@ -2,35 +2,27 @@
 <meta name="description" content="BizPilot: business management and commercial intelligence for small businesses.">
 <style>
   /* One-screen app: the Flutter canvas fills the page inside the safe-area padding. */
+  /* Single deliberate look: midnight blue, matching the app. */
   :root {
-    --bg: #F5F7FA;
-    --fg: #0B1F3A;
-    --muted: #5A6B85;
-    --accent: #0B1F3A;
+    --bg: #071230;
+    --fg: #F1F5FF;
+    --muted: #9BAAD0;
+    --accent: #3B82F6;
     --on-accent: #FFFFFF;
-    --track: #DCE3EE;
-    --danger: #C53030;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0E1420; --fg: #E6ECF5; --muted: #9DB0CC; --accent: #9DB8E8; --on-accent: #0B1F3A; --track: #26324A; --danger: #F08080;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0E1420; --fg: #E6ECF5; --muted: #9DB0CC; --accent: #9DB8E8; --on-accent: #0B1F3A; --track: #26324A; --danger: #F08080;
+    --track: #16285E;
+    --danger: #F87171;
     color-scheme: dark;
   }
   [hidden] { display: none !important; }
   html, body { height: 100%; }
-  body { background: var(--bg); color: var(--fg); overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { background: radial-gradient(120% 80% at 80% 0%, #0F2A7A 0%, var(--bg) 55%, #030918 100%) fixed; background-color: var(--bg); color: var(--fg); overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   #app { position: relative; height: 100%; }
   #splash {
     position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 14px; padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px)); text-align: center; background: var(--bg); z-index: 2;
   }
-  .mark { width: 64px; height: 64px; border-radius: 18px; background: var(--accent); color: var(--on-accent);
+  .mark { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #22D3EE, #3B82F6 55%, #2547F4); box-shadow: 0 10px 40px rgba(59,130,246,.55); color: var(--on-accent);
     display: grid; place-items: center; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
   .name { font-size: 22px; font-weight: 800; }
   .tag { color: var(--muted); font-size: 14px; }

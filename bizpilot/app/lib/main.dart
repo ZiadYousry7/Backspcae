@@ -31,9 +31,10 @@ class BizPilotApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'BizPilot',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
+      // One deliberate midnight-blue look for every viewer.
+      theme: buildTheme(),
+      darkTheme: buildTheme(),
+      themeMode: ThemeMode.dark,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

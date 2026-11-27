@@ -2083,6 +2083,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A smart partner that tells you what to buy'**
   String get featureAi;
+
+  /// No description provided for @quickAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick access'**
+  String get quickAccess;
+
+  /// No description provided for @searchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products, customers, invoices…'**
+  String get searchAll;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @actionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actionsLabel;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches. Try another word.'**
+  String get noResults;
+
+  /// No description provided for @swipeToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to record a payment'**
+  String get swipeToPay;
+
+  /// No description provided for @chartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get chartLine;
+
+  /// No description provided for @chartBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Bars'**
+  String get chartBars;
+
+  /// No description provided for @tapToExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe the cards · touch the chart'**
+  String get tapToExplore;
+
+  /// No description provided for @cashCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash position'**
+  String get cashCard;
+
+  /// No description provided for @profitCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Profitability'**
+  String get profitCard;
+
+  /// No description provided for @salesCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales performance'**
+  String get salesCard;
 }
 
 class _AppLocalizationsDelegate

@@ -1069,4 +1069,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get featureAi => 'شريك ذكي يقولك تشتري إيه وإمتى';
+
+  @override
+  String get quickAccess => 'وصول سريع';
+
+  @override
+  String get searchAll => 'ابحث عن صنف، عميل، فاتورة…';
+
+  @override
+  String get searchTitle => 'بحث';
+
+  @override
+  String get actionsLabel => 'إجراءات';
+
+  @override
+  String get noResults => 'لا توجد نتائج. جرّب كلمة أخرى.';
+
+  @override
+  String get swipeToPay => 'اسحب لتسجيل دفعة';
+
+  @override
+  String get chartLine => 'خط';
+
+  @override
+  String get chartBars => 'أعمدة';
+
+  @override
+  String get tapToExplore => 'اسحب الكروت · المس الرسم';
+
+  @override
+  String get cashCard => 'موقف النقدية';
+
+  @override
+  String get profitCard => 'الربحية';
+
+  @override
+  String get salesCard => 'أداء المبيعات';
 }

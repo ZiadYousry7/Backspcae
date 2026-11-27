@@ -21,7 +21,9 @@ import '../features/sales/customer_detail_screen.dart';
 import '../features/sales/invoice_detail_screen.dart';
 import '../features/sales/sale_editor_screen.dart';
 import '../features/sales/sales_screen.dart';
+import '../features/shell/quick_access.dart';
 import '../shared/widgets.dart';
+import 'theme.dart';
 import '../state/providers.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
@@ -40,14 +42,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
-          child: builder(state),
+          child: AppCanvas(child: builder(state)),
           transitionDuration: const Duration(milliseconds: 420),
           reverseTransitionDuration: const Duration(milliseconds: 320),
           transitionsBuilder: (context, animation, secondary, child) => SharedAxisTransition(
             animation: animation,
             secondaryAnimation: secondary,
             transitionType: SharedAxisTransitionType.scaled,
-            fillColor: Theme.of(context).scaffoldBackgroundColor,
+            fillColor: Tokens.bg1,
             child: child,
           ),
         ),
@@ -102,7 +104,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-/// Bottom-navigation shell with a floating glass bar. Order mirrors in RTL.
+/// Bottom-navigation shell: glass bar with a raised "+" (Easy Access) in the
+/// middle. "More" lives in Quick Access and the Home header. Mirrors in RTL.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
@@ -110,19 +113,23 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      extendBody: true,
-      body: shell,
-      bottomNavigationBar: GlassNavBar(
-        index: shell.currentIndex,
-        onSelect: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        items: [
-          (AppIcons.spaceDashboardOutlined, AppIcons.houseFill, l.navHome),
-          (AppIcons.receiptOutlined, AppIcons.receiptFill, l.navSales),
-          (AppIcons.inventory2Outlined, AppIcons.packageFill, l.navInventory),
-          (AppIcons.accountBalanceWalletOutlined, AppIcons.walletFill, l.navFinance),
-          (AppIcons.menu, AppIcons.squaresFourFill, l.navMore),
-        ],
+    void go(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
+    return AppCanvas(
+      child: Scaffold(
+        extendBody: true,
+        body: shell,
+        bottomNavigationBar: BlueNavBar(
+          index: shell.currentIndex,
+          onSelect: go,
+          onCenter: () => showQuickAccess(context, goBranch: go),
+          centerLabel: l.quickAccess,
+          items: [
+            (AppIcons.spaceDashboardOutlined, AppIcons.houseFill, l.navHome),
+            (AppIcons.receiptOutlined, AppIcons.receiptFill, l.navSales),
+            (AppIcons.inventory2Outlined, AppIcons.packageFill, l.navInventory),
+            (AppIcons.accountBalanceWalletOutlined, AppIcons.walletFill, l.navFinance),
+          ],
+        ),
       ),
     );
   }
