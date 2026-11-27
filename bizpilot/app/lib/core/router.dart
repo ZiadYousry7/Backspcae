@@ -13,9 +13,13 @@ import '../features/inventory/inventory_screen.dart';
 import '../features/inventory/po_detail_screen.dart';
 import '../features/inventory/product_detail_screen.dart';
 import '../features/inventory/product_editor_screen.dart';
+import '../features/inventory/stock_count_screen.dart';
+import '../features/more/data_screen.dart';
+import '../features/more/legal_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/more/settings_screen.dart';
 import '../features/more/suppliers_screen.dart';
+import '../features/more/team_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/sales/customer_detail_screen.dart';
 import '../features/sales/invoice_detail_screen.dart';
@@ -62,7 +66,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final hasBusiness = ref.read(ledgerProvider).ledger != null;
       final atWelcome = state.matchedLocation == '/welcome';
-      if (!hasBusiness && !atWelcome) return '/welcome';
+      final public = state.matchedLocation.startsWith('/legal/');
+      if (!hasBusiness && !atWelcome && !public) return '/welcome';
       if (hasBusiness && atWelcome) return '/home';
       return null;
     },
@@ -88,6 +93,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       full('/sale/new', (s) => SaleEditorScreen(customerId: s.uri.queryParameters['customer'])),
+      full('/sale/:id/edit', (s) => SaleEditorScreen(invoiceId: s.pathParameters['id'])),
       full('/invoice/:id', (s) => InvoiceDetailScreen(invoiceId: s.pathParameters['id']!)),
       full('/customer/:id', (s) => CustomerDetailScreen(customerId: s.pathParameters['id']!)),
       full('/product/new', (s) => const ProductEditorScreen()),
@@ -100,6 +106,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       full('/advisor/discount', (s) => DiscountCalculatorScreen(productId: s.uri.queryParameters['product'])),
       full('/settings', (s) => const SettingsScreen()),
       full('/suppliers', (s) => const SuppliersScreen()),
+      full('/stock-count', (s) => const StockCountScreen()),
+      full('/team', (s) => const TeamScreen()),
+      full('/data', (s) => const DataScreen()),
+      full('/support', (s) => const SupportScreen()),
+      full('/legal/privacy', (s) => const LegalScreen(terms: false)),
+      full('/legal/terms', (s) => const LegalScreen(terms: true)),
     ],
   );
 });
@@ -148,18 +160,17 @@ class _FadeBranches extends StatelessWidget {
             ignoring: i != index,
             child: ExcludeSemantics(
               excluding: i != index,
-              child: TickerMode(
-                enabled: i == index,
-                child: AnimatedOpacity(
-                  opacity: i == index ? 1 : 0,
+              // The fade runs outside TickerMode: muting it froze the tab being
+              // left at full opacity, so two tabs showed on top of each other.
+              child: AnimatedOpacity(
+                opacity: i == index ? 1 : 0,
+                duration: const Duration(milliseconds: 280),
+                curve: Curves.easeOut,
+                child: AnimatedScale(
+                  scale: i == index ? 1 : 0.985,
                   duration: const Duration(milliseconds: 280),
-                  curve: Curves.easeOut,
-                  child: AnimatedScale(
-                    scale: i == index ? 1 : 0.985,
-                    duration: const Duration(milliseconds: 280),
-                    curve: Curves.easeOutCubic,
-                    child: children[i],
-                  ),
+                  curve: Curves.easeOutCubic,
+                  child: TickerMode(enabled: i == index, child: children[i]),
                 ),
               ),
             ),

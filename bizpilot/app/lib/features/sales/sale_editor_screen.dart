@@ -10,8 +10,11 @@ import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 
 class SaleEditorScreen extends ConsumerStatefulWidget {
-  const SaleEditorScreen({super.key, this.customerId});
+  const SaleEditorScreen({super.key, this.customerId, this.invoiceId});
   final String? customerId;
+
+  /// When set, edits this existing draft instead of creating a new sale.
+  final String? invoiceId;
   @override
   ConsumerState<SaleEditorScreen> createState() => _SaleEditorScreenState();
 }
@@ -20,6 +23,20 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
   late String? _customerId = widget.customerId;
   final List<InvoiceLine> _lines = [];
   final _invDiscount = TextEditingController();
+  late DateTime _date = ref.read(clockProvider)();
+
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.invoiceId;
+    final draft = id == null ? null : ref.read(ledgerProvider).ledger?.invoices[id];
+    if (draft != null && draft.status == InvoiceStatus.draft) {
+      _customerId = draft.customerId;
+      _date = draft.date;
+      _lines.addAll(draft.lines.map((x) => InvoiceLine(productId: x.productId, qty: x.qty, unitPrice: x.unitPrice, discount: x.discount)));
+      if (draft.invoiceDiscount > Decimal.zero) _invDiscount.text = draft.invoiceDiscount.toString();
+    }
+  }
 
   @override
   void dispose() {
@@ -37,8 +54,10 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
     final totals = ledger.previewTotals(_lines, _invoiceDiscount);
     final biz = ledger.business;
     return Scaffold(
-      appBar: AppBar(title: Text(l.newSale)),
+      appBar: AppBar(title: Text(widget.invoiceId == null ? l.newSale : l.editDraft)),
       body: ListView(padding: const EdgeInsets.all(Tokens.space4), children: [
+        DateField(value: _date, format: f.date, onChanged: (d) => setState(() => _date = pickedDay(d, ref.read(clockProvider)()))),
+        const SizedBox(height: Tokens.space3),
         DropdownButtonFormField<String?>(
           initialValue: _customerId,
           decoration: InputDecoration(labelText: l.customer, prefixIcon: const Icon(AppIcons.personOutline)),
@@ -132,16 +151,18 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
     final l = context.l10n;
     String? number;
     String? id;
+    final editing = widget.invoiceId;
+    List<InvoiceLine> lines() => [
+          for (final x in _lines) InvoiceLine(productId: x.productId, qty: x.qty, unitPrice: x.unitPrice, discount: x.discount),
+        ];
     final ok = runPosting(context, ref, (lg) {
-      final inv = lg.createDraftInvoice(
-        customerId: _customerId,
-        date: ref.read(clockProvider)(),
-        lines: [
-          for (final x in _lines)
-            InvoiceLine(productId: x.productId, qty: x.qty, unitPrice: x.unitPrice, discount: x.discount),
-        ],
-        invoiceDiscount: _invoiceDiscount,
-      );
+      if (editing != null) {
+        lg.updateDraft(editing, customerId: _customerId, date: _date, lines: lines(), invoiceDiscount: _invoiceDiscount);
+        id = editing;
+        if (confirm) number = lg.confirmInvoice(editing).number;
+        return;
+      }
+      final inv = lg.createDraftInvoice(customerId: _customerId, date: _date, lines: lines(), invoiceDiscount: _invoiceDiscount);
       id = inv.id;
       if (confirm) {
         try {
@@ -154,6 +175,10 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
     });
     if (!ok) return;
     showSuccess(context, number != null ? l.msgInvoiceConfirmed(number!) : l.msgSaved);
+    if (editing != null) {
+      context.canPop() ? context.pop() : context.go('/invoice/$editing');
+      return;
+    }
     if (context.canPop()) context.pop();
     if (id != null) context.push('/invoice/$id');
   }

@@ -312,3 +312,17 @@ class PurchaseOrder {
       sumDecimals(lines.map((l) => roundHalfAway(l.receivedQty * l.unitCost)));
   Decimal get payable => receivedValue - paid;
 }
+
+/// Staff roles (mirrors public.app_role in the database).
+enum TeamRole { owner, admin, manager, sales, inventory, finance, merchandiser }
+
+/// A team member invited to the business. Invitations are delivered once
+/// cloud sync is connected; until then they stay pending on this device.
+class TeamMember {
+  TeamMember({required this.id, required this.name, required this.contact, required this.role, required this.invitedAt});
+  final String id;
+  String name;
+  String contact;
+  TeamRole role;
+  final DateTime invitedAt;
+}

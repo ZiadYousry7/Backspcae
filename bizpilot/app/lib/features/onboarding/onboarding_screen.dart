@@ -1,5 +1,6 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
@@ -266,6 +267,10 @@ class _BottomPanel extends StatelessWidget {
             Icon(AppIcons.infoOutline, size: 15, color: cs.onSurfaceVariant),
             const SizedBox(width: 6),
             Expanded(child: Text(l.disclaimerManagement, style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant))),
+          ]),
+          Wrap(alignment: WrapAlignment.center, children: [
+            TextButton(onPressed: () => context.push('/legal/privacy'), child: Text(l.privacyPolicy)),
+            TextButton(onPressed: () => context.push('/legal/terms'), child: Text(l.termsOfUse)),
           ]),
         ]),
       ),

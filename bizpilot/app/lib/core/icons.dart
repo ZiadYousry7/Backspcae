@@ -883,4 +883,20 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   ); // arrowLeft
+  static const IconData copyText = IconData(0xe1ca, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // copy
+  static const IconData shareFile = IconData(0xe408, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // shareNetwork
+  static const IconData whatsapp = IconData(0xe5d0, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // whatsappLogo
+  static const IconData printer = IconData(0xe3dc, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // printer
+  static const IconData filePdf = IconData(0xe702, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // filePdf
+  static const IconData userGear = IconData(0xe4cc, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // userGear
+  static const IconData database = IconData(0xe1de, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // database
+  static const IconData shieldCheckered = IconData(0xe708, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // shieldCheckered
+  static const IconData fileText = IconData(0xe23a, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // fileText
+  static const IconData bug = IconData(0xe5f4, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // bug
+  static const IconData downloadSimple = IconData(0xe20c, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // downloadSimple
+  static const IconData uploadSimple = IconData(0xe4c0, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // uploadSimple
+  static const IconData pencil = IconData(0xe3b4, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // pencilSimple
+  static const IconData trashSimple = IconData(0xe4a6, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // trash
+  static const IconData userCirclePlus = IconData(0xe4ca, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // userCirclePlus
+  static const IconData clipboardCheck = IconData(0xeadc, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // listChecks
 }

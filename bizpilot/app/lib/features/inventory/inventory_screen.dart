@@ -42,6 +42,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           title: Text(l.navInventory),
           actions: [
             IconButton(
+              tooltip: l.stockCount,
+              icon: const Icon(AppIcons.clipboardCheck),
+              onPressed: () => context.push('/stock-count'),
+            ),
+            IconButton(
               tooltip: l.purchaseAdvisor,
               icon: const Icon(AppIcons.autoAwesome),
               onPressed: () => context.push('/advisor/purchase'),

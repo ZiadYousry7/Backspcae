@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0] 2026-11-27: Ready-for-store details
+### Added
+- **Saved on the device**: everything is kept between launches (phone storage; browser storage on web). Settings and language too.
+- **Data & privacy** (More): backup (share or copy), restore (paste), export to Excel/CSV (invoices, stock, customers, expenses, P&L, Arabic-safe), delete all data with type-to-confirm, privacy policy, terms of use.
+- **Report a problem**: on-device error log (last 30) with copy / clear and the app version.
+- **Invoice sharing**: WhatsApp message to the customer's number, branded A4 PDF (logo, Arabic right-to-left), print.
+- **Edit**: draft invoices (items, customer, date, discount), customers, suppliers.
+- **Date picker** for sales, payments and expenses (past 12 months).
+- **Stock count**: enter counted quantities, see differences and value, post only the differences as reasoned adjustments.
+- **Team & roles**: owner + invited members (pending until cloud sync) with the 7 roles described.
+- Android release signing via `android/key.properties` (git-ignored, example provided); store listing AR/EN and release checklist in `docs/`.
+### Fixed
+- Switching tabs left the previous tab visible underneath the new one (its fade-out was frozen), so screens overlapped. Now covered by a test.
+### Changed
+- "Leave this business" now asks for confirmation and clears the device data.
+- Arabic dates use the same digits as amounts (Western by default, Eastern with the setting).
+- Version 0.6.0 (build 6).
+
 ## [0.5.0] 2026-11-27: Brand identity from the owner's logo
 - Logo cut out cleanly (flat brand colours, 2x) and used everywhere: Home header, More, welcome screen, launch screens, app icons (Android, iOS, web) and favicon.
 - Colour system rebuilt from the logo: mint #00ECBB, sky #00A5FF, blue #015AFF, navy #000026 (see docs/brand/README.md).

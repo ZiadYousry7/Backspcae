@@ -32,6 +32,7 @@ class _PaymentSheetState extends ConsumerState<_PaymentSheet> {
   late final TextEditingController _amount = TextEditingController(text: widget.openBalance.toString());
   PayMethod _method = PayMethod.cash;
   String? _accountId;
+  late DateTime _date = ref.read(clockProvider)();
 
   @override
   void dispose() {
@@ -54,6 +55,8 @@ class _PaymentSheetState extends ConsumerState<_PaymentSheet> {
         ValueRow(l.balance, f.money(widget.openBalance), bold: true),
         const SizedBox(height: Tokens.space3),
         NumberField(controller: _amount, label: l.amount, suffix: f.currencyLabel),
+        const SizedBox(height: Tokens.space3),
+        DateField(value: _date, format: f.date, onChanged: (d) => setState(() => _date = pickedDay(d, ref.read(clockProvider)()))),
         const SizedBox(height: Tokens.space3),
         DropdownButtonFormField<PayMethod>(
           initialValue: _method,
@@ -89,7 +92,7 @@ class _PaymentSheetState extends ConsumerState<_PaymentSheet> {
                 method: _method,
                 invoiceId: widget.invoiceId,
                 customerId: widget.customerId,
-                date: ref.read(clockProvider)(),
+                date: _date,
               ),
               success: l.msgPaymentRecorded,
             );

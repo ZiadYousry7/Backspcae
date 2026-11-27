@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 export '../core/format.dart';
 export '../core/icons.dart';
 export 'fx.dart';
+export 'share_kit.dart';
 
 import '../core/icons.dart';
 import '../core/theme.dart';

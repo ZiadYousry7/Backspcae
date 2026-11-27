@@ -197,13 +197,13 @@ abstract class AppLocalizations {
   /// No description provided for @demoBanner.
   ///
   /// In en, this message translates to:
-  /// **'Demo data · resets when the app restarts'**
+  /// **'Demo data · saved on this device'**
   String get demoBanner;
 
   /// No description provided for @localModeNote.
   ///
   /// In en, this message translates to:
-  /// **'Local preview: data stays on this device until cloud sync is connected.'**
+  /// **'Your data is saved on this device. Cloud sync and sign-in come next.'**
   String get localModeNote;
 
   /// No description provided for @errNameRequired.
@@ -2155,6 +2155,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sales performance'**
   String get salesCard;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @shareWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get shareWhatsApp;
+
+  /// No description provided for @sharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get sharePdf;
+
+  /// No description provided for @printInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printInvoice;
+
+  /// No description provided for @editDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit draft'**
+  String get editDraft;
+
+  /// No description provided for @editCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit customer'**
+  String get editCustomer;
+
+  /// No description provided for @editSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit supplier'**
+  String get editSupplier;
+
+  /// No description provided for @stockCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count'**
+  String get stockCount;
+
+  /// No description provided for @stockCountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what you actually counted. Only differences are posted, as adjustments with the reason \"Stock count\".'**
+  String get stockCountHint;
+
+  /// No description provided for @counted.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted'**
+  String get counted;
+
+  /// No description provided for @expected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get expected;
+
+  /// No description provided for @variance.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference'**
+  String get variance;
+
+  /// No description provided for @postCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Post count'**
+  String get postCount;
+
+  /// No description provided for @countPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} differences posted'**
+  String countPosted(int count);
+
+  /// No description provided for @noDifferences.
+  ///
+  /// In en, this message translates to:
+  /// **'No differences to post.'**
+  String get noDifferences;
+
+  /// No description provided for @countReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count'**
+  String get countReason;
+
+  /// No description provided for @team.
+  ///
+  /// In en, this message translates to:
+  /// **'Team & roles'**
+  String get team;
+
+  /// No description provided for @inviteMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite member'**
+  String get inviteMember;
+
+  /// No description provided for @memberName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get memberName;
+
+  /// No description provided for @memberContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone'**
+  String get memberContact;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get roleManager;
+
+  /// No description provided for @roleSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Salesperson'**
+  String get roleSales;
+
+  /// No description provided for @roleInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory staff'**
+  String get roleInventory;
+
+  /// No description provided for @roleFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance / accountant'**
+  String get roleFinance;
+
+  /// No description provided for @roleMerchandiser.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchandiser'**
+  String get roleMerchandiser;
+
+  /// No description provided for @roleOwnerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything, including billing and the team'**
+  String get roleOwnerDesc;
+
+  /// No description provided for @roleAdminDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything except deleting the business'**
+  String get roleAdminDesc;
+
+  /// No description provided for @roleManagerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales, stock, purchasing approvals, prices'**
+  String get roleManagerDesc;
+
+  /// No description provided for @roleSalesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create sales, collect payments, customers'**
+  String get roleSalesDesc;
+
+  /// No description provided for @roleInventoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Products, receiving, purchase drafts'**
+  String get roleInventoryDesc;
+
+  /// No description provided for @roleFinanceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments, expenses, accounts'**
+  String get roleFinanceDesc;
+
+  /// No description provided for @roleMerchandiserDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Store visits and tasks'**
+  String get roleMerchandiserDesc;
+
+  /// No description provided for @pendingInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending · sent once cloud sync is on'**
+  String get pendingInvite;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @dataPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Data & privacy'**
+  String get dataPrivacy;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up data'**
+  String get backup;
+
+  /// No description provided for @backupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in one file you can keep or send to yourself.'**
+  String get backupHint;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get restore;
+
+  /// No description provided for @restoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the backup text. This replaces the data on this device.'**
+  String get restoreHint;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Data restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This doesn\'t look like a BizPilot backup.'**
+  String get restoreInvalid;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to Excel (CSV)'**
+  String get exportData;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in Excel or Google Sheets.'**
+  String get exportHint;
+
+  /// No description provided for @shareFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share file'**
+  String get shareFile;
+
+  /// No description provided for @copyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyText;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @deleteAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all my data'**
+  String get deleteAllData;
+
+  /// No description provided for @deleteAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the business and every record from this device. This can\'t be undone.'**
+  String get deleteAllHint;
+
+  /// No description provided for @typeToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String typeToConfirm(String word);
+
+  /// No description provided for @deleteWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteWord;
+
+  /// No description provided for @dataDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'All data deleted'**
+  String get dataDeleted;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
+
+  /// No description provided for @reportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get reportProblem;
+
+  /// No description provided for @noErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'No errors recorded. Everything is running normally.'**
+  String get noErrors;
+
+  /// No description provided for @errorLogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this log and send it to support with a short description.'**
+  String get errorLogHint;
+
+  /// No description provided for @clearLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear log'**
+  String get clearLog;
+
+  /// No description provided for @lastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {date}'**
+  String lastUpdated(String date);
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {v}'**
+  String version(String v);
+
+  /// No description provided for @storageOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device'**
+  String get storageOn;
+
+  /// No description provided for @storageOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser blocks storage: data lasts until you close the page.'**
+  String get storageOff;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'BizPilot keeps your business records (products, sales, customers, suppliers, payments and expenses) to run the app for you.\n\nWhere your data is: today everything is stored only on this device. Nothing is sent to BizPilot or anyone else. When cloud sync is turned on, your data will be stored with our hosting provider so you can use it on several devices; this policy will be updated before that happens.\n\nWhat we do not do: we do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything, and delete all data at any time from More → Data & privacy.\n\nCustomers\' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.'**
+  String get privacyBody;
+
+  /// No description provided for @termsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'BizPilot is a management tool. Reports, profit figures and purchasing or discount advice are estimates based on the data you enter and stated assumptions; they are not accounting, tax or legal advice and are not guaranteed.\n\nInvoices created in BizPilot are not Egyptian Tax Authority e-invoices or e-receipts. You remain responsible for your tax filings.\n\nBizPilot never sends orders, payments or messages on its own; every action is yours to approve.\n\nYou are responsible for the accuracy of the data you enter and for keeping backups while data is stored only on this device.\n\nThe service is provided as is during the pilot. Features and prices may change; you will be told in the app before paid plans start.'**
+  String get termsBody;
 }
 
 class _AppLocalizationsDelegate

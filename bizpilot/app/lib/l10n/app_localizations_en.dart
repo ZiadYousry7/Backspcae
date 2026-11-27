@@ -58,11 +58,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeAll => 'See all';
 
   @override
-  String get demoBanner => 'Demo data · resets when the app restarts';
+  String get demoBanner => 'Demo data · saved on this device';
 
   @override
   String get localModeNote =>
-      'Local preview: data stays on this device until cloud sync is connected.';
+      'Your data is saved on this device. Cloud sync and sign-in come next.';
 
   @override
   String get errNameRequired => 'Name is required.';
@@ -1109,4 +1109,221 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salesCard => 'Sales performance';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get sharePdf => 'Share PDF';
+
+  @override
+  String get printInvoice => 'Print';
+
+  @override
+  String get editDraft => 'Edit draft';
+
+  @override
+  String get editCustomer => 'Edit customer';
+
+  @override
+  String get editSupplier => 'Edit supplier';
+
+  @override
+  String get stockCount => 'Stock count';
+
+  @override
+  String get stockCountHint =>
+      'Enter what you actually counted. Only differences are posted, as adjustments with the reason \"Stock count\".';
+
+  @override
+  String get counted => 'Counted';
+
+  @override
+  String get expected => 'Expected';
+
+  @override
+  String get variance => 'Difference';
+
+  @override
+  String get postCount => 'Post count';
+
+  @override
+  String countPosted(int count) {
+    return '$count differences posted';
+  }
+
+  @override
+  String get noDifferences => 'No differences to post.';
+
+  @override
+  String get countReason => 'Stock count';
+
+  @override
+  String get team => 'Team & roles';
+
+  @override
+  String get inviteMember => 'Invite member';
+
+  @override
+  String get memberName => 'Name';
+
+  @override
+  String get memberContact => 'Email or phone';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleManager => 'Manager';
+
+  @override
+  String get roleSales => 'Salesperson';
+
+  @override
+  String get roleInventory => 'Inventory staff';
+
+  @override
+  String get roleFinance => 'Finance / accountant';
+
+  @override
+  String get roleMerchandiser => 'Merchandiser';
+
+  @override
+  String get roleOwnerDesc => 'Everything, including billing and the team';
+
+  @override
+  String get roleAdminDesc => 'Everything except deleting the business';
+
+  @override
+  String get roleManagerDesc => 'Sales, stock, purchasing approvals, prices';
+
+  @override
+  String get roleSalesDesc => 'Create sales, collect payments, customers';
+
+  @override
+  String get roleInventoryDesc => 'Products, receiving, purchase drafts';
+
+  @override
+  String get roleFinanceDesc => 'Payments, expenses, accounts';
+
+  @override
+  String get roleMerchandiserDesc => 'Store visits and tasks';
+
+  @override
+  String get pendingInvite => 'Pending · sent once cloud sync is on';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get dataPrivacy => 'Data & privacy';
+
+  @override
+  String get backup => 'Back up data';
+
+  @override
+  String get backupHint =>
+      'Everything in one file you can keep or send to yourself.';
+
+  @override
+  String get restore => 'Restore from backup';
+
+  @override
+  String get restoreHint =>
+      'Paste the backup text. This replaces the data on this device.';
+
+  @override
+  String get restoreDone => 'Data restored';
+
+  @override
+  String get restoreInvalid => 'This doesn\'t look like a BizPilot backup.';
+
+  @override
+  String get exportData => 'Export to Excel (CSV)';
+
+  @override
+  String get exportHint => 'Opens in Excel or Google Sheets.';
+
+  @override
+  String get shareFile => 'Share file';
+
+  @override
+  String get copyText => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get deleteAllData => 'Delete all my data';
+
+  @override
+  String get deleteAllHint =>
+      'Removes the business and every record from this device. This can\'t be undone.';
+
+  @override
+  String typeToConfirm(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get deleteWord => 'DELETE';
+
+  @override
+  String get dataDeleted => 'All data deleted';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get noErrors => 'No errors recorded. Everything is running normally.';
+
+  @override
+  String get errorLogHint =>
+      'Copy this log and send it to support with a short description.';
+
+  @override
+  String get clearLog => 'Clear log';
+
+  @override
+  String lastUpdated(String date) {
+    return 'Last updated $date';
+  }
+
+  @override
+  String version(String v) {
+    return 'Version $v';
+  }
+
+  @override
+  String get storageOn => 'Saved on this device';
+
+  @override
+  String get storageOff =>
+      'This browser blocks storage: data lasts until you close the page.';
+
+  @override
+  String get privacyBody =>
+      'BizPilot keeps your business records (products, sales, customers, suppliers, payments and expenses) to run the app for you.\n\nWhere your data is: today everything is stored only on this device. Nothing is sent to BizPilot or anyone else. When cloud sync is turned on, your data will be stored with our hosting provider so you can use it on several devices; this policy will be updated before that happens.\n\nWhat we do not do: we do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything, and delete all data at any time from More → Data & privacy.\n\nCustomers\' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.';
+
+  @override
+  String get termsBody =>
+      'BizPilot is a management tool. Reports, profit figures and purchasing or discount advice are estimates based on the data you enter and stated assumptions; they are not accounting, tax or legal advice and are not guaranteed.\n\nInvoices created in BizPilot are not Egyptian Tax Authority e-invoices or e-receipts. You remain responsible for your tax filings.\n\nBizPilot never sends orders, payments or messages on its own; every action is yours to approve.\n\nYou are responsible for the accuracy of the data you enter and for keeping backups while data is stored only on this device.\n\nThe service is provided as is during the pilot. Features and prices may change; you will be told in the app before paid plans start.';
 }

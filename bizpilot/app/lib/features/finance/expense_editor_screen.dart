@@ -17,6 +17,7 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
   final _note = TextEditingController();
   String _category = 'other';
   String? _accountId;
+  late DateTime _date = ref.read(clockProvider)();
 
   @override
   void dispose() {
@@ -35,6 +36,8 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
       appBar: AppBar(title: Text(l.recordExpense)),
       body: ListView(padding: const EdgeInsets.all(Tokens.space4), children: [
         NumberField(controller: _amount, label: l.amount, suffix: f.currencyLabel),
+        const SizedBox(height: Tokens.space3),
+        DateField(value: _date, format: f.date, onChanged: (d) => setState(() => _date = pickedDay(d, ref.read(clockProvider)()))),
         const SizedBox(height: Tokens.space3),
         Wrap(spacing: Tokens.space2, runSpacing: Tokens.space2, children: [
           for (final c in expenseCategories)
@@ -75,7 +78,7 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
                 category: _category,
                 amount: amount,
                 accountId: _accountId!,
-                date: ref.read(clockProvider)(),
+                date: _date,
                 note: _note.text.trim(),
               ),
               success: l.msgSaved,

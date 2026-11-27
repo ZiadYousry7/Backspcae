@@ -7,6 +7,8 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../state/storage.dart';
+import 'invoice_share.dart';
 import 'payment_sheet.dart';
 
 class InvoiceDetailScreen extends ConsumerWidget {
@@ -31,7 +33,12 @@ class InvoiceDetailScreen extends ConsumerWidget {
     final rets = ledger.returns.where((r) => r.invoiceId == inv.id).toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(inv.number ?? l.draftInvoice)),
+      appBar: AppBar(title: Text(inv.number ?? l.draftInvoice), actions: [
+        if (isDraft)
+          IconButton(tooltip: l.editDraft, icon: const Icon(AppIcons.pencil), onPressed: () => context.push('/sale/${inv.id}/edit')),
+        if (inv.status == InvoiceStatus.confirmed)
+          IconButton(tooltip: l.sharePdf, icon: const Icon(AppIcons.shareFile), onPressed: () => _sharePdf(context, ref, inv)),
+      ]),
       body: ListView(padding: const EdgeInsets.all(Tokens.space4), children: [
         Card(
           child: Padding(
@@ -106,6 +113,12 @@ class InvoiceDetailScreen extends ConsumerWidget {
         ],
         const SizedBox(height: Tokens.space5),
         if (isDraft) ...[
+          OutlinedButton.icon(
+            icon: const Icon(AppIcons.pencil),
+            label: Text(l.editDraft),
+            onPressed: () => context.push('/sale/${inv.id}/edit'),
+          ),
+          const SizedBox(height: Tokens.space2),
           FilledButton.icon(
             icon: const Icon(AppIcons.check),
             label: Text(l.confirmSale),
@@ -123,6 +136,28 @@ class InvoiceDetailScreen extends ConsumerWidget {
               if (runPosting(context, ref, (lg) => lg.discardDraft(inv.id))) context.pop();
             },
           ),
+        ],
+        if (inv.status == InvoiceStatus.confirmed) ...[
+          Row(children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                icon: const Icon(AppIcons.whatsapp),
+                label: Text(l.shareWhatsApp, overflow: TextOverflow.ellipsis),
+                onPressed: () => _whatsApp(context, ref, inv),
+              ),
+            ),
+            const SizedBox(width: Tokens.space2),
+            Expanded(
+              child: OutlinedButton.icon(
+                icon: const Icon(AppIcons.filePdf),
+                label: Text(l.sharePdf, overflow: TextOverflow.ellipsis),
+                onPressed: () => _sharePdf(context, ref, inv),
+              ),
+            ),
+            const SizedBox(width: Tokens.space2),
+            IconButton.outlined(tooltip: l.printInvoice, icon: const Icon(AppIcons.printer), onPressed: () => _sharePdf(context, ref, inv, print: true)),
+          ]),
+          const SizedBox(height: Tokens.space2),
         ],
         if (inv.isOpen) ...[
           FilledButton.icon(
@@ -152,6 +187,35 @@ class InvoiceDetailScreen extends ConsumerWidget {
         ],
       ]),
     );
+  }
+
+  Future<void> _whatsApp(BuildContext context, WidgetRef ref, SalesInvoice inv) async {
+    final l = context.l10n;
+    final ledger = ref.read(ledgerProvider).ledger!;
+    final text = invoiceMessage(ledger: ledger, inv: inv, l: l, f: ref.read(fmtProvider));
+    final phone = inv.customerId == null ? '' : ledger.customers[inv.customerId]?.phone ?? '';
+    var opened = false;
+    try {
+      opened = await openWhatsApp(phone: phone, text: text);
+    } catch (e) {
+      ref.read(storageProvider).logError('whatsapp: $e');
+    }
+    if (!opened && context.mounted) {
+      await showShareTextSheet(context, ref, title: l.shareWhatsApp, filename: '${inv.number}.txt', mimeType: 'text/plain', content: text);
+    }
+  }
+
+  Future<void> _sharePdf(BuildContext context, WidgetRef ref, SalesInvoice inv, {bool print = false}) async {
+    final l = context.l10n;
+    final origin = shareOrigin(context);
+    try {
+      final bytes = await buildInvoicePdf(ledger: ref.read(ledgerProvider).ledger!, inv: inv, l: l, f: ref.read(fmtProvider));
+      final name = inv.number ?? 'invoice';
+      print ? await printInvoicePdf(bytes, name) : await shareInvoicePdf(bytes, name, origin: origin);
+    } catch (e) {
+      ref.read(storageProvider).logError('invoice pdf: $e');
+      if (context.mounted) showMessage(context, l.errGeneric, error: true);
+    }
   }
 
   Future<void> _return(BuildContext context, WidgetRef ref, SalesInvoice inv) async {

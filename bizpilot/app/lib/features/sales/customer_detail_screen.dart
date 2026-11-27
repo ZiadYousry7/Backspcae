@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
+import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import 'payment_sheet.dart';
@@ -25,7 +26,9 @@ class CustomerDetailScreen extends ConsumerWidget {
     final history = ledger.invoices.values.where((i) => i.customerId == customerId).toList()
       ..sort((a, b) => b.date.compareTo(a.date));
     return Scaffold(
-      appBar: AppBar(title: Text(c.name)),
+      appBar: AppBar(title: Text(c.name), actions: [
+        IconButton(tooltip: l.editCustomer, icon: const Icon(AppIcons.pencil), onPressed: () => _edit(context, ref, c)),
+      ]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/sale/new?customer=${c.id}'),
         icon: const Icon(AppIcons.addShoppingCart),
@@ -76,5 +79,34 @@ class CustomerDetailScreen extends ConsumerWidget {
         const SizedBox(height: 80),
       ]),
     );
+  }
+
+  Future<void> _edit(BuildContext context, WidgetRef ref, Customer c) async {
+    final l = context.l10n;
+    final name = TextEditingController(text: c.name);
+    final phone = TextEditingController(text: c.phone);
+    final terms = TextEditingController(text: '${c.termsDays}');
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text(l.editCustomer),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            TextField(controller: name, decoration: InputDecoration(labelText: l.customer)),
+            const SizedBox(height: Tokens.space2),
+            TextField(controller: phone, keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: l.phone)),
+            const SizedBox(height: Tokens.space2),
+            NumberField(controller: terms, label: l.termsDays),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d, false), child: Text(l.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(d, true), child: Text(l.save)),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final days = parseDecimal(terms.text)?.toBigInt().toInt() ?? c.termsDays;
+    runPosting(context, ref, (lg) => lg.updateCustomer(c.id, name: name.text, phone: phone.text, termsDays: days), success: l.msgSaved);
   }
 }

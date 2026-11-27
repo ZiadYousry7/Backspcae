@@ -1,4 +1,7 @@
+import 'package:bizpilot/features/home/home_screen.dart';
+import 'package:bizpilot/features/sales/sales_screen.dart';
 import 'package:bizpilot/main.dart';
+import 'package:flutter/rendering.dart' show RenderAnimatedOpacity;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -35,7 +38,65 @@ void main() {
     expect(find.text('Purchase Advisor'), findsOneWidget);
     await tester.tap(find.text('More').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Leave this business'), 200, scrollable: find.byType(Scrollable).last);
     expect(find.text('Leave this business'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('switching tabs fully hides the previous tab (no overlap)', (tester) async {
+    await boot(tester);
+    await tester.tap(find.text('Explore a demo business'));
+    await tester.pumpAndSettle();
+    double opacityOf(Type screen) => tester
+        .renderObject<RenderAnimatedOpacity>(find.ancestor(of: find.byType(screen), matching: find.byType(AnimatedOpacity)).first)
+        .opacity
+        .value;
+    await tester.tap(find.text('Sales').last);
+    await tester.pumpAndSettle();
+    expect(opacityOf(SalesScreen), 1);
+    expect(opacityOf(HomeScreen), 0, reason: 'the tab you leave must fade out completely');
+    await tester.tap(find.text('Home').last);
+    await tester.pumpAndSettle();
+    expect(opacityOf(HomeScreen), 1);
+    expect(opacityOf(SalesScreen), 0);
+  });
+
+  testWidgets('new screens open: stock count, team, data & privacy, legal, support', (tester) async {
+    await boot(tester);
+    await tester.tap(find.text('Explore a demo business'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Inventory').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Stock count'));
+    await tester.pumpAndSettle();
+    expect(find.text('Post count'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(1), '0');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Difference: 1'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Quick access'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('More').last);
+    await tester.pumpAndSettle();
+    for (final (tile, expected) in [
+      ('Team & roles', 'Invite member'),
+      ('Data & privacy', 'Back up data'),
+      ('Report a problem', 'Version 0.6.0'),
+    ]) {
+      await tester.scrollUntilVisible(find.text(tile).first, 200, scrollable: find.byType(Scrollable).last);
+      await tester.tap(find.text(tile).first);
+      await tester.pumpAndSettle();
+      expect(find.text(expected), findsWidgets, reason: tile);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+    await tester.scrollUntilVisible(find.text('Privacy policy'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('Privacy policy'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Last updated'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

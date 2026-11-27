@@ -55,9 +55,15 @@ class Fmt {
   String pctD(double? fraction, {int decimals = 0}) =>
       fraction == null ? '—' : '${number(fraction * 100, decimals: decimals)}%';
 
-  String date(DateTime d) => DateFormat.yMMMd(_dateLocale).format(d);
-  String shortDate(DateTime d) => DateFormat.MMMd(_dateLocale).format(d);
-  String dayLabel(DateTime d) => DateFormat.d(_dateLocale).format(d);
+  String date(DateTime d) => _digits(DateFormat.yMMMd(_dateLocale).format(d));
+  String shortDate(DateTime d) => _digits(DateFormat.MMMd(_dateLocale).format(d));
+  String dayLabel(DateTime d) => _digits(DateFormat.d(_dateLocale).format(d));
+
+  /// Arabic dates use Eastern digits by default; keep them consistent with
+  /// money and quantities (Western unless the Eastern-digits setting is on).
+  String _digits(String s) => easternDigits
+      ? s
+      : s.replaceAllMapped(RegExp('[\u0660-\u0669]'), (m) => String.fromCharCode(m[0]!.codeUnitAt(0) - 0x0660 + 0x30));
 }
 
 final fmtProvider = Provider<Fmt>((ref) {

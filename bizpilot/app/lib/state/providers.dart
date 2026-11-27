@@ -6,6 +6,7 @@ import '../data/demo_seed.dart';
 import '../data/ledger.dart';
 import '../data/models.dart';
 import '../data/reports.dart';
+import 'storage.dart';
 
 /// User-level app settings.
 class AppSettings {
@@ -20,8 +21,23 @@ class AppSettings {
 class SettingsNotifier extends Notifier<AppSettings> {
   @override
   AppSettings build() => const AppSettings();
-  void setLocale(Locale l) => state = state.copyWith(locale: l);
-  void setEasternDigits(bool v) => state = state.copyWith(easternDigits: v);
+
+  void setLocale(Locale l) => _set(state.copyWith(locale: l));
+  void setEasternDigits(bool v) => _set(state.copyWith(easternDigits: v));
+
+  /// Restores saved settings at start-up (no write-back).
+  void restore(Map<String, dynamic>? j) {
+    if (j == null) return;
+    state = AppSettings(
+      locale: Locale((j['lang'] as String?) == 'ar' ? 'ar' : 'en'),
+      easternDigits: (j['easternDigits'] as bool?) ?? false,
+    );
+  }
+
+  void _set(AppSettings s) {
+    state = s;
+    ref.read(storageProvider).saveSettings({'lang': s.locale.languageCode, 'easternDigits': s.easternDigits});
+  }
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
@@ -37,23 +53,37 @@ class LedgerNotifier extends Notifier<LedgerState> {
   @override
   LedgerState build() => const LedgerState(null, 0);
 
-  void loadDemo({required bool arabic}) =>
-      state = LedgerState(buildDemoLedger(arabic: arabic), state.revision + 1);
+  void loadDemo({required bool arabic}) => _replace(buildDemoLedger(arabic: arabic));
 
   void createBusiness({required String name, required BusinessType type, required String currency, required bool arabic}) =>
-      state = LedgerState(
-          buildEmptyLedger(name: name, type: type, currency: currency, arabic: arabic), state.revision + 1);
+      _replace(buildEmptyLedger(name: name, type: type, currency: currency, arabic: arabic));
 
-  void signOut() => state = LedgerState(null, state.revision + 1);
+  /// Start-up restore from device storage (no write-back).
+  void restore(Ledger ledger) => state = LedgerState(ledger, state.revision + 1);
+
+  /// Replaces the whole ledger (restore from backup) and saves it.
+  void replace(Ledger ledger) => _replace(ledger);
+
+  /// Closes the business and deletes everything stored on this device.
+  Future<void> deleteAll() async {
+    state = LedgerState(null, state.revision + 1);
+    await ref.read(storageProvider).wipe();
+  }
 
   /// Runs a posting action. Exceptions (PostingException) propagate to the
-  /// caller for display; state is only bumped on success.
+  /// caller for display; state is only bumped (and saved) on success.
   T run<T>(T Function(Ledger l) action) {
     final l = state.ledger;
     if (l == null) throw PostingException('no_business');
     final result = action(l);
     state = LedgerState(l, state.revision + 1);
+    ref.read(storageProvider).saveLedger(l);
     return result;
+  }
+
+  void _replace(Ledger? l) {
+    state = LedgerState(l, state.revision + 1);
+    ref.read(storageProvider).saveLedger(l);
   }
 }
 

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_info.dart';
 import '../../core/theme.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
@@ -53,6 +54,10 @@ class MoreScreen extends ConsumerWidget {
         ),
         tile(AppIcons.autoAwesome, l.aiPartner, () => context.push('/advisor')),
         tile(AppIcons.localShippingOutlined, l.suppliers, () => context.push('/suppliers')),
+        tile(AppIcons.clipboardCheck, l.stockCount, () => context.push('/stock-count')),
+        tile(AppIcons.userGear, l.team, () => context.push('/team'), sub: '${l.roleOwner} · ${ledger.team.length + 1}'),
+        tile(AppIcons.shieldCheckered, l.dataPrivacy, () => context.push('/data'), sub: '${l.backup} · ${l.exportData}'),
+        tile(AppIcons.bug, l.reportProblem, () => context.push('/support')),
         tile(AppIcons.settingsOutlined, l.settings, () => context.push('/settings'), sub: '${l.language} · ${l.businessProfile}'),
         const Divider(),
         Padding(
@@ -74,9 +79,19 @@ class MoreScreen extends ConsumerWidget {
         ListTile(
           leading: const IconBadge(AppIcons.logout, color: Tokens.danger),
           title: Text(l.signOut, style: const TextStyle(color: Tokens.danger)),
-          onTap: () => ref.read(ledgerProvider.notifier).signOut(),
+          onTap: () async {
+            if (!await confirmDialog(context, title: l.signOut, message: l.deleteAllHint, action: l.signOut)) return;
+            await ref.read(ledgerProvider.notifier).deleteAll();
+          },
         ),
-        Center(child: Text('${l.appName} 0.1.0', style: Theme.of(context).textTheme.bodySmall)),
+        Center(
+          child: Wrap(spacing: Tokens.space2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text('${l.appName} $appVersion', style: Theme.of(context).textTheme.bodySmall),
+            TextButton(onPressed: () => context.push('/legal/privacy'), child: Text(l.privacyPolicy)),
+            TextButton(onPressed: () => context.push('/legal/terms'), child: Text(l.termsOfUse)),
+          ]),
+        ),
+        const SizedBox(height: Tokens.space4),
       ]),
     );
   }

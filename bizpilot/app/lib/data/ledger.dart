@@ -1,5 +1,6 @@
 import 'package:bizpilot_calc/bizpilot_calc.dart';
 
+import 'codec.dart';
 import 'models.dart';
 
 /// Error raised by posting rules. [code] maps to a localized message.
@@ -33,6 +34,7 @@ class Ledger {
   final List<StockMovement> movements = [];
   final List<AccountTxn> txns = [];
   final List<Expense> expenses = [];
+  final List<TeamMember> team = [];
 
   final Map<String, Decimal> _onHand = {};
   int _idSeq = 0;
@@ -446,6 +448,142 @@ class Ledger {
     txns.add(AccountTxn(id: newId('t'), accountId: accountId, date: d, amount: -amount, kind: TxnKind.expense, refId: e.id));
     return e;
   }
+
+  // ------------------------------------------------------------ persistence
+
+  static const schemaVersion = 1;
+
+  Map<String, dynamic> toJson() => {
+        'schema': schemaVersion,
+        'business': businessToJson(business),
+        'seq': [_idSeq, _invoiceSeq, _poSeq],
+        'products': [for (final p in products.values) productToJson(p)],
+        'customers': [for (final c in customers.values) customerToJson(c)],
+        'suppliers': [for (final s in suppliers.values) supplierToJson(s)],
+        'accounts': [for (final a in accounts.values) accountToJson(a)],
+        'invoices': [for (final i in invoices.values) invoiceToJson(i)],
+        'purchaseOrders': [for (final p in purchaseOrders.values) poToJson(p)],
+        'returns': [for (final r in returns) returnToJson(r)],
+        'payments': [for (final p in payments) paymentToJson(p)],
+        'movements': [for (final m in movements) movementToJson(m)],
+        'txns': [for (final t in txns) txnToJson(t)],
+        'expenses': [for (final e in expenses) expenseToJson(e)],
+        'team': [for (final m in team) memberToJson(m)],
+      };
+
+  /// Rebuilds a ledger from [toJson]. Stock balances are recomputed from the
+  /// movement ledger (the source of truth), never trusted from the file.
+  static Ledger fromJson(Map<String, dynamic> j) {
+    if (j['schema'] != schemaVersion) throw const FormatException('unsupported schema');
+    List<Map<String, dynamic>> list(String k) => [for (final e in (j[k] as List? ?? const [])) e as Map<String, dynamic>];
+    final l = Ledger(businessFromJson(j['business'] as Map<String, dynamic>));
+    final seq = (j['seq'] as List).cast<int>();
+    l._idSeq = seq[0];
+    l._invoiceSeq = seq[1];
+    l._poSeq = seq[2];
+    for (final e in list('products')) {
+      final p = productFromJson(e);
+      l.products[p.id] = p;
+    }
+    for (final e in list('customers')) {
+      final c = customerFromJson(e);
+      l.customers[c.id] = c;
+    }
+    for (final e in list('suppliers')) {
+      final s = supplierFromJson(e);
+      l.suppliers[s.id] = s;
+    }
+    for (final e in list('accounts')) {
+      final a = accountFromJson(e);
+      l.accounts[a.id] = a;
+    }
+    for (final e in list('invoices')) {
+      final i = invoiceFromJson(e);
+      l.invoices[i.id] = i;
+    }
+    for (final e in list('purchaseOrders')) {
+      final p = poFromJson(e);
+      l.purchaseOrders[p.id] = p;
+    }
+    l.returns.addAll(list('returns').map(returnFromJson));
+    l.payments.addAll(list('payments').map(paymentFromJson));
+    l.txns.addAll(list('txns').map(txnFromJson));
+    l.expenses.addAll(list('expenses').map(expenseFromJson));
+    l.team.addAll(list('team').map(memberFromJson));
+    for (final m in list('movements').map(movementFromJson)) {
+      l.movements.add(m);
+      l._onHand[m.productId] = l.onHand(m.productId) + m.qty;
+    }
+    return l;
+  }
+
+  // ---------------------------------------------------------- edits & counts
+
+  /// Replaces a draft's customer, date, lines and discount. Drafts only.
+  void updateDraft(String invoiceId, {String? customerId, required DateTime date, required List<InvoiceLine> lines, Decimal? invoiceDiscount}) {
+    final inv = _invoice(invoiceId);
+    if (inv.status != InvoiceStatus.draft) throw PostingException('invalid_state');
+    if (lines.isEmpty) throw PostingException('empty_invoice');
+    final d = dateOnly(date);
+    final terms = customerId == null ? 0 : (customers[customerId]?.termsDays ?? 0);
+    inv
+      ..customerId = customerId
+      ..date = d
+      ..dueDate = d.add(Duration(days: terms))
+      ..invoiceDiscount = invoiceDiscount ?? Decimal.zero;
+    inv.lines
+      ..clear()
+      ..addAll(lines);
+  }
+
+  void updateCustomer(String id, {required String name, required String phone, required int termsDays}) {
+    final c = customers[id] ?? (throw PostingException('not_found'));
+    if (name.trim().isEmpty) throw PostingException('name_required');
+    if (termsDays < 0) throw PostingException('invalid_amount');
+    c
+      ..name = name.trim()
+      ..phone = phone.trim()
+      ..termsDays = termsDays;
+  }
+
+  void updateSupplier(String id, {required String name, required String phone, required int leadTimeDays, required int termsDays}) {
+    final s = suppliers[id] ?? (throw PostingException('not_found'));
+    if (name.trim().isEmpty) throw PostingException('name_required');
+    if (leadTimeDays < 0 || termsDays < 0) throw PostingException('invalid_amount');
+    s
+      ..name = name.trim()
+      ..phone = phone.trim()
+      ..leadTimeDays = leadTimeDays
+      ..termsDays = termsDays;
+  }
+
+  /// Posts a physical stock count: only differences are written, each as an
+  /// adjustment with a "stock count" reason. Returns the number posted.
+  int postStockCount(Map<String, Decimal> counted, {required String reason, DateTime? date}) {
+    if (reason.trim().isEmpty) throw PostingException('reason_required');
+    var n = 0;
+    for (final e in counted.entries) {
+      if (!products.containsKey(e.key)) throw PostingException('not_found');
+      if (e.value < Decimal.zero) throw PostingException('invalid_amount');
+    }
+    for (final e in counted.entries) {
+      final delta = e.value - onHand(e.key);
+      if (delta == Decimal.zero) continue;
+      _move(products[e.key]!, MovementType.adjustment, delta, products[e.key]!.avgCost, dateOnly(date ?? DateTime.now()), reason: reason);
+      n++;
+    }
+    return n;
+  }
+
+  TeamMember inviteMember({required String name, required String contact, required TeamRole role, DateTime? now}) {
+    if (name.trim().isEmpty || contact.trim().isEmpty) throw PostingException('name_required');
+    if (role == TeamRole.owner) throw PostingException('invalid_state');
+    final m = TeamMember(id: newId('u'), name: name.trim(), contact: contact.trim(), role: role, invitedAt: now ?? DateTime.now());
+    team.add(m);
+    return m;
+  }
+
+  void removeMember(String id) => team.removeWhere((m) => m.id == id);
 
   // ---------------------------------------------------------------- internal
 

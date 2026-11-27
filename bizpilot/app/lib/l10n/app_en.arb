@@ -16,8 +16,8 @@
   "all": "All",
   "optional": "Optional",
   "seeAll": "See all",
-  "demoBanner": "Demo data · resets when the app restarts",
-  "localModeNote": "Local preview: data stays on this device until cloud sync is connected.",
+  "demoBanner": "Demo data · saved on this device",
+  "localModeNote": "Your data is saved on this device. Cloud sync and sign-in come next.",
   "errNameRequired": "Name is required.",
   "errInvalidAmount": "Enter a valid amount greater than zero.",
   "errInvalidDiscount": "Discount must be between 0% and 99%.",
@@ -536,5 +536,100 @@
   "tapToExplore": "Swipe the cards · touch the chart",
   "cashCard": "Cash position",
   "profitCard": "Profitability",
-  "salesCard": "Sales performance"
+  "salesCard": "Sales performance",
+  "status": "Status",
+  "shareWhatsApp": "WhatsApp",
+  "sharePdf": "Share PDF",
+  "printInvoice": "Print",
+  "editDraft": "Edit draft",
+  "editCustomer": "Edit customer",
+  "editSupplier": "Edit supplier",
+  "stockCount": "Stock count",
+  "stockCountHint": "Enter what you actually counted. Only differences are posted, as adjustments with the reason \"Stock count\".",
+  "counted": "Counted",
+  "expected": "Expected",
+  "variance": "Difference",
+  "postCount": "Post count",
+  "countPosted": "{count} differences posted",
+  "@countPosted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDifferences": "No differences to post.",
+  "countReason": "Stock count",
+  "team": "Team & roles",
+  "inviteMember": "Invite member",
+  "memberName": "Name",
+  "memberContact": "Email or phone",
+  "role": "Role",
+  "roleOwner": "Owner",
+  "roleAdmin": "Admin",
+  "roleManager": "Manager",
+  "roleSales": "Salesperson",
+  "roleInventory": "Inventory staff",
+  "roleFinance": "Finance / accountant",
+  "roleMerchandiser": "Merchandiser",
+  "roleOwnerDesc": "Everything, including billing and the team",
+  "roleAdminDesc": "Everything except deleting the business",
+  "roleManagerDesc": "Sales, stock, purchasing approvals, prices",
+  "roleSalesDesc": "Create sales, collect payments, customers",
+  "roleInventoryDesc": "Products, receiving, purchase drafts",
+  "roleFinanceDesc": "Payments, expenses, accounts",
+  "roleMerchandiserDesc": "Store visits and tasks",
+  "pendingInvite": "Pending · sent once cloud sync is on",
+  "you": "You",
+  "remove": "Remove",
+  "dataPrivacy": "Data & privacy",
+  "backup": "Back up data",
+  "backupHint": "Everything in one file you can keep or send to yourself.",
+  "restore": "Restore from backup",
+  "restoreHint": "Paste the backup text. This replaces the data on this device.",
+  "restoreDone": "Data restored",
+  "restoreInvalid": "This doesn't look like a BizPilot backup.",
+  "exportData": "Export to Excel (CSV)",
+  "exportHint": "Opens in Excel or Google Sheets.",
+  "shareFile": "Share file",
+  "copyText": "Copy",
+  "copied": "Copied",
+  "deleteAllData": "Delete all my data",
+  "deleteAllHint": "Removes the business and every record from this device. This can't be undone.",
+  "typeToConfirm": "Type {word} to confirm",
+  "@typeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWord": "DELETE",
+  "dataDeleted": "All data deleted",
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use",
+  "reportProblem": "Report a problem",
+  "noErrors": "No errors recorded. Everything is running normally.",
+  "errorLogHint": "Copy this log and send it to support with a short description.",
+  "clearLog": "Clear log",
+  "lastUpdated": "Last updated {date}",
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "storageOn": "Saved on this device",
+  "storageOff": "This browser blocks storage: data lasts until you close the page.",
+  "privacyBody": "BizPilot keeps your business records (products, sales, customers, suppliers, payments and expenses) to run the app for you.\n\nWhere your data is: today everything is stored only on this device. Nothing is sent to BizPilot or anyone else. When cloud sync is turned on, your data will be stored with our hosting provider so you can use it on several devices; this policy will be updated before that happens.\n\nWhat we do not do: we do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything, and delete all data at any time from More → Data & privacy.\n\nCustomers' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.",
+  "termsBody": "BizPilot is a management tool. Reports, profit figures and purchasing or discount advice are estimates based on the data you enter and stated assumptions; they are not accounting, tax or legal advice and are not guaranteed.\n\nInvoices created in BizPilot are not Egyptian Tax Authority e-invoices or e-receipts. You remain responsible for your tax filings.\n\nBizPilot never sends orders, payments or messages on its own; every action is yours to approve.\n\nYou are responsible for the accuracy of the data you enter and for keeping backups while data is stored only on this device.\n\nThe service is provided as is during the pilot. Features and prices may change; you will be told in the app before paid plans start."
 }

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
+import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 
@@ -17,7 +18,7 @@ class SuppliersScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.suppliers)),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _add(context, ref),
+        onPressed: () => _edit(context, ref),
         icon: const Icon(AppIcons.add),
         label: Text(l.addSupplier),
       ),
@@ -29,6 +30,7 @@ class SuppliersScreen extends ConsumerWidget {
               itemBuilder: (context, i) {
                 final s = list[i];
                 return ListTile(
+                  onTap: () => _edit(context, ref, s),
                   leading: const CircleAvatar(child: Icon(AppIcons.localShippingOutlined)),
                   title: Text(s.name),
                   subtitle: Text('${s.phone} · ${l.leadTime}: ${f.number(s.leadTimeDays)} · ${l.termsDays}: ${f.number(s.termsDays)}'),
@@ -46,16 +48,16 @@ class SuppliersScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _add(BuildContext context, WidgetRef ref) async {
+  Future<void> _edit(BuildContext context, WidgetRef ref, [Supplier? s]) async {
     final l = context.l10n;
-    final name = TextEditingController();
-    final phone = TextEditingController();
-    final lead = TextEditingController(text: '3');
-    final terms = TextEditingController(text: '30');
+    final name = TextEditingController(text: s?.name ?? '');
+    final phone = TextEditingController(text: s?.phone ?? '');
+    final lead = TextEditingController(text: '${s?.leadTimeDays ?? 3}');
+    final terms = TextEditingController(text: '${s?.termsDays ?? 30}');
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(l.addSupplier),
+        title: Text(s == null ? l.addSupplier : l.editSupplier),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(controller: name, decoration: InputDecoration(labelText: l.supplier)),
@@ -75,9 +77,14 @@ class SuppliersScreen extends ConsumerWidget {
     );
     if (ok == true && context.mounted) {
       int asInt(TextEditingController c, int d) => parseDecimal(c.text)?.toBigInt().toInt() ?? d;
-      runPosting(context, ref,
-          (lg) => lg.addSupplier(name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30)),
-          success: l.msgSaved);
+      runPosting(
+        context,
+        ref,
+        (lg) => s == null
+            ? lg.addSupplier(name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30))
+            : lg.updateSupplier(s.id, name: name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30)),
+        success: l.msgSaved,
+      );
     }
   }
 }

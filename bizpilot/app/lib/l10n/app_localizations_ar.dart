@@ -58,11 +58,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seeAll => 'عرض الكل';
 
   @override
-  String get demoBanner => 'بيانات تجريبية · تُعاد عند إعادة تشغيل التطبيق';
+  String get demoBanner => 'بيانات تجريبية · محفوظة على هذا الجهاز';
 
   @override
   String get localModeNote =>
-      'معاينة محلية: البيانات على هذا الجهاز فقط حتى يتم ربط المزامنة السحابية.';
+      'بياناتك محفوظة على هذا الجهاز. المزامنة السحابية وتسجيل الدخول قريبًا.';
 
   @override
   String get errNameRequired => 'الاسم مطلوب.';
@@ -1105,4 +1105,218 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get salesCard => 'أداء المبيعات';
+
+  @override
+  String get status => 'الحالة';
+
+  @override
+  String get shareWhatsApp => 'واتساب';
+
+  @override
+  String get sharePdf => 'مشاركة PDF';
+
+  @override
+  String get printInvoice => 'طباعة';
+
+  @override
+  String get editDraft => 'تعديل المسودة';
+
+  @override
+  String get editCustomer => 'تعديل العميل';
+
+  @override
+  String get editSupplier => 'تعديل المورد';
+
+  @override
+  String get stockCount => 'جرد المخزون';
+
+  @override
+  String get stockCountHint =>
+      'اكتب الكمية الفعلية اللي عدّيتها. الفروقات بس هي اللي بتتسجل كتسوية بسبب \"جرد\".';
+
+  @override
+  String get counted => 'الفعلي';
+
+  @override
+  String get expected => 'المتوقع';
+
+  @override
+  String get variance => 'الفرق';
+
+  @override
+  String get postCount => 'اعتماد الجرد';
+
+  @override
+  String countPosted(int count) {
+    return 'تم تسجيل $count فروقات';
+  }
+
+  @override
+  String get noDifferences => 'لا توجد فروقات.';
+
+  @override
+  String get countReason => 'جرد';
+
+  @override
+  String get team => 'الفريق والصلاحيات';
+
+  @override
+  String get inviteMember => 'دعوة عضو';
+
+  @override
+  String get memberName => 'الاسم';
+
+  @override
+  String get memberContact => 'البريد أو الهاتف';
+
+  @override
+  String get role => 'الدور';
+
+  @override
+  String get roleOwner => 'المالك';
+
+  @override
+  String get roleAdmin => 'مدير النظام';
+
+  @override
+  String get roleManager => 'مدير';
+
+  @override
+  String get roleSales => 'مندوب مبيعات';
+
+  @override
+  String get roleInventory => 'أمين مخزن';
+
+  @override
+  String get roleFinance => 'محاسب';
+
+  @override
+  String get roleMerchandiser => 'منسّق عرض';
+
+  @override
+  String get roleOwnerDesc => 'كل الصلاحيات بما فيها الفريق';
+
+  @override
+  String get roleAdminDesc => 'كل شيء عدا حذف النشاط';
+
+  @override
+  String get roleManagerDesc => 'المبيعات والمخزون واعتماد المشتريات والأسعار';
+
+  @override
+  String get roleSalesDesc => 'البيع والتحصيل والعملاء';
+
+  @override
+  String get roleInventoryDesc => 'الأصناف والاستلام ومسودات الشراء';
+
+  @override
+  String get roleFinanceDesc => 'المدفوعات والمصروفات والحسابات';
+
+  @override
+  String get roleMerchandiserDesc => 'زيارات المتاجر والمهام';
+
+  @override
+  String get pendingInvite => 'معلّقة · تُرسل عند تفعيل المزامنة';
+
+  @override
+  String get you => 'أنت';
+
+  @override
+  String get remove => 'إزالة';
+
+  @override
+  String get dataPrivacy => 'البيانات والخصوصية';
+
+  @override
+  String get backup => 'نسخة احتياطية';
+
+  @override
+  String get backupHint => 'كل بياناتك في ملف واحد تحتفظ به أو ترسله لنفسك.';
+
+  @override
+  String get restore => 'استرجاع نسخة احتياطية';
+
+  @override
+  String get restoreHint =>
+      'الصق نص النسخة الاحتياطية. هذا يستبدل البيانات الحالية على الجهاز.';
+
+  @override
+  String get restoreDone => 'تم الاسترجاع';
+
+  @override
+  String get restoreInvalid => 'هذا النص ليس نسخة احتياطية من بيزبايلوت.';
+
+  @override
+  String get exportData => 'تصدير إلى إكسل (CSV)';
+
+  @override
+  String get exportHint => 'يفتح في إكسل أو جوجل شيتس.';
+
+  @override
+  String get shareFile => 'مشاركة الملف';
+
+  @override
+  String get copyText => 'نسخ';
+
+  @override
+  String get copied => 'تم النسخ';
+
+  @override
+  String get deleteAllData => 'حذف كل بياناتي';
+
+  @override
+  String get deleteAllHint =>
+      'يحذف النشاط وكل السجلات من هذا الجهاز. لا يمكن التراجع.';
+
+  @override
+  String typeToConfirm(String word) {
+    return 'اكتب $word للتأكيد';
+  }
+
+  @override
+  String get deleteWord => 'حذف';
+
+  @override
+  String get dataDeleted => 'تم حذف كل البيانات';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get termsOfUse => 'شروط الاستخدام';
+
+  @override
+  String get reportProblem => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get noErrors => 'لا توجد أخطاء مسجلة. كل شيء يعمل بشكل طبيعي.';
+
+  @override
+  String get errorLogHint => 'انسخ السجل ده وابعته للدعم مع وصف قصير للمشكلة.';
+
+  @override
+  String get clearLog => 'مسح السجل';
+
+  @override
+  String lastUpdated(String date) {
+    return 'آخر تحديث $date';
+  }
+
+  @override
+  String version(String v) {
+    return 'الإصدار $v';
+  }
+
+  @override
+  String get storageOn => 'محفوظ على هذا الجهاز';
+
+  @override
+  String get storageOff => 'المتصفح يمنع الحفظ: البيانات تبقى حتى تغلق الصفحة.';
+
+  @override
+  String get privacyBody =>
+      'يحتفظ بيزبايلوت بسجلات نشاطك (الأصناف والمبيعات والعملاء والموردين والمدفوعات والمصروفات) لتشغيل التطبيق لك.\n\nمكان بياناتك: حاليًا كل البيانات محفوظة على هذا الجهاز فقط ولا يُرسل أي شيء لبيزبايلوت أو لأي طرف آخر. عند تفعيل المزامنة السحابية ستُحفظ بياناتك لدى مزوّد الاستضافة لتستخدمها على أكثر من جهاز، وسيتم تحديث هذه السياسة قبل ذلك.\n\nما لا نفعله: لا نبيع بياناتك، ولا نعرض إعلانات، ولا نتتبع موقعك.\n\nتحكمك: يمكنك تصدير كل شيء أو أخذ نسخة احتياطية، وحذف كل البيانات في أي وقت من المزيد ← البيانات والخصوصية.\n\nالبيانات الشخصية لعملائك التي تُدخلها (الأسماء وأرقام الهواتف) مسؤوليتك كصاحب نشاط؛ احتفظ فقط بما تحتاجه.\n\nللتواصل: بريد الدعم الموضح في صفحة التطبيق بالمتجر.';
+
+  @override
+  String get termsBody =>
+      'بيزبايلوت أداة إدارية. التقارير وأرقام الربح ونصائح الشراء والخصم تقديرات مبنية على البيانات التي تُدخلها وعلى افتراضات معلنة، وليست استشارة محاسبية أو ضريبية أو قانونية وليست مضمونة.\n\nالفواتير التي تُنشأ في بيزبايلوت ليست فواتير أو إيصالات إلكترونية لمصلحة الضرائب المصرية، وتظل مسؤولًا عن إقراراتك الضريبية.\n\nبيزبايلوت لا يرسل طلبات أو مدفوعات أو رسائل من تلقاء نفسه؛ كل إجراء يتم بموافقتك.\n\nأنت مسؤول عن دقة البيانات التي تُدخلها وعن أخذ نسخ احتياطية طالما البيانات محفوظة على هذا الجهاز فقط.\n\nتُقدَّم الخدمة كما هي خلال فترة التجربة. قد تتغير المزايا والأسعار، وسيتم إبلاغك داخل التطبيق قبل بدء الباقات المدفوعة.';
 }
