@@ -1128,7 +1128,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String codeSent(String email) {
-    return 'بعتنا كود من 6 أرقام على $email';
+    return 'بعتنا إيميل على $email. دوس على اللينك اللي فيه من الموبايل ده عشان تدخل، أو اكتب الكود لو الإيميل فيه كود.';
   }
 
   @override

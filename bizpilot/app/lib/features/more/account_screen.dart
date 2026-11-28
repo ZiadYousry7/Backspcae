@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,16 +30,27 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   bool _busy = false;
   Future<List<CloudBusiness>>? _businesses;
 
+  StreamSubscription<String>? _auth;
+
   CloudService? get _cloud => ref.read(cloudProvider);
 
   @override
   void initState() {
     super.initState();
     if (_cloud?.email != null && ref.read(ledgerProvider).cloud == null) _businesses = _cloud!.myBusinesses();
+    // Signed in by tapping the email link (or by the code): show businesses.
+    _auth = _cloud?.signedIn.listen((_) {
+      if (!mounted) return;
+      setState(() {
+        _codeSent = false;
+        _businesses = _cloud!.myBusinesses();
+      });
+    });
   }
 
   @override
   void dispose() {
+    _auth?.cancel();
     _email.dispose();
     _code.dispose();
     super.dispose();

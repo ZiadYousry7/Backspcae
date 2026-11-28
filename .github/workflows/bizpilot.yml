@@ -132,8 +132,6 @@ jobs:
     concurrency: { group: bizpilot-android-update, cancel-in-progress: false }
     env:
       SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
-      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-      SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -169,7 +167,7 @@ jobs:
         working-directory: bizpilot/app
         run: |
           VERSION="$(sed -n 's/^version: *//p' pubspec.yaml)"
-          DEFINES=(--dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY")
+          DEFINES=(--dart-define-from-file=config/cloud.json)
           if [ "${{ github.event.inputs.app_release }}" = "release" ]; then
             shorebird release android --flutter-version=3.50.1 -- "${DEFINES[@]}"
           elif shorebird patch android --release-version="$VERSION" -- "${DEFINES[@]}"; then
@@ -184,3 +182,41 @@ jobs:
           name: android-release-bundle
           path: bizpilot/app/build/app/outputs/bundle/release/*.aab
           if-no-files-found: ignore
+
+  test-apk:
+    name: Test APK with cloud sync → release "android-test" (download on the phone)
+    needs: [calc, app]
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: { group: bizpilot-test-apk, cancel-in-progress: true }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - name: Build (cloud settings from config/cloud.json; test signing key)
+        working-directory: bizpilot/app
+        run: |
+          flutter pub get
+          flutter build apk --release --dart-define-from-file=config/cloud.json
+      - name: Publish as a pre-release with a direct download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp bizpilot/app/build/app/outputs/flutter-apk/app-release.apk BizPilot-test.apk
+          gh release delete android-test --cleanup-tag --yes || true
+          gh release create android-test BizPilot-test.apk --prerelease --target "$GITHUB_SHA" \
+            --title "BizPilot test build ($GITHUB_REF_NAME @ ${GITHUB_SHA::7})" \
+            --notes "Android test build with cloud sync on. Install: open on the phone, allow 'Install unknown apps'. Signed with a test key: uninstall it before installing the Play Store version."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BizPilot-test-apk
+          path: BizPilot-test.apk

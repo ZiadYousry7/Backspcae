@@ -32,7 +32,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, email);
     await tester.tap(find.text('Send code'));
     await tester.pumpAndSettle();
-    expect(find.text('We sent a 6-digit code to $email'), findsOneWidget);
+    expect(find.textContaining('We emailed $email'), findsOneWidget);
     await tester.enterText(find.byType(TextField).at(1), code);
     await tester.tap(find.text('Verify'));
     await tester.pumpAndSettle();
@@ -93,5 +93,24 @@ void main() {
     expect(log, hasLength(2), reason: 'nothing was sent');
 
     await tester.pumpWidget(const SizedBox()); // closes the app (stops sync timers)
+  });
+
+  testWidgets('tapping the link in the sign-in email opens the app signed in (no code needed)', (tester) async {
+    final cloud = FakeCloud(FakeCloudWorld());
+    await boot(tester, cloud);
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'owner@shop.test');
+    await tester.tap(find.text('Send code'));
+    await tester.pumpAndSettle();
+    await tester.pageBack(); // the user leaves to open their email
+    await tester.pumpAndSettle();
+    expect(find.text('Signed in as owner@shop.test'), findsNothing);
+
+    cloud.openEmailLink(); // ...taps the link: the phone opens BizPilot
+    await tester.pumpAndSettle();
+    expect(find.text('Signed in as owner@shop.test'), findsOneWidget, reason: 'taken straight to the business list');
+    expect(find.text('Create a new business'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 }

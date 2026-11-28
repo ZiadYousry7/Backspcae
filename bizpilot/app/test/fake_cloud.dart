@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bizpilot/cloud/app_update.dart';
 import 'package:bizpilot/cloud/cloud.dart';
 import 'package:bizpilot/data/models.dart';
@@ -20,6 +22,16 @@ class FakeCloud implements CloudService {
   final FakeCloudWorld world;
   String? _email;
   String? _pending;
+  final _signedIn = StreamController<String>.broadcast();
+
+  @override
+  Stream<String> get signedIn => _signedIn.stream;
+
+  /// The user taps the link in the sign-in email on this phone.
+  void openEmailLink() {
+    _email = _pending;
+    _signedIn.add(_email!);
+  }
 
   @override
   String? get email => _email;
@@ -31,6 +43,7 @@ class FakeCloud implements CloudService {
   Future<void> verifyCode(String email, String code) async {
     if (code.trim() != '123456' || _pending != email.trim().toLowerCase()) throw CloudException('bad_code');
     _email = _pending;
+    _signedIn.add(_email!);
   }
 
   @override

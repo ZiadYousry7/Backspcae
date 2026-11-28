@@ -351,7 +351,7 @@ S = {
 "signIn": ("Sign in", "تسجيل الدخول"),
 "emailLabel": ("Email", "البريد الإلكتروني"),
 "sendCode": ("Send code", "إرسال الكود"),
-"codeSent": ("We sent a 6-digit code to {email}", "بعتنا كود من 6 أرقام على {email}", {"email": "String"}),
+"codeSent": ("We emailed {email}. Tap the link in that email on this phone to sign in, or type the code if the email shows one.", "بعتنا إيميل على {email}. دوس على اللينك اللي فيه من الموبايل ده عشان تدخل، أو اكتب الكود لو الإيميل فيه كود.", {"email": "String"}),
 "codeLabel": ("Code", "الكود"),
 "verifyCode": ("Verify", "تأكيد"),
 "changeEmail": ("Use another email", "استخدم بريد تاني"),

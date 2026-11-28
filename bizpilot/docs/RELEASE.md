@@ -16,9 +16,7 @@
 ```bash
 keytool -genkey -v -keystore ~/bizpilot-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 cp app/android/key.properties.example app/android/key.properties   # fill in; git-ignored
-cd app && flutter build appbundle --release \
-  --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co \
-  --dart-define=SUPABASE_KEY=sb_publishable_XXXX                   # → build/app/outputs/bundle/release/app-release.aab
+cd app && flutter build appbundle --release --dart-define-from-file=config/cloud.json   # → build/app/outputs/bundle/release/app-release.aab
 ```
 
 Without `key.properties` the release build falls back to debug keys (fine locally, rejected by Play).

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -71,6 +73,7 @@ class BizPilotApp extends ConsumerStatefulWidget {
 
 class _BizPilotAppState extends ConsumerState<BizPilotApp> {
   late final AppLifecycleListener _lifecycle;
+  StreamSubscription<String>? _signIns;
 
   @override
   void initState() {
@@ -81,10 +84,18 @@ class _BizPilotAppState extends ConsumerState<BizPilotApp> {
       ref.read(appUpdateProvider.notifier).check();
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(appUpdateProvider.notifier).check());
+    // Tapping the sign-in link in the email opens the app signed in: take
+    // the user straight to choosing their business.
+    _signIns = ref.read(cloudProvider)?.signedIn.listen((_) {
+      if (ref.read(ledgerProvider).cloud != null) return;
+      final router = ref.read(routerProvider);
+      if (router.routerDelegate.currentConfiguration.uri.path != '/account') router.push('/account');
+    });
   }
 
   @override
   void dispose() {
+    _signIns?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

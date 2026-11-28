@@ -543,7 +543,7 @@
   "signIn": "Sign in",
   "emailLabel": "Email",
   "sendCode": "Send code",
-  "codeSent": "We sent a 6-digit code to {email}",
+  "codeSent": "We emailed {email}. Tap the link in that email on this phone to sign in, or type the code if the email shows one.",
   "@codeSent": {
     "placeholders": {
       "email": {

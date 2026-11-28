@@ -1132,7 +1132,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String codeSent(String email) {
-    return 'We sent a 6-digit code to $email';
+    return 'We emailed $email. Tap the link in that email on this phone to sign in, or type the code if the email shows one.';
   }
 
   @override

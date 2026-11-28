@@ -2195,7 +2195,7 @@ abstract class AppLocalizations {
   /// No description provided for @codeSent.
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {email}'**
+  /// **'We emailed {email}. Tap the link in that email on this phone to sign in, or type the code if the email shows one.'**
   String codeSent(String email);
 
   /// No description provided for @codeLabel.

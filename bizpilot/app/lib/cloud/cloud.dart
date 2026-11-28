@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -14,6 +15,10 @@ import 'app_update.dart';
 const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 const supabaseKey = String.fromEnvironment('SUPABASE_KEY');
 bool get cloudConfigured => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
+
+/// Where the sign-in link in the email sends the phone back to (must be in
+/// Supabase → Authentication → URL Configuration → Redirect URLs).
+const authRedirect = 'app.bizpilot.bizpilot://login-callback';
 
 class CloudBusiness {
   const CloudBusiness({required this.id, required this.name, required this.currency, required this.role});
@@ -45,6 +50,12 @@ class CloudException implements Exception {
 /// tests use an in-memory fake.
 abstract class CloudService {
   String? get email;
+
+  /// Emits the email each time someone signs in, including by tapping the
+  /// link in the sign-in email (the phone opens the app already signed in).
+  Stream<String> get signedIn;
+
+  /// Emails a sign-in link (and a 6-digit code when the template shows it).
   Future<void> sendCode(String email);
   Future<void> verifyCode(String email, String code);
   Future<void> signOut();
@@ -104,7 +115,16 @@ class SupabaseCloud implements CloudService {
 
   @override
   Future<void> sendCode(String email) =>
-      _guard(() => _db.auth.signInWithOtp(email: email.trim().toLowerCase(), shouldCreateUser: true));
+      _guard(() => _db.auth.signInWithOtp(
+            email: email.trim().toLowerCase(),
+            shouldCreateUser: true,
+            emailRedirectTo: kIsWeb ? null : authRedirect,
+          ));
+
+  @override
+  Stream<String> get signedIn => _db.auth.onAuthStateChange
+      .where((s) => s.event == AuthChangeEvent.signedIn && s.session?.user.email != null)
+      .map((s) => s.session!.user.email!);
 
   @override
   Future<void> verifyCode(String email, String code) => _guard(verifying: true, () async {

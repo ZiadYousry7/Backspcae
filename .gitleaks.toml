@@ -1,0 +1,7 @@
+# Secret scanning: default rules, plus one allow-listed file.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public client config: the Supabase project URL and PUBLISHABLE key are designed to ship inside the app (data is protected by RLS). Secret keys never go here."
+paths = ['''bizpilot/app/config/cloud\.json''']

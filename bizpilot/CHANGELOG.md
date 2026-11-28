@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.1] 2026-11-28: Connected to the live project
+### Added
+- **Sign in with the email link**: tapping the link in Supabase's default email opens the app already signed in (Android and iOS app links), so sign-in works on the free plan before an email service or templates are set up. The 6-digit code still works once templates show it.
+- Tapping the link from anywhere in the app goes straight to choosing the business.
+- `app/config/cloud.json`: the live project's public settings; every build uses it.
+- **Test APK on every push**: CI builds an Android APK with cloud on and publishes it as the GitHub pre-release "android-test" (direct download on the phone).
+- Live smoke test (`test/live_supabase_test.dart`, opt-in): the app's cloud code against the real project. Run 2026-11-28: update rules readable, protected functions present and refusing signed-out users, data hidden by RLS.
+### Changed
+- Version 0.8.1 (build 9).
+
 ## [0.8.0] 2026-11-28: Everything updates itself
 ### Added
 - **Live sync**: a sale, payment or count on one phone appears on the business's other phones in about a second (Supabase Realtime; the 30-second check stays as a safety net).

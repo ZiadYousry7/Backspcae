@@ -30,7 +30,7 @@ With these, you can **skip pasting `setup.sql`**: the first run creates everythi
 1. Create a free account at shorebird.dev, install its tool on a computer, then in `bizpilot/app` run `shorebird init` once and commit the `shorebird.yaml` it creates (it holds the app id, not a secret).
 2. Run `shorebird login:ci` and save the printed token as secret **`SHOREBIRD_TOKEN`**.
 3. Android signing (same key as the store): secrets **`ANDROID_KEYSTORE_BASE64`** (`base64 -w0 upload.jks`), **`ANDROID_KEYSTORE_PASSWORD`**, **`ANDROID_KEY_ALIAS`**, **`ANDROID_KEY_PASSWORD`**.
-4. Repository **variables** (not secrets, they ship inside the app): **`SUPABASE_URL`**, **`SUPABASE_KEY`** (publishable key).
+4. Cloud settings come from `app/config/cloud.json` (already in the repository; public values only).
 5. First store build: **Actions → BizPilot CI → Run workflow → app_release: release**. Download `android-release-bundle` from the run and upload it to Google Play. From then on every merge patches installed phones automatically.
 
 iOS: same idea from a Mac (or Codemagic): `shorebird release ios` once per App Store version, then `shorebird patch ios`.
