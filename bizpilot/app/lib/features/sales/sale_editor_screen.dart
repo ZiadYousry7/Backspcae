@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
-import '../../data/ledger.dart';
 import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 class SaleEditorScreen extends ConsumerStatefulWidget {
   const SaleEditorScreen({super.key, this.customerId, this.invoiceId});
@@ -149,38 +149,28 @@ class _SaleEditorScreenState extends ConsumerState<SaleEditorScreen> {
 
   void _save(BuildContext context, {required bool confirm}) {
     final l = context.l10n;
-    String? number;
-    String? id;
     final editing = widget.invoiceId;
     List<InvoiceLine> lines() => [
           for (final x in _lines) InvoiceLine(productId: x.productId, qty: x.qty, unitPrice: x.unitPrice, discount: x.discount),
         ];
-    final ok = runPosting(context, ref, (lg) {
-      if (editing != null) {
-        lg.updateDraft(editing, customerId: _customerId, date: _date, lines: lines(), invoiceDiscount: _invoiceDiscount);
-        id = editing;
-        if (confirm) number = lg.confirmInvoice(editing).number;
-        return;
-      }
-      final inv = lg.createDraftInvoice(customerId: _customerId, date: _date, lines: lines(), invoiceDiscount: _invoiceDiscount);
-      id = inv.id;
-      if (confirm) {
-        try {
-          number = lg.confirmInvoice(inv.id).number;
-        } on PostingException {
-          lg.discardDraft(inv.id);
-          rethrow;
-        }
-      }
-    });
-    if (!ok) return;
-    showSuccess(context, number != null ? l.msgInvoiceConfirmed(number!) : l.msgSaved);
+    final op = Op.saleSave(
+      invoiceId: editing,
+      customerId: _customerId,
+      date: _date,
+      lines: lines(),
+      invoiceDiscount: _invoiceDiscount,
+      confirm: confirm,
+    );
+    if (!submitOp(context, ref, op)) return;
+    final id = op.args['id'] as String;
+    final number = confirm ? ref.read(ledgerProvider).ledger?.invoices[id]?.number : null;
+    showSuccess(context, number != null ? l.msgInvoiceConfirmed(number) : l.msgSaved);
     if (editing != null) {
       context.canPop() ? context.pop() : context.go('/invoice/$editing');
       return;
     }
     if (context.canPop()) context.pop();
-    if (id != null) context.push('/invoice/$id');
+    context.push('/invoice/$id');
   }
 
   Future<void> _addLine(BuildContext context) async {

@@ -62,7 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localModeNote =>
-      'Your data is saved on this device. Cloud sync and sign-in come next.';
+      'Your data is saved on this device. Sign in (More → Cloud sync) to keep it in the cloud.';
 
   @override
   String get errNameRequired => 'Name is required.';
@@ -1111,6 +1111,155 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salesCard => 'Sales performance';
 
   @override
+  String get cloudSync => 'Cloud sync';
+
+  @override
+  String get cloudSyncHint =>
+      'Sign in to keep your data safe in the cloud and work on several phones with your team.';
+
+  @override
+  String get cloudNotConfigured =>
+      'Cloud sync isn\'t switched on in this version yet.';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String codeSent(String email) {
+    return 'We sent a 6-digit code to $email';
+  }
+
+  @override
+  String get codeLabel => 'Code';
+
+  @override
+  String get verifyCode => 'Verify';
+
+  @override
+  String get changeEmail => 'Use another email';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get signOutCloud => 'Sign out';
+
+  @override
+  String get signOutCloudHint =>
+      'Removes the data from this phone only. It stays safe in the cloud; sign in again to get it back.';
+
+  @override
+  String get yourBusinesses => 'Your businesses';
+
+  @override
+  String get openBusiness => 'Open';
+
+  @override
+  String get createCloudBusiness => 'Create a new business';
+
+  @override
+  String get uploadThisBusiness => 'Move this phone\'s business to the cloud';
+
+  @override
+  String get uploadHint =>
+      'Everything on this phone goes to the cloud. Your team can then join it.';
+
+  @override
+  String get noCloudBusinesses =>
+      'No businesses yet. Create one, or move the one on this phone.';
+
+  @override
+  String get syncSynced => 'Synced';
+
+  @override
+  String get syncSyncing => 'Syncing…';
+
+  @override
+  String syncPending(int count) {
+    return '$count waiting to sync';
+  }
+
+  @override
+  String get syncOffline => 'Offline · saved on this phone';
+
+  @override
+  String get syncNeedsUpdate => 'Update the app to keep syncing';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String lastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get waitingToSync => 'Waiting to sync';
+
+  @override
+  String notAccepted(int count) {
+    return '$count not accepted';
+  }
+
+  @override
+  String get notAcceptedHint =>
+      'These actions were refused (another phone got there first, or your role doesn\'t allow them). Nothing else was affected.';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get errForbidden => 'Your role doesn\'t allow this.';
+
+  @override
+  String get errNetwork => 'No connection. Try again.';
+
+  @override
+  String get errBadCode => 'Wrong or expired code.';
+
+  @override
+  String get errAlreadyMember => 'Already in the team.';
+
+  @override
+  String get errTooMany => 'Too many attempts. Wait a minute and try again.';
+
+  @override
+  String get errBadEmail => 'Enter a valid email address.';
+
+  @override
+  String get memberActive => 'Active';
+
+  @override
+  String get invitedCloud =>
+      'Invited · joins when they sign in with this email';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountHint =>
+      'Deletes your sign-in, every business you own and all of its data, from the cloud and this phone. This can\'t be undone.';
+
+  @override
+  String get accountDeleted => 'Account deleted';
+
+  @override
+  String roleLabel(String role) {
+    return 'Your role: $role';
+  }
+
+  @override
+  String get cloudBadge => 'Cloud';
+
+  @override
   String get status => 'Status';
 
   @override
@@ -1210,7 +1359,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleSalesDesc => 'Create sales, collect payments, customers';
 
   @override
-  String get roleInventoryDesc => 'Products, receiving, purchase drafts';
+  String get roleInventoryDesc =>
+      'Products, stock counts, receiving, purchase drafts';
 
   @override
   String get roleFinanceDesc => 'Payments, expenses, accounts';
@@ -1321,7 +1471,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'BizPilot keeps your business records (products, sales, customers, suppliers, payments and expenses) to run the app for you.\n\nWhere your data is: today everything is stored only on this device. Nothing is sent to BizPilot or anyone else. When cloud sync is turned on, your data will be stored with our hosting provider so you can use it on several devices; this policy will be updated before that happens.\n\nWhat we do not do: we do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything, and delete all data at any time from More → Data & privacy.\n\nCustomers\' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.';
+      'BizPilot keeps your business records (products, sales, customers, suppliers, payments, expenses and stock) to run the app for you.\n\nWhere your data is: without signing in, everything stays only on this device. If you sign in to cloud sync, your records and your email address are stored with our hosting provider (Supabase) so you can use them on several devices and with the team members you invite. Data is encrypted in transit.\n\nWho can see it: only you and the people you invite to your business, each limited by the role you give them. We do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything at any time. You can delete all data on this device, and if you signed in you can delete your account, which permanently removes your sign-in and every business you own with all of its data (More → Data & privacy).\n\nCustomers\' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.';
 
   @override
   String get termsBody =>

@@ -62,7 +62,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get localModeNote =>
-      'بياناتك محفوظة على هذا الجهاز. المزامنة السحابية وتسجيل الدخول قريبًا.';
+      'بياناتك محفوظة على هذا الجهاز. سجّل دخولك (المزيد ← المزامنة السحابية) عشان تتحفظ على السحابة.';
 
   @override
   String get errNameRequired => 'الاسم مطلوب.';
@@ -1107,6 +1107,154 @@ class AppLocalizationsAr extends AppLocalizations {
   String get salesCard => 'أداء المبيعات';
 
   @override
+  String get cloudSync => 'المزامنة السحابية';
+
+  @override
+  String get cloudSyncHint =>
+      'سجّل دخولك عشان بياناتك تفضل محفوظة على السحابة وتشتغل من أكتر من موبايل مع فريقك.';
+
+  @override
+  String get cloudNotConfigured =>
+      'المزامنة السحابية مش مفعّلة في النسخة دي لسه.';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get sendCode => 'إرسال الكود';
+
+  @override
+  String codeSent(String email) {
+    return 'بعتنا كود من 6 أرقام على $email';
+  }
+
+  @override
+  String get codeLabel => 'الكود';
+
+  @override
+  String get verifyCode => 'تأكيد';
+
+  @override
+  String get changeEmail => 'استخدم بريد تاني';
+
+  @override
+  String signedInAs(String email) {
+    return 'مسجّل باسم $email';
+  }
+
+  @override
+  String get signOutCloud => 'تسجيل الخروج';
+
+  @override
+  String get signOutCloudHint =>
+      'بيمسح البيانات من الموبايل ده بس. هي محفوظة على السحابة؛ سجّل دخول تاني وترجع.';
+
+  @override
+  String get yourBusinesses => 'أنشطتك';
+
+  @override
+  String get openBusiness => 'فتح';
+
+  @override
+  String get createCloudBusiness => 'إنشاء نشاط جديد';
+
+  @override
+  String get uploadThisBusiness => 'انقل نشاط الموبايل ده للسحابة';
+
+  @override
+  String get uploadHint =>
+      'كل اللي على الموبايل بيتنقل للسحابة، وبعدها فريقك يقدر ينضم.';
+
+  @override
+  String get noCloudBusinesses =>
+      'مفيش أنشطة لسه. أنشئ نشاط جديد أو انقل اللي على الموبايل.';
+
+  @override
+  String get syncSynced => 'متزامن';
+
+  @override
+  String get syncSyncing => 'جاري المزامنة…';
+
+  @override
+  String syncPending(int count) {
+    return '$count في انتظار المزامنة';
+  }
+
+  @override
+  String get syncOffline => 'غير متصل · محفوظ على الموبايل';
+
+  @override
+  String get syncNeedsUpdate => 'حدّث التطبيق عشان المزامنة تكمل';
+
+  @override
+  String get syncNow => 'زامن الآن';
+
+  @override
+  String lastSynced(String time) {
+    return 'آخر مزامنة $time';
+  }
+
+  @override
+  String get waitingToSync => 'في انتظار المزامنة';
+
+  @override
+  String notAccepted(int count) {
+    return '$count لم تُقبل';
+  }
+
+  @override
+  String get notAcceptedHint =>
+      'العمليات دي اترفضت (موبايل تاني سبقها، أو دورك ما يسمحش). باقي البيانات سليمة.';
+
+  @override
+  String get dismiss => 'إخفاء';
+
+  @override
+  String get errForbidden => 'دورك ما يسمحش بالإجراء ده.';
+
+  @override
+  String get errNetwork => 'مفيش اتصال. حاول تاني.';
+
+  @override
+  String get errBadCode => 'الكود غلط أو انتهت صلاحيته.';
+
+  @override
+  String get errAlreadyMember => 'موجود في الفريق بالفعل.';
+
+  @override
+  String get errTooMany => 'محاولات كتير. استنى دقيقة وحاول تاني.';
+
+  @override
+  String get errBadEmail => 'اكتب بريد إلكتروني صحيح.';
+
+  @override
+  String get memberActive => 'نشط';
+
+  @override
+  String get invitedCloud => 'مدعو · ينضم أول ما يسجّل دخول بنفس البريد';
+
+  @override
+  String get deleteAccount => 'حذف حسابي';
+
+  @override
+  String get deleteAccountHint =>
+      'بيحذف حسابك وكل نشاط إنت مالكه بكل بياناته من السحابة ومن الموبايل. مفيش رجوع.';
+
+  @override
+  String get accountDeleted => 'تم حذف الحساب';
+
+  @override
+  String roleLabel(String role) {
+    return 'دورك: $role';
+  }
+
+  @override
+  String get cloudBadge => 'سحابة';
+
+  @override
   String get status => 'الحالة';
 
   @override
@@ -1206,7 +1354,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roleSalesDesc => 'البيع والتحصيل والعملاء';
 
   @override
-  String get roleInventoryDesc => 'الأصناف والاستلام ومسودات الشراء';
+  String get roleInventoryDesc => 'الأصناف والجرد والاستلام ومسودات الشراء';
 
   @override
   String get roleFinanceDesc => 'المدفوعات والمصروفات والحسابات';
@@ -1314,7 +1462,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'يحتفظ بيزبايلوت بسجلات نشاطك (الأصناف والمبيعات والعملاء والموردين والمدفوعات والمصروفات) لتشغيل التطبيق لك.\n\nمكان بياناتك: حاليًا كل البيانات محفوظة على هذا الجهاز فقط ولا يُرسل أي شيء لبيزبايلوت أو لأي طرف آخر. عند تفعيل المزامنة السحابية ستُحفظ بياناتك لدى مزوّد الاستضافة لتستخدمها على أكثر من جهاز، وسيتم تحديث هذه السياسة قبل ذلك.\n\nما لا نفعله: لا نبيع بياناتك، ولا نعرض إعلانات، ولا نتتبع موقعك.\n\nتحكمك: يمكنك تصدير كل شيء أو أخذ نسخة احتياطية، وحذف كل البيانات في أي وقت من المزيد ← البيانات والخصوصية.\n\nالبيانات الشخصية لعملائك التي تُدخلها (الأسماء وأرقام الهواتف) مسؤوليتك كصاحب نشاط؛ احتفظ فقط بما تحتاجه.\n\nللتواصل: بريد الدعم الموضح في صفحة التطبيق بالمتجر.';
+      'بيزبايلوت يحفظ سجلات نشاطك (الأصناف والمبيعات والعملاء والموردين والمدفوعات والمصروفات والمخزون) لتشغيل التطبيق لك.\n\nأين بياناتك: بدون تسجيل دخول تبقى كل البيانات على هذا الجهاز فقط. عند تسجيل الدخول للمزامنة السحابية تُحفظ سجلاتك وبريدك الإلكتروني لدى مزوّد الاستضافة (Supabase) لتستخدمها على أكثر من جهاز ومع أعضاء الفريق الذين تدعوهم. البيانات مشفّرة أثناء النقل.\n\nمن يراها: أنت والأشخاص الذين تدعوهم لنشاطك فقط، كلٌ حسب الدور الذي تحدده. لا نبيع بياناتك ولا نعرض إعلانات ولا نتتبع موقعك.\n\nتحكمك: يمكنك تصدير أو نسخ كل بياناتك في أي وقت. يمكنك حذف كل البيانات من هذا الجهاز، وإذا سجّلت دخولك يمكنك حذف حسابك، وهذا يحذف نهائيًا حسابك وكل نشاط تملكه بكل بياناته (المزيد ← البيانات والخصوصية).\n\nالبيانات الشخصية لعملائك التي تُدخلها (الأسماء وأرقام الهواتف) مسؤوليتك كصاحب النشاط؛ احتفظ فقط بما تحتاجه.\n\nللتواصل: البريد الإلكتروني للدعم الموضح في صفحة التطبيق على المتجر.';
 
   @override
   String get termsBody =>

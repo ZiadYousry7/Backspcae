@@ -29,6 +29,7 @@ import '../features/shell/quick_access.dart';
 import '../shared/widgets.dart';
 import 'theme.dart';
 import '../state/providers.dart';
+import '../features/more/account_screen.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 
@@ -66,7 +67,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final hasBusiness = ref.read(ledgerProvider).ledger != null;
       final atWelcome = state.matchedLocation == '/welcome';
-      final public = state.matchedLocation.startsWith('/legal/');
+      final public = state.matchedLocation.startsWith('/legal/') || state.matchedLocation == '/account';
       if (!hasBusiness && !atWelcome && !public) return '/welcome';
       if (hasBusiness && atWelcome) return '/home';
       return null;
@@ -108,6 +109,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       full('/suppliers', (s) => const SuppliersScreen()),
       full('/stock-count', (s) => const StockCountScreen()),
       full('/team', (s) => const TeamScreen()),
+      full('/account', (s) => const AccountScreen()),
       full('/data', (s) => const DataScreen()),
       full('/support', (s) => const SupportScreen()),
       full('/legal/privacy', (s) => const LegalScreen(terms: false)),

@@ -15,6 +15,7 @@ class AppStorage {
   static const _kLedger = 'bizpilot.ledger.v1';
   static const _kSettings = 'bizpilot.settings.v1';
   static const _kErrors = 'bizpilot.errors.v1';
+  static const _kCloud = 'bizpilot.cloud.v1';
 
   bool get available => _prefs != null;
 
@@ -65,6 +66,27 @@ class AppStorage {
     } catch (_) {}
   }
 
+  /// Cloud mode: which business, my role, and the sync engine's state.
+  Map<String, dynamic>? loadCloud() {
+    try {
+      final raw = _prefs?.getString(_kCloud);
+      return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
+    } catch (e) {
+      logError('load cloud: $e');
+      return null;
+    }
+  }
+
+  Future<void> saveCloud(Map<String, dynamic>? json) async {
+    final p = _prefs;
+    if (p == null) return;
+    try {
+      json == null ? await p.remove(_kCloud) : await p.setString(_kCloud, jsonEncode(json));
+    } catch (e) {
+      logError('save cloud: $e');
+    }
+  }
+
   // ------------------------------------------------------------- error log
 
   List<String> errors() {
@@ -97,6 +119,7 @@ class AppStorage {
       await _prefs?.remove(_kLedger);
       await _prefs?.remove(_kSettings);
       await _prefs?.remove(_kErrors);
+      await _prefs?.remove(_kCloud);
     } catch (_) {}
   }
 }

@@ -81,10 +81,9 @@ class _PurchaseAdvisorScreenState extends ConsumerState<PurchaseAdvisorScreen> {
             onPressed: selectedItems.isEmpty
                 ? null
                 : () {
-                    var count = 0;
-                    final ok = runPosting(context, ref, (lg) {
-                      count = draftOrdersFromAdvice(lg, selectedItems, ref.read(clockProvider)()).length;
-                    });
+                    final ops = poOpsFromAdvice(selectedItems, ref.read(clockProvider)());
+                    final count = ops.length;
+                    final ok = submitOps(context, ref, ops);
                     if (ok) {
                       showSuccess(context, l.draftsCreated(count));
                       context.pop();

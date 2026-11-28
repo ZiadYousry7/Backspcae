@@ -9,6 +9,7 @@ import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import 'payment_sheet.dart';
+import '../../data/ops.dart';
 
 enum _Filter { all, drafts, unpaid, paid }
 
@@ -274,11 +275,10 @@ class _CustomersList extends ConsumerWidget {
       ),
     );
     if (ok == true && context.mounted) {
-      runPosting(
+      submitOp(
         context,
         ref,
-        (lg) =>
-            lg.addCustomer(name.text, phone: phone.text, termsDays: parseDecimal(terms.text)?.toBigInt().toInt() ?? 14),
+        Op.customerAdd(name.text, phone: phone.text, termsDays: parseDecimal(terms.text)?.toBigInt().toInt() ?? 14),
         success: l.msgSaved,
       );
     }

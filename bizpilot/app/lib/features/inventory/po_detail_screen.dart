@@ -7,6 +7,7 @@ import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import 'inventory_screen.dart';
+import '../../data/ops.dart';
 
 class PoDetailScreen extends ConsumerWidget {
   const PoDetailScreen({super.key, required this.poId});
@@ -64,7 +65,7 @@ class PoDetailScreen extends ConsumerWidget {
           FilledButton.icon(
             icon: const Icon(AppIcons.verifiedOutlined),
             label: Text(l.approve),
-            onPressed: () => runPosting(context, ref, (lg) => lg.approvePurchaseOrder(po.id), success: l.msgSaved),
+            onPressed: () => submitOp(context, ref, Op.poApprove(po.id), success: l.msgSaved),
           ),
         ],
         if (po.status == PoStatus.approved) ...[
@@ -73,14 +74,13 @@ class PoDetailScreen extends ConsumerWidget {
           FilledButton.icon(
             icon: const Icon(AppIcons.moveToInboxOutlined),
             label: Text(l.receiveGoods),
-            onPressed: () => runPosting(context, ref, (lg) => lg.receivePurchaseOrder(po.id, date: ref.read(clockProvider)()),
-                success: l.msgSaved),
+            onPressed: () => submitOp(context, ref, Op.poReceive(po.id, date: ref.read(clockProvider)()), success: l.msgSaved),
           ),
         ],
         if (po.status == PoStatus.draft || po.status == PoStatus.approved) ...[
           const SizedBox(height: Tokens.space2),
           TextButton(
-            onPressed: () => runPosting(context, ref, (lg) => lg.cancelPurchaseOrder(po.id), success: l.msgSaved),
+            onPressed: () => submitOp(context, ref, Op.poCancel(po.id), success: l.msgSaved),
             child: Text(l.cancelPo),
           ),
         ],
@@ -127,7 +127,7 @@ class PoDetailScreen extends ConsumerWidget {
       showMessage(context, l.errInvalidAmount, error: true);
       return;
     }
-    runPosting(context, ref, (lg) => lg.paySupplier(poId: po.id, amount: a, accountId: accountId, date: ref.read(clockProvider)()),
+    submitOp(context, ref, Op.poPay(poId: po.id, amount: a, accountId: accountId, date: ref.read(clockProvider)()),
         success: l.msgPaymentRecorded);
   }
 }

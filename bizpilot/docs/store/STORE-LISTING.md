@@ -89,15 +89,17 @@ Phone 6.7" (1290×2796) and Android phone (1080×1920 or larger), 4 to 8 each, A
 
 Source frames: `docs/screenshots/` (re-capture at store sizes before submitting).
 
-## Data safety (Google Play) / App privacy (App Store), current version
+## Data safety (Google Play) / App privacy (App Store), v0.7 with cloud sync on
 
-| Question | Answer (v0.6, local mode) |
+| Question | Answer |
 |---|---|
-| Data collected | **None** leaves the device. Business records are stored locally only |
-| Data shared with third parties | None |
+| Data collected | **Email address** (sign-in); **financial info** (sales, purchases, payments of the business); **other user content**: customer and supplier names and phone numbers entered by the business |
+| Purpose | App functionality only (sync between the business's devices and team) |
+| Shared with third parties | No (Supabase is a processor/hosting provider, not a third party for disclosure) |
 | Tracking / ads | No |
-| Encryption in transit | Not applicable (no network calls); required once cloud sync ships |
-| Users can request deletion | Yes: More → Data & privacy → Delete all my data |
+| Encrypted in transit | Yes (HTTPS) |
+| Users can request deletion | Yes, in the app: More → Cloud sync → Delete my account (deletes the sign-in and owned businesses with all data) |
+| Account deletion web link (Play requirement) | Needed: a page on your site explaining how to delete the account in the app, and a support email for requests |
 | Privacy policy URL | **Required**: publish the in-app policy text (`privacyBody`) at a public URL on your domain |
 
-Update these answers **before** releasing cloud sync (Supabase): then "financial info" and "contacts (customer names/phones)" are collected, encrypted in transit, not shared, deletable.
+Builds without cloud settings collect nothing (all data stays on the device).

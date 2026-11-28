@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Builds the web app and assembles a self-contained preview folder (no service
 # worker, local CanvasKit, loading screen with a clear error if the host blocks
-# WebAssembly). Usage: tool/package_preview.sh <output-dir>
+# WebAssembly). Usage: tool/package_preview.sh <output-dir> [extra flutter build args]
 set -euo pipefail
 OUT="${1:?output dir}"
+shift
 cd "$(dirname "$0")/.."
-flutter build web --release --no-web-resources-cdn
+flutter build web --release --no-web-resources-cdn "$@"
 rm -rf "$OUT" && mkdir -p "$OUT"
 cd build/web
 # Engine + app code, then every asset except ones the preview host can't

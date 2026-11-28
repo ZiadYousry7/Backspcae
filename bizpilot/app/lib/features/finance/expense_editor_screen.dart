@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 class ExpenseEditorScreen extends ConsumerStatefulWidget {
   const ExpenseEditorScreen({super.key});
@@ -71,10 +72,10 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
               showMessage(context, l.errInvalidAmount, error: true);
               return;
             }
-            final ok = runPosting(
+            final ok = submitOp(
               context,
               ref,
-              (lg) => lg.recordExpense(
+              Op.expenseRecord(
                 category: _category,
                 amount: amount,
                 accountId: _accountId!,

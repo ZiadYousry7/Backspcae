@@ -899,4 +899,12 @@ abstract final class AppIcons {
   static const IconData trashSimple = IconData(0xe4a6, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // trash
   static const IconData userCirclePlus = IconData(0xe4ca, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // userCirclePlus
   static const IconData clipboardCheck = IconData(0xeadc, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // listChecks
+  static const IconData cloud = IconData(0xe1aa, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // cloud
+  static const IconData cloudCheck = IconData(0xe1b0, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // cloudCheck
+  static const IconData cloudSlash = IconData(0xe1b6, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // cloudSlash
+  static const IconData cloudArrowUp = IconData(0xe1ae, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // cloudArrowUp
+  static const IconData arrowsClockwise = IconData(0xe094, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // arrowsClockwise
+  static const IconData signIn = IconData(0xe428, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // signIn
+  static const IconData envelope = IconData(0xe218, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // envelopeSimple
+  static const IconData plusCircle = IconData(0xe3d6, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter', matchTextDirection: true); // plusCircle
 }

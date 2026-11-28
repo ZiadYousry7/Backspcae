@@ -17,7 +17,7 @@
   "optional": "Optional",
   "seeAll": "See all",
   "demoBanner": "Demo data · saved on this device",
-  "localModeNote": "Your data is saved on this device. Cloud sync and sign-in come next.",
+  "localModeNote": "Your data is saved on this device. Sign in (More → Cloud sync) to keep it in the cloud.",
   "errNameRequired": "Name is required.",
   "errInvalidAmount": "Enter a valid amount greater than zero.",
   "errInvalidDiscount": "Discount must be between 0% and 99%.",
@@ -537,6 +537,91 @@
   "cashCard": "Cash position",
   "profitCard": "Profitability",
   "salesCard": "Sales performance",
+  "cloudSync": "Cloud sync",
+  "cloudSyncHint": "Sign in to keep your data safe in the cloud and work on several phones with your team.",
+  "cloudNotConfigured": "Cloud sync isn't switched on in this version yet.",
+  "signIn": "Sign in",
+  "emailLabel": "Email",
+  "sendCode": "Send code",
+  "codeSent": "We sent a 6-digit code to {email}",
+  "@codeSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code",
+  "verifyCode": "Verify",
+  "changeEmail": "Use another email",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutCloud": "Sign out",
+  "signOutCloudHint": "Removes the data from this phone only. It stays safe in the cloud; sign in again to get it back.",
+  "yourBusinesses": "Your businesses",
+  "openBusiness": "Open",
+  "createCloudBusiness": "Create a new business",
+  "uploadThisBusiness": "Move this phone's business to the cloud",
+  "uploadHint": "Everything on this phone goes to the cloud. Your team can then join it.",
+  "noCloudBusinesses": "No businesses yet. Create one, or move the one on this phone.",
+  "syncSynced": "Synced",
+  "syncSyncing": "Syncing…",
+  "syncPending": "{count} waiting to sync",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncOffline": "Offline · saved on this phone",
+  "syncNeedsUpdate": "Update the app to keep syncing",
+  "syncNow": "Sync now",
+  "lastSynced": "Last synced {time}",
+  "@lastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingToSync": "Waiting to sync",
+  "notAccepted": "{count} not accepted",
+  "@notAccepted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notAcceptedHint": "These actions were refused (another phone got there first, or your role doesn't allow them). Nothing else was affected.",
+  "dismiss": "Dismiss",
+  "errForbidden": "Your role doesn't allow this.",
+  "errNetwork": "No connection. Try again.",
+  "errBadCode": "Wrong or expired code.",
+  "errAlreadyMember": "Already in the team.",
+  "errTooMany": "Too many attempts. Wait a minute and try again.",
+  "errBadEmail": "Enter a valid email address.",
+  "memberActive": "Active",
+  "invitedCloud": "Invited · joins when they sign in with this email",
+  "deleteAccount": "Delete my account",
+  "deleteAccountHint": "Deletes your sign-in, every business you own and all of its data, from the cloud and this phone. This can't be undone.",
+  "accountDeleted": "Account deleted",
+  "roleLabel": "Your role: {role}",
+  "@roleLabel": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudBadge": "Cloud",
   "status": "Status",
   "shareWhatsApp": "WhatsApp",
   "sharePdf": "Share PDF",
@@ -576,7 +661,7 @@
   "roleAdminDesc": "Everything except deleting the business",
   "roleManagerDesc": "Sales, stock, purchasing approvals, prices",
   "roleSalesDesc": "Create sales, collect payments, customers",
-  "roleInventoryDesc": "Products, receiving, purchase drafts",
+  "roleInventoryDesc": "Products, stock counts, receiving, purchase drafts",
   "roleFinanceDesc": "Payments, expenses, accounts",
   "roleMerchandiserDesc": "Store visits and tasks",
   "pendingInvite": "Pending · sent once cloud sync is on",
@@ -630,6 +715,6 @@
   },
   "storageOn": "Saved on this device",
   "storageOff": "This browser blocks storage: data lasts until you close the page.",
-  "privacyBody": "BizPilot keeps your business records (products, sales, customers, suppliers, payments and expenses) to run the app for you.\n\nWhere your data is: today everything is stored only on this device. Nothing is sent to BizPilot or anyone else. When cloud sync is turned on, your data will be stored with our hosting provider so you can use it on several devices; this policy will be updated before that happens.\n\nWhat we do not do: we do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything, and delete all data at any time from More → Data & privacy.\n\nCustomers' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.",
+  "privacyBody": "BizPilot keeps your business records (products, sales, customers, suppliers, payments, expenses and stock) to run the app for you.\n\nWhere your data is: without signing in, everything stays only on this device. If you sign in to cloud sync, your records and your email address are stored with our hosting provider (Supabase) so you can use them on several devices and with the team members you invite. Data is encrypted in transit.\n\nWho can see it: only you and the people you invite to your business, each limited by the role you give them. We do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything at any time. You can delete all data on this device, and if you signed in you can delete your account, which permanently removes your sign-in and every business you own with all of its data (More → Data & privacy).\n\nCustomers' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.",
   "termsBody": "BizPilot is a management tool. Reports, profit figures and purchasing or discount advice are estimates based on the data you enter and stated assumptions; they are not accounting, tax or legal advice and are not guaranteed.\n\nInvoices created in BizPilot are not Egyptian Tax Authority e-invoices or e-receipts. You remain responsible for your tax filings.\n\nBizPilot never sends orders, payments or messages on its own; every action is yours to approve.\n\nYou are responsible for the accuracy of the data you enter and for keeping backups while data is stored only on this device.\n\nThe service is provided as is during the pilot. Features and prices may change; you will be told in the app before paid plans start."
 }

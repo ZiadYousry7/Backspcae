@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -43,7 +44,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final s = ref.watch(settingsProvider);
     final b = ref.watch(ledgerProvider).ledger!.business;
     final f = ref.watch(fmtProvider);
-    void update(void Function() fn) => runPosting(context, ref, (_) => fn());
     Decimal? frac(TextEditingController c) {
       final v = parseDecimal(c.text);
       return v == null ? null : safeDiv(v, Decimal.fromInt(100));
@@ -75,7 +75,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             DropdownMenuItem(value: TaxMode.exclusive, child: Text(l.taxExclusive)),
             DropdownMenuItem(value: TaxMode.inclusive, child: Text(l.taxInclusive)),
           ],
-          onChanged: (v) => update(() => b.taxMode = v ?? b.taxMode),
+          onChanged: (v) => submitOp(context, ref, Op.businessUpdate(taxMode: v ?? b.taxMode)),
         ),
         const SizedBox(height: Tokens.space3),
         Row(children: [
@@ -89,7 +89,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           contentPadding: EdgeInsets.zero,
           title: Text(l.allowNegativeStock),
           value: b.allowNegativeStock,
-          onChanged: (v) => update(() => b.allowNegativeStock = v),
+          onChanged: (v) => submitOp(context, ref, Op.businessUpdate(allowNegativeStock: v)),
         ),
         const SizedBox(height: Tokens.space3),
         FilledButton(
@@ -105,13 +105,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               showMessage(context, l.errInvalidAmount, error: true);
               return;
             }
-            runPosting(context, ref, (_) {
-              b
-                ..name = _name.text.trim()
-                ..taxRate = tax
-                ..minMargin = mm
-                ..monthlySalesTarget = target;
-            }, success: l.msgSaved);
+            submitOp(
+              context,
+              ref,
+              Op.businessUpdate(name: _name.text.trim(), taxRate: tax, minMargin: mm, monthlySalesTarget: target),
+              success: l.msgSaved,
+            );
           },
           child: Text(l.save),
         ),

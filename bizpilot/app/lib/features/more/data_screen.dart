@@ -11,6 +11,8 @@ import '../../data/reports.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import '../../state/storage.dart';
+import '../../shared/sync_badge.dart';
+import 'account_screen.dart';
 
 /// Data & privacy: where data lives, backup / restore, CSV export,
 /// delete everything, legal pages and the problem log.
@@ -41,7 +43,10 @@ class DataScreen extends ConsumerWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(stored ? l.storageOn : l.storageOff, style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
-                  Text(l.localModeNote, style: Theme.of(context).textTheme.bodySmall),
+                  if (ref.watch(ledgerProvider).cloud != null)
+                    const SyncBadge()
+                  else
+                    Text(l.localModeNote, style: Theme.of(context).textTheme.bodySmall),
                 ]),
               ),
             ]),
@@ -55,7 +60,10 @@ class DataScreen extends ConsumerWidget {
         tile(AppIcons.fileText, l.termsOfUse, null, () => context.push('/legal/terms')),
         tile(AppIcons.bug, l.reportProblem, null, () => context.push('/support')),
         const Divider(),
-        tile(AppIcons.trashSimple, l.deleteAllData, l.deleteAllHint, () => _deleteAll(context, ref), color: Tokens.danger),
+        if (ref.watch(ledgerProvider).cloud != null)
+          tile(AppIcons.trashSimple, l.deleteAccount, l.deleteAccountHint, () => deleteAccountFlow(context, ref), color: Tokens.danger)
+        else
+          tile(AppIcons.trashSimple, l.deleteAllData, l.deleteAllHint, () => _deleteAll(context, ref), color: Tokens.danger),
       ]),
     );
   }
@@ -93,7 +101,6 @@ class DataScreen extends ConsumerWidget {
       ),
     );
     final raw = text.text.trim();
-    text.dispose();
     if (ok != true || !context.mounted) return;
     final Ledger restored;
     try {
@@ -167,7 +174,6 @@ class DataScreen extends ConsumerWidget {
         ),
       ),
     );
-    input.dispose();
     if (ok != true || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     await ref.read(ledgerProvider.notifier).deleteAll();

@@ -90,7 +90,7 @@ Map<String, dynamic> accountToJson(CashAccount a) => {'id': a.id, 'name': a.name
 CashAccount accountFromJson(Map<String, dynamic> j) =>
     CashAccount(id: j['id'] as String, name: j['name'] as String, kind: _e(AccountKind.values, j['kind']));
 
-Map<String, dynamic> _lineToJson(InvoiceLine l) => {
+Map<String, dynamic> invoiceLineToJson(InvoiceLine l) => {
       'productId': l.productId,
       'qty': _d(l.qty),
       'unitPrice': _d(l.unitPrice),
@@ -99,7 +99,7 @@ Map<String, dynamic> _lineToJson(InvoiceLine l) => {
       'returnedQty': _d(l.returnedQty),
     };
 
-InvoiceLine _lineFromJson(Map<String, dynamic> j) => InvoiceLine(
+InvoiceLine invoiceLineFromJson(Map<String, dynamic> j) => InvoiceLine(
       productId: j['productId'] as String,
       qty: _p(j['qty']),
       unitPrice: _p(j['unitPrice']),
@@ -134,7 +134,7 @@ Map<String, dynamic> invoiceToJson(SalesInvoice i) => {
       'date': _t(i.date),
       'dueDate': _t(i.dueDate),
       'status': i.status.name,
-      'lines': [for (final l in i.lines) _lineToJson(l)],
+      'lines': [for (final l in i.lines) invoiceLineToJson(l)],
       'invoiceDiscount': _d(i.invoiceDiscount),
       'note': i.note,
       'totals': i.totals == null ? null : [for (final t in i.totals!.lines) _totalsLineToJson(t)],
@@ -148,7 +148,7 @@ SalesInvoice invoiceFromJson(Map<String, dynamic> j) {
     date: _dt(j['date']),
     dueDate: _dt(j['dueDate']),
     customerId: j['customerId'] as String?,
-    lines: [for (final l in j['lines'] as List) _lineFromJson(l as Map<String, dynamic>)],
+    lines: [for (final l in j['lines'] as List) invoiceLineFromJson(l as Map<String, dynamic>)],
     invoiceDiscount: _p(j['invoiceDiscount']),
     note: (j['note'] as String?) ?? '',
   );
@@ -266,6 +266,11 @@ Expense expenseFromJson(Map<String, dynamic> j) => Expense(
       amount: _p(j['amount']),
       note: (j['note'] as String?) ?? '',
     );
+
+Map<String, dynamic> poLineToJson(PoLine l) =>
+    {'productId': l.productId, 'qty': _d(l.qty), 'unitCost': _d(l.unitCost), 'receivedQty': _d(l.receivedQty)};
+PoLine poLineFromJson(Map<String, dynamic> l) =>
+    PoLine(productId: l['productId'] as String, qty: _p(l['qty']), unitCost: _p(l['unitCost']))..receivedQty = _p(l['receivedQty'] ?? '0');
 
 Map<String, dynamic> poToJson(PurchaseOrder p) => {
       'id': p.id,

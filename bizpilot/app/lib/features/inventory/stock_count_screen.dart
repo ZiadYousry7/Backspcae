@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 /// Physical stock count: enter what is on the shelf; only differences are
 /// posted (as adjustments with reason "Stock count").
@@ -109,9 +110,10 @@ class _StockCountScreenState extends ConsumerState<StockCountScreen> {
     final l = context.l10n;
     if (!await confirmDialog(context, title: l.postCount, message: l.stockCountHint)) return;
     if (!context.mounted) return;
-    var n = 0;
-    final ok = runPosting(context, ref, (lg) => n = lg.postStockCount(_counted, reason: l.countReason, date: ref.read(clockProvider)()));
-    if (!ok) return;
+    final counted = _counted;
+    final ledger = ref.read(ledgerProvider).ledger!;
+    final n = counted.entries.where((e) => e.value != ledger.onHand(e.key)).length;
+    if (!submitOp(context, ref, Op.stockCount(counted, reason: l.countReason, date: ref.read(clockProvider)()))) return;
     showSuccess(context, n == 0 ? l.noDifferences : l.countPosted(n));
     context.canPop() ? context.pop() : context.go('/inventory');
   }

@@ -2,6 +2,7 @@ import 'package:bizpilot_calc/bizpilot_calc.dart';
 
 import 'ledger.dart';
 import 'models.dart';
+import 'ops.dart';
 
 /// One Purchase Advisor line: deterministic engine output + context.
 class AdvisorItem {
@@ -94,7 +95,8 @@ List<AdvisorItem> purchaseRecommendations(Ledger l, DateTime now) {
 
 /// Creates draft purchase orders (one per supplier) from selected advisor
 /// items. Drafts require approval; nothing is sent to suppliers.
-List<PurchaseOrder> draftOrdersFromAdvice(Ledger l, List<AdvisorItem> selected, DateTime now) {
+/// Draft purchase orders (one per supplier) for the chosen advice, as ops.
+List<Op> poOpsFromAdvice(List<AdvisorItem> selected, DateTime now) {
   final bySupplier = <String, List<PoLine>>{};
   for (final it in selected) {
     if (it.supplier == null || it.result.recommendedQty <= 0) continue;
@@ -105,7 +107,10 @@ List<PurchaseOrder> draftOrdersFromAdvice(Ledger l, List<AdvisorItem> selected, 
         ));
   }
   return [
-    for (final e in bySupplier.entries)
-      l.createPurchaseOrder(supplierId: e.key, lines: e.value, date: now, fromAdvisor: true),
+    for (final e in bySupplier.entries) Op.poCreate(supplierId: e.key, lines: e.value, date: now, fromAdvisor: true),
   ];
 }
+
+List<PurchaseOrder> draftOrdersFromAdvice(Ledger l, List<AdvisorItem> selected, DateTime now) => [
+      for (final op in poOpsFromAdvice(selected, now)) applyOp(l, op).purchaseOrders[op.args['id']]!,
+    ];

@@ -16,6 +16,9 @@ import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import 'fx.dart';
 import '../state/providers.dart';
+import '../cloud/cloud.dart';
+import '../data/ops.dart';
+import '../state/storage.dart';
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -41,6 +44,17 @@ Decimal? parseDecimal(String raw) {
 }
 
 String errorText(AppLocalizations l, Object e) {
+  if (e is CloudException) {
+    return switch (e.code) {
+      'network' => l.errNetwork,
+      'bad_code' => l.errBadCode,
+      'forbidden' => l.errForbidden,
+      'already_member' => l.errAlreadyMember,
+      'rate_limited' => l.errTooMany,
+      'bad_email' => l.errBadEmail,
+      _ => l.errGeneric,
+    };
+  }
   if (e is! PostingException) return l.errGeneric;
   return switch (e.code) {
     'name_required' => l.errNameRequired,
@@ -56,6 +70,7 @@ String errorText(AppLocalizations l, Object e) {
     'reason_required' => l.errReasonRequired,
     'account_required' => l.errAccountRequired,
     'supplier_required' => l.errSupplierRequired,
+    'forbidden' => l.errForbidden,
     _ => l.errGeneric,
   };
 }
@@ -74,13 +89,18 @@ void showMessage(BuildContext context, String message, {bool error = false}) {
     ));
 }
 
-/// Runs a posting action and reports success/failure. Returns true on success.
-bool runPosting(BuildContext context, WidgetRef ref, void Function(Ledger l) action, {String? success}) {
+/// Submits a user action (see [Op]) and reports success or the reason it
+/// was refused. Returns true on success.
+bool submitOp(BuildContext context, WidgetRef ref, Op op, {String? success}) =>
+    submitOps(context, ref, [op], success: success);
+
+bool submitOps(BuildContext context, WidgetRef ref, List<Op> ops, {String? success}) {
   try {
-    ref.read(ledgerProvider.notifier).run(action);
+    ref.read(ledgerProvider.notifier).submitAll(ops);
     if (success != null) showSuccess(context, success);
     return true;
   } catch (e) {
+    ref.read(storageProvider).logError('submit ${ops.map((o) => o.kind).join(',')}: $e');
     showMessage(context, errorText(context.l10n, e), error: true);
     return false;
   }

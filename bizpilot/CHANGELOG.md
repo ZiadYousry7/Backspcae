@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.0] 2026-11-28: Cloud sync, sign-in, real team
+### Added
+- **Sign in with an emailed 6-digit code** (no passwords). Welcome screen and More → Cloud sync.
+- **Cloud sync** (ADR-014): every change is an operation that shows instantly, works offline, queues, and syncs every 30 s, on app resume and right after each change. All phones end with identical books and one gapless invoice series. Status everywhere: Synced / Syncing / N waiting / Offline; invoices waiting to sync are marked.
+- **Conflicts handled**: if two phones sell the last stock offline, the later sale is refused on every phone and its user sees why (Cloud sync screen).
+- **Move this phone's business to the cloud** in one tap, or create a new cloud business; open it on any phone.
+- **Real team**: invite by email with a role; they join when they sign in. The server enforces each role per action (e.g. a salesperson can sell but cannot change settings, adjust stock or approve purchases); the app refuses early with a clear message.
+- **Delete my account** (required by Google Play / App Store): removes the sign-in and every owned business with all its data.
+- Database: `ledger_ops` append-only log, `push_ops` (ordered, idempotent, permission per op), invitations, `delete_my_account`; one-file `supabase/setup.sql`; owner guide `docs/CLOUD-SETUP.md`.
+- Tests: 12 sync-engine tests (offline on two phones, last-carton conflict, lost reply, role refusal, restart), a full in-app cloud flow (sign in, wrong code, create, sync, invite, second phone, refused action), app/server permission parity, 7 database test groups.
+### Fixed
+- Dialogs (restore, delete all, create business) disposed their text field while closing, which could throw.
+- Inventory staff can now do stock counts and maintain products, as the role description says.
+### Changed
+- Privacy policy covers cloud storage, team access and account deletion.
+- Version 0.7.0 (build 7). Without cloud settings in the build, the app runs exactly as 0.6 (local mode).
+
 ## [0.6.0] 2026-11-27: Ready-for-store details
 ### Added
 - **Saved on the device**: everything is kept between launches (phone storage; browser storage on web). Settings and language too.

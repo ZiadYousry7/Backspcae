@@ -91,11 +91,13 @@ class Ledger {
     int moq = 0,
     int? shelfLifeDays,
     DateTime? date,
+    String? id,
   }) {
     if (name.trim().isEmpty) throw PostingException('name_required');
     if (price < Decimal.zero || cost < Decimal.zero) throw PostingException('invalid_amount');
+    _unique(products, id);
     final p = Product(
-      id: newId('p'),
+      id: id ?? newId('p'),
       name: name.trim(),
       sku: sku.trim(),
       category: category.trim(),
@@ -115,17 +117,19 @@ class Ledger {
     return p;
   }
 
-  Customer addCustomer(String name, {String phone = '', int termsDays = 14}) {
+  Customer addCustomer(String name, {String phone = '', int termsDays = 14, String? id}) {
     if (name.trim().isEmpty) throw PostingException('name_required');
-    final c = Customer(id: newId('c'), name: name.trim(), phone: phone, termsDays: termsDays);
+    _unique(customers, id);
+    final c = Customer(id: id ?? newId('c'), name: name.trim(), phone: phone, termsDays: termsDays);
     customers[c.id] = c;
     return c;
   }
 
-  Supplier addSupplier(String name, {String phone = '', int leadTimeDays = 3, int termsDays = 30}) {
+  Supplier addSupplier(String name, {String phone = '', int leadTimeDays = 3, int termsDays = 30, String? id}) {
     if (name.trim().isEmpty) throw PostingException('name_required');
+    _unique(suppliers, id);
     final s = Supplier(
-        id: newId('s'), name: name.trim(), phone: phone, leadTimeDays: leadTimeDays, termsDays: termsDays);
+        id: id ?? newId('s'), name: name.trim(), phone: phone, leadTimeDays: leadTimeDays, termsDays: termsDays);
     suppliers[s.id] = s;
     return s;
   }
@@ -142,11 +146,15 @@ class Ledger {
 
   // ------------------------------------------------------------------- sales
 
-  SalesInvoice createDraftInvoice({String? customerId, DateTime? date, List<InvoiceLine>? lines, Decimal? invoiceDiscount}) {
+  SalesInvoice createDraftInvoice(
+      {String? customerId, DateTime? date, List<InvoiceLine>? lines, Decimal? invoiceDiscount, String? id}) {
+    if (customerId != null && !customers.containsKey(customerId)) throw PostingException('not_found');
+    if (lines != null && lines.any((l) => !products.containsKey(l.productId))) throw PostingException('not_found');
+    _unique(invoices, id);
     final d = dateOnly(date ?? DateTime.now());
     final terms = customerId == null ? 0 : (customers[customerId]?.termsDays ?? 0);
     final inv = SalesInvoice(
-      id: newId('i'),
+      id: id ?? newId('i'),
       date: d,
       dueDate: d.add(Duration(days: terms)),
       customerId: customerId,
@@ -359,11 +367,14 @@ class Ledger {
     required List<PoLine> lines,
     DateTime? date,
     bool fromAdvisor = false,
+    String? id,
   }) {
     if (!suppliers.containsKey(supplierId)) throw PostingException('supplier_required');
     if (lines.isEmpty || lines.any((l) => l.qty <= Decimal.zero)) throw PostingException('empty_invoice');
+    if (lines.any((l) => !products.containsKey(l.productId))) throw PostingException('not_found');
+    _unique(purchaseOrders, id);
     final po = PurchaseOrder(
-      id: newId('po'),
+      id: id ?? newId('po'),
       number: 'PO-${(++_poSeq).toString().padLeft(5, '0')}',
       supplierId: supplierId,
       date: dateOnly(date ?? DateTime.now()),
@@ -524,6 +535,8 @@ class Ledger {
     final inv = _invoice(invoiceId);
     if (inv.status != InvoiceStatus.draft) throw PostingException('invalid_state');
     if (lines.isEmpty) throw PostingException('empty_invoice');
+    if (customerId != null && !customers.containsKey(customerId)) throw PostingException('not_found');
+    if (lines.any((l) => !products.containsKey(l.productId))) throw PostingException('not_found');
     final d = dateOnly(date);
     final terms = customerId == null ? 0 : (customers[customerId]?.termsDays ?? 0);
     inv
@@ -586,6 +599,12 @@ class Ledger {
   void removeMember(String id) => team.removeWhere((m) => m.id == id);
 
   // ---------------------------------------------------------------- internal
+
+  /// Ids chosen by a device (cloud mode) must never collide with existing rows.
+  void _unique(Map<String, Object> table, String? id) {
+    if (id == null) return;
+    if (id.trim().isEmpty || table.containsKey(id)) throw PostingException('duplicate_id');
+  }
 
   StockMovement _move(Product p, MovementType type, Decimal qty, Decimal unitCost, DateTime date,
       {String? refId, String reason = ''}) {

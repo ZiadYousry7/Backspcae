@@ -6,6 +6,9 @@ import '../../core/app_info.dart';
 import '../../core/theme.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../cloud/cloud.dart';
+import '../../shared/sync_badge.dart';
+import 'account_screen.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
@@ -13,7 +16,8 @@ class MoreScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final ledger = ref.watch(ledgerProvider).ledger!;
+    final st = ref.watch(ledgerProvider);
+    final ledger = st.ledger!;
     Widget tile(IconData i, String t, VoidCallback onTap, {String? sub}) => ListTile(
           leading: IconBadge(i, color: Tokens.teal),
           title: Text(t),
@@ -45,13 +49,17 @@ class MoreScreen extends ConsumerWidget {
                 const Icon(AppIcons.scienceOutlined, size: 15, color: Tokens.gold),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(ledger.business.isDemo ? l.demoBanner : l.localModeNote,
-                      style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 12)),
+                  child: st.cloud != null
+                      ? const Align(alignment: AlignmentDirectional.centerStart, child: SyncBadge(onDark: true))
+                      : Text(ledger.business.isDemo ? l.demoBanner : l.localModeNote,
+                          style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 12)),
                 ),
               ]),
             ]),
           ).enter(0),
         ),
+        tile(AppIcons.cloud, l.cloudSync, () => context.push('/account'),
+            sub: ref.watch(cloudProvider)?.email ?? (ref.watch(cloudProvider) == null ? null : l.signIn)),
         tile(AppIcons.autoAwesome, l.aiPartner, () => context.push('/advisor')),
         tile(AppIcons.localShippingOutlined, l.suppliers, () => context.push('/suppliers')),
         tile(AppIcons.clipboardCheck, l.stockCount, () => context.push('/stock-count')),
@@ -80,6 +88,7 @@ class MoreScreen extends ConsumerWidget {
           leading: const IconBadge(AppIcons.logout, color: Tokens.danger),
           title: Text(l.signOut, style: const TextStyle(color: Tokens.danger)),
           onTap: () async {
+            if (st.cloud != null) return signOutFlow(context, ref);
             if (!await confirmDialog(context, title: l.signOut, message: l.deleteAllHint, action: l.signOut)) return;
             await ref.read(ledgerProvider.notifier).deleteAll();
           },

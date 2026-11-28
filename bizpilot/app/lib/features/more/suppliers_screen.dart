@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 class SuppliersScreen extends ConsumerWidget {
   const SuppliersScreen({super.key});
@@ -77,12 +78,12 @@ class SuppliersScreen extends ConsumerWidget {
     );
     if (ok == true && context.mounted) {
       int asInt(TextEditingController c, int d) => parseDecimal(c.text)?.toBigInt().toInt() ?? d;
-      runPosting(
+      submitOp(
         context,
         ref,
-        (lg) => s == null
-            ? lg.addSupplier(name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30))
-            : lg.updateSupplier(s.id, name: name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30)),
+        s == null
+            ? Op.supplierAdd(name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30))
+            : Op.supplierUpdate(s.id, name: name.text, phone: phone.text, leadTimeDays: asInt(lead, 3), termsDays: asInt(terms, 30)),
         success: l.msgSaved,
       );
     }

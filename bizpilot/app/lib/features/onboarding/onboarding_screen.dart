@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../cloud/cloud.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -108,6 +109,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 ),
                 _BottomPanel(
                   setup: _setup,
+                  onSignIn: ref.watch(cloudProvider) == null ? null : () => context.push('/account'),
                   onExplore: () => ref.read(ledgerProvider.notifier).loadDemo(arabic: settings.isArabic),
                   onSetup: () => setState(() => _setup = true),
                   onCancel: () => setState(() => _setup = false),
@@ -210,9 +212,13 @@ class _BottomPanel extends StatelessWidget {
     required this.onCancel,
     required this.onCreate,
     required this.form,
+    this.onSignIn,
   });
   final bool setup;
   final VoidCallback onExplore, onSetup, onCancel, onCreate;
+
+  /// Shown only in builds with cloud sync.
+  final VoidCallback? onSignIn;
   final Widget form;
 
   @override
@@ -255,6 +261,8 @@ class _BottomPanel extends StatelessWidget {
               label: Text(l.setupMyBusiness),
               onPressed: onSetup,
             ),
+            if (onSignIn != null)
+              TextButton.icon(icon: const Icon(AppIcons.signIn), label: Text(l.signIn), onPressed: onSignIn),
           ] else ...[
             form,
             const SizedBox(height: Tokens.space4),

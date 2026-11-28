@@ -6,6 +6,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 /// Records a customer payment against one invoice ([invoiceId]) or a
 /// customer's open invoices oldest-first ([customerId]).
@@ -83,10 +84,10 @@ class _PaymentSheetState extends ConsumerState<_PaymentSheet> {
               showMessage(context, l.errInvalidAmount, error: true);
               return;
             }
-            final ok = runPosting(
+            final ok = submitOp(
               context,
               ref,
-              (lg) => lg.receivePayment(
+              Op.paymentReceive(
                 amount: amount,
                 accountId: _accountId!,
                 method: _method,

@@ -8,6 +8,7 @@ import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import 'payment_sheet.dart';
+import '../../data/ops.dart';
 
 class CustomerDetailScreen extends ConsumerWidget {
   const CustomerDetailScreen({super.key, required this.customerId});
@@ -107,6 +108,6 @@ class CustomerDetailScreen extends ConsumerWidget {
     );
     if (ok != true || !context.mounted) return;
     final days = parseDecimal(terms.text)?.toBigInt().toInt() ?? c.termsDays;
-    runPosting(context, ref, (lg) => lg.updateCustomer(c.id, name: name.text, phone: phone.text, termsDays: days), success: l.msgSaved);
+    submitOp(context, ref, Op.customerUpdate(c.id, name: name.text, phone: phone.text, termsDays: days), success: l.msgSaved);
   }
 }

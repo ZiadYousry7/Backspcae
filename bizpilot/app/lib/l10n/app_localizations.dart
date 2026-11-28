@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @localModeNote.
   ///
   /// In en, this message translates to:
-  /// **'Your data is saved on this device. Cloud sync and sign-in come next.'**
+  /// **'Your data is saved on this device. Sign in (More → Cloud sync) to keep it in the cloud.'**
   String get localModeNote;
 
   /// No description provided for @errNameRequired.
@@ -2156,6 +2156,264 @@ abstract class AppLocalizations {
   /// **'Sales performance'**
   String get salesCard;
 
+  /// No description provided for @cloudSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get cloudSync;
+
+  /// No description provided for @cloudSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep your data safe in the cloud and work on several phones with your team.'**
+  String get cloudSyncHint;
+
+  /// No description provided for @cloudNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync isn\'t switched on in this version yet.'**
+  String get cloudNotConfigured;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}'**
+  String codeSent(String email);
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get codeLabel;
+
+  /// No description provided for @verifyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyCode;
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get changeEmail;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String signedInAs(String email);
+
+  /// No description provided for @signOutCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutCloud;
+
+  /// No description provided for @signOutCloudHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the data from this phone only. It stays safe in the cloud; sign in again to get it back.'**
+  String get signOutCloudHint;
+
+  /// No description provided for @yourBusinesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your businesses'**
+  String get yourBusinesses;
+
+  /// No description provided for @openBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openBusiness;
+
+  /// No description provided for @createCloudBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new business'**
+  String get createCloudBusiness;
+
+  /// No description provided for @uploadThisBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Move this phone\'s business to the cloud'**
+  String get uploadThisBusiness;
+
+  /// No description provided for @uploadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this phone goes to the cloud. Your team can then join it.'**
+  String get uploadHint;
+
+  /// No description provided for @noCloudBusinesses.
+  ///
+  /// In en, this message translates to:
+  /// **'No businesses yet. Create one, or move the one on this phone.'**
+  String get noCloudBusinesses;
+
+  /// No description provided for @syncSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncSynced;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting to sync'**
+  String syncPending(int count);
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · saved on this phone'**
+  String get syncOffline;
+
+  /// No description provided for @syncNeedsUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app to keep syncing'**
+  String get syncNeedsUpdate;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String lastSynced(String time);
+
+  /// No description provided for @waitingToSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get waitingToSync;
+
+  /// No description provided for @notAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} not accepted'**
+  String notAccepted(int count);
+
+  /// No description provided for @notAcceptedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These actions were refused (another phone got there first, or your role doesn\'t allow them). Nothing else was affected.'**
+  String get notAcceptedHint;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @errForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role doesn\'t allow this.'**
+  String get errForbidden;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again.'**
+  String get errNetwork;
+
+  /// No description provided for @errBadCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or expired code.'**
+  String get errBadCode;
+
+  /// No description provided for @errAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in the team.'**
+  String get errAlreadyMember;
+
+  /// No description provided for @errTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a minute and try again.'**
+  String get errTooMany;
+
+  /// No description provided for @errBadEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errBadEmail;
+
+  /// No description provided for @memberActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get memberActive;
+
+  /// No description provided for @invitedCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited · joins when they sign in with this email'**
+  String get invitedCloud;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes your sign-in, every business you own and all of its data, from the cloud and this phone. This can\'t be undone.'**
+  String get deleteAccountHint;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get accountDeleted;
+
+  /// No description provided for @roleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role: {role}'**
+  String roleLabel(String role);
+
+  /// No description provided for @cloudBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get cloudBadge;
+
   /// No description provided for @status.
   ///
   /// In en, this message translates to:
@@ -2351,7 +2609,7 @@ abstract class AppLocalizations {
   /// No description provided for @roleInventoryDesc.
   ///
   /// In en, this message translates to:
-  /// **'Products, receiving, purchase drafts'**
+  /// **'Products, stock counts, receiving, purchase drafts'**
   String get roleInventoryDesc;
 
   /// No description provided for @roleFinanceDesc.
@@ -2549,7 +2807,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'BizPilot keeps your business records (products, sales, customers, suppliers, payments and expenses) to run the app for you.\n\nWhere your data is: today everything is stored only on this device. Nothing is sent to BizPilot or anyone else. When cloud sync is turned on, your data will be stored with our hosting provider so you can use it on several devices; this policy will be updated before that happens.\n\nWhat we do not do: we do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything, and delete all data at any time from More → Data & privacy.\n\nCustomers\' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.'**
+  /// **'BizPilot keeps your business records (products, sales, customers, suppliers, payments, expenses and stock) to run the app for you.\n\nWhere your data is: without signing in, everything stays only on this device. If you sign in to cloud sync, your records and your email address are stored with our hosting provider (Supabase) so you can use them on several devices and with the team members you invite. Data is encrypted in transit.\n\nWho can see it: only you and the people you invite to your business, each limited by the role you give them. We do not sell your data, show ads, or track your location.\n\nYour control: you can export or back up everything at any time. You can delete all data on this device, and if you signed in you can delete your account, which permanently removes your sign-in and every business you own with all of its data (More → Data & privacy).\n\nCustomers\' personal data you enter (names, phone numbers) is your responsibility as the business owner; keep only what you need.\n\nContact: the support email shown in the store listing.'**
   String get privacyBody;
 
   /// No description provided for @termsBody.

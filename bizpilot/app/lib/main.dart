@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'cloud/cloud.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
 import 'l10n/app_localizations.dart';
@@ -24,7 +25,19 @@ Future<void> main() async {
     storage.logError('$error');
     return false;
   };
-  final container = ProviderContainer(overrides: [storageProvider.overrideWithValue(storage)]);
+  // Cloud sync is on only in builds made with SUPABASE_URL / SUPABASE_KEY.
+  CloudService? cloud;
+  if (cloudConfigured) {
+    try {
+      cloud = await SupabaseCloud.init();
+    } catch (e) {
+      storage.logError('cloud init: $e');
+    }
+  }
+  final container = ProviderContainer(overrides: [
+    storageProvider.overrideWithValue(storage),
+    cloudProvider.overrideWithValue(cloud),
+  ]);
   // Shareable demo link: https://<host>/?demo=en or ?demo=ar opens the demo
   // business directly (local data only; nothing is sent anywhere).
   final demo = Uri.base.queryParameters['demo'];
@@ -33,17 +46,45 @@ Future<void> main() async {
     container.read(ledgerProvider.notifier).loadDemo(arabic: demo == 'ar');
   } else {
     container.read(settingsProvider.notifier).restore(storage.loadSettings());
+    final linked = storage.loadCloud();
     final saved = storage.loadLedger();
-    if (saved != null) container.read(ledgerProvider.notifier).restore(saved);
+    if (cloud != null && linked != null && cloud.email != null) {
+      try {
+        container.read(ledgerProvider.notifier).restoreCloud(cloud, linked);
+      } catch (e) {
+        storage.logError('restore cloud: $e');
+      }
+    } else if (saved != null) {
+      container.read(ledgerProvider.notifier).restore(saved);
+    }
   }
   runApp(UncontrolledProviderScope(container: container, child: const BizPilotApp()));
 }
 
-class BizPilotApp extends ConsumerWidget {
+class BizPilotApp extends ConsumerStatefulWidget {
   const BizPilotApp({super.key});
+  @override
+  ConsumerState<BizPilotApp> createState() => _BizPilotAppState();
+}
+
+class _BizPilotAppState extends ConsumerState<BizPilotApp> {
+  late final AppLifecycleListener _lifecycle;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    // Sync as soon as the app comes back to the foreground.
+    _lifecycle = AppLifecycleListener(onResume: () => ref.read(ledgerProvider.notifier).syncNow());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
     final router = ref.watch(routerProvider);
     return MaterialApp.router(

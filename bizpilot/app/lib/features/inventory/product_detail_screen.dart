@@ -8,6 +8,7 @@ import '../../data/models.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import 'inventory_screen.dart';
+import '../../data/ops.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   const ProductDetailScreen({super.key, required this.productId});
@@ -131,7 +132,6 @@ class ProductDetailScreen extends ConsumerWidget {
       showMessage(context, l.errInvalidAmount, error: true);
       return;
     }
-    runPosting(context, ref, (lg) => lg.adjustStock(productId, delta, reason.text, date: ref.read(clockProvider)()),
-        success: l.msgSaved);
+    submitOp(context, ref, Op.stockAdjust(productId, delta, reason.text, date: ref.read(clockProvider)()), success: l.msgSaved);
   }
 }

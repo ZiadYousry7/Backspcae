@@ -70,7 +70,8 @@ void main() {
     await tester.tap(find.byTooltip('Stock count'));
     await tester.pumpAndSettle();
     expect(find.text('Post count'), findsOneWidget);
-    await tester.enterText(find.byType(TextField).at(1), '0');
+    // A count no demo product can have, whatever today's simulated stock is.
+    await tester.enterText(find.byType(TextField).at(1), '99999');
     await tester.pumpAndSettle();
     expect(find.textContaining('Difference: 1'), findsOneWidget);
     await tester.pageBack();
@@ -84,7 +85,7 @@ void main() {
     for (final (tile, expected) in [
       ('Team & roles', 'Invite member'),
       ('Data & privacy', 'Back up data'),
-      ('Report a problem', 'Version 0.6.0'),
+      ('Report a problem', 'Version 0.7.0'),
     ]) {
       await tester.scrollUntilVisible(find.text(tile).first, 200, scrollable: find.byType(Scrollable).last);
       await tester.tap(find.text(tile).first);

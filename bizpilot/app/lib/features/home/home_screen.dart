@@ -14,6 +14,7 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import '../shell/command_palette.dart';
+import '../../shared/sync_badge.dart';
 
 String _rangeLabel(AppLocalizations l, RangePreset p) => switch (p) {
       RangePreset.today => l.rangeToday,
@@ -116,8 +117,10 @@ class HomeScreen extends ConsumerWidget {
         color: Tokens.blue,
         onRefresh: () async {
           HapticFeedback.mediumImpact();
-          ref.read(ledgerProvider.notifier).run((_) {});
-          await Future<void>.delayed(const Duration(milliseconds: 400));
+          await Future.wait([
+            ref.read(ledgerProvider.notifier).syncNow(),
+            Future<void>.delayed(const Duration(milliseconds: 400)),
+          ]);
         },
         child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(), slivers: [
           SliverSafeArea(
@@ -147,7 +150,10 @@ class HomeScreen extends ConsumerWidget {
                 ).enter(1),
                 const SizedBox(height: Tokens.space4),
                 _HeroCard(k: k, preset: preset).enter(2, dy: 0.1),
-                if (ledger.business.isDemo) ...[
+                if (ref.watch(ledgerProvider).cloud != null) ...[
+                  const SizedBox(height: Tokens.space2),
+                  const Center(child: SyncBadge()),
+                ] else if (ledger.business.isDemo) ...[
                   const SizedBox(height: Tokens.space2),
                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     const Icon(AppIcons.scienceOutlined, size: 13, color: Tokens.faint),

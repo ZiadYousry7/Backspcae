@@ -10,6 +10,7 @@ import '../../state/providers.dart';
 import '../../state/storage.dart';
 import 'invoice_share.dart';
 import 'payment_sheet.dart';
+import '../../data/ops.dart';
 
 class InvoiceDetailScreen extends ConsumerWidget {
   const InvoiceDetailScreen({super.key, required this.invoiceId});
@@ -50,6 +51,10 @@ class InvoiceDetailScreen extends ConsumerWidget {
               ]),
               const SizedBox(height: 4),
               Text('${f.date(inv.date)} · ${l.dueDate(f.date(inv.dueDate))}'),
+              if (ref.watch(ledgerProvider).cloud?.pendingTargets.contains(inv.id) ?? false) ...[
+                const SizedBox(height: 6),
+                StatusChip(label: l.waitingToSync, tone: Tone.info, icon: AppIcons.cloudArrowUp),
+              ],
               const SizedBox(height: Tokens.space3),
               Text(f.money(totals.total), style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
               if (!isDraft && inv.status != InvoiceStatus.voided)
@@ -125,7 +130,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
             onPressed: () async {
               if (!await confirmDialog(context, title: l.confirmSale, message: l.confirmSaleHint)) return;
               if (!context.mounted) return;
-              runPosting(context, ref, (lg) => lg.confirmInvoice(inv.id), success: l.msgSaved);
+              submitOp(context, ref, Op.saleConfirm(inv.id), success: l.msgSaved);
             },
           ),
           const SizedBox(height: Tokens.space2),
@@ -133,7 +138,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
             icon: const Icon(AppIcons.deleteOutline),
             label: Text(l.discardDraft),
             onPressed: () {
-              if (runPosting(context, ref, (lg) => lg.discardDraft(inv.id))) context.pop();
+              if (submitOp(context, ref, Op.saleDiscard(inv.id))) context.pop();
             },
           ),
         ],
@@ -181,7 +186,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
               onPressed: () async {
                 if (!await confirmDialog(context, title: l.voidInvoice, message: l.voidConfirm)) return;
                 if (!context.mounted) return;
-                runPosting(context, ref, (lg) => lg.voidInvoice(inv.id), success: l.msgSaved);
+                submitOp(context, ref, Op.saleVoid(inv.id), success: l.msgSaved);
               },
             ),
         ],
@@ -273,16 +278,16 @@ class InvoiceDetailScreen extends ConsumerWidget {
       showMessage(context, l.errReasonRequired, error: true);
       return;
     }
-    runPosting(
+    submitOp(
       context,
       ref,
-      (lg) => lg.returnItems(
+      Op.saleReturn(
         invoiceId: inv.id,
         productId: productId,
         qty: q,
         restock: restock,
         reason: reason.text,
-        refundAccountId: lg.accounts.keys.first,
+        refundAccountId: ledger.accounts.keys.first,
         date: ref.read(clockProvider)(),
       ),
       success: l.msgSaved,

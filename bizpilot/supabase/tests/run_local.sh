@@ -27,5 +27,8 @@ for f in "$MIGRATIONS"/*.sql; do
   echo "migrate: $(basename "$f")"
   psql "$DB_URL" -q -v ON_ERROR_STOP=1 -f "$f"
 done
-psql "$DB_URL" -q -o /dev/null -v ON_ERROR_STOP=1 -f "$HERE/rls_and_posting_test.sql"
+for t in rls_and_posting_test.sql sync_test.sql; do
+  psql "$DB_URL" -q -o /dev/null -v ON_ERROR_STOP=1 -f "$HERE/$t"
+done
+"$HERE/../build_setup.sh" --check
 echo "ALL DATABASE TESTS PASSED"

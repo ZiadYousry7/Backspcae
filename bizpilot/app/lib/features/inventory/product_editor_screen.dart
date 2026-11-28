@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
-import '../../data/ledger.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
+import '../../data/ops.dart';
 
 /// Add or edit a product. Opening stock is only offered on creation
 /// (afterwards stock changes only through documents or adjustments).
@@ -128,10 +128,12 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
               showMessage(context, l.errInvalidAmount, error: true);
               return;
             }
-            final ok = runPosting(context, ref, (lg) {
-              if (_isNew) {
-                lg.addProduct(
-                  name: _name.text,
+            final ok = submitOp(
+              context,
+              ref,
+              _isNew
+                  ? Op.productAdd(
+                      name: _name.text,
                   sku: _sku.text,
                   category: _category.text,
                   price: price,
@@ -142,26 +144,24 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
                   supplierId: _supplierId,
                   leadTimeDays: asInt(_lead),
                   moq: asInt(_moq) ?? 0,
-                  shelfLifeDays: asInt(_shelf),
-                  date: ref.read(clockProvider)(),
-                );
-              } else {
-                if (_name.text.trim().isEmpty) throw PostingException('name_required');
-                if (price < Decimal.zero) throw PostingException('invalid_amount');
-                final p = lg.products[widget.productId]!;
-                p
-                  ..name = _name.text.trim()
-                  ..sku = _sku.text.trim()
-                  ..category = _category.text.trim()
-                  ..price = price
-                  ..caseSize = (asInt(_case) ?? 1).clamp(1, 100000)
-                  ..reorderPoint = parseDecimal(_rop.text) ?? Decimal.zero
-                  ..supplierId = _supplierId
-                  ..leadTimeDays = asInt(_lead)
-                  ..moq = asInt(_moq) ?? 0
-                  ..shelfLifeDays = asInt(_shelf);
-              }
-            }, success: l.msgSaved);
+                      shelfLifeDays: asInt(_shelf),
+                      date: ref.read(clockProvider)(),
+                    )
+                  : Op.productUpdate(
+                      widget.productId!,
+                      name: _name.text,
+                      sku: _sku.text,
+                      category: _category.text,
+                      price: price,
+                      caseSize: asInt(_case) ?? 1,
+                      reorderPoint: parseDecimal(_rop.text),
+                      supplierId: _supplierId,
+                      leadTimeDays: asInt(_lead),
+                      moq: asInt(_moq) ?? 0,
+                      shelfLifeDays: asInt(_shelf),
+                    ),
+              success: l.msgSaved,
+            );
             if (ok) context.canPop() ? context.pop() : context.go('/home');
           },
           child: Text(l.save),
