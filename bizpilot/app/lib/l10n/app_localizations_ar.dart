@@ -1255,6 +1255,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cloudBadge => 'سحابة';
 
   @override
+  String get updateRequired => 'مطلوب تحديث';
+
+  @override
+  String get updateRequiredBody =>
+      'النسخة دي مش مدعومة. حدّث التطبيق عشان تكمل شغل؛ بياناتك محفوظة وهتتزامن بعد التحديث.';
+
+  @override
+  String get updateNow => 'حدّث الآن';
+
+  @override
+  String get newVersionAvailable => 'فيه نسخة جديدة متاحة';
+
+  @override
+  String get updateDownloaded =>
+      'التحديث اتنزل · اقفل التطبيق وافتحه تاني عشان يشتغل';
+
+  @override
   String get status => 'الحالة';
 
   @override

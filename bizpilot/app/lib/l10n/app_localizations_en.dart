@@ -1260,6 +1260,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cloudBadge => 'Cloud';
 
   @override
+  String get updateRequired => 'Update required';
+
+  @override
+  String get updateRequiredBody =>
+      'This version is no longer supported. Update to keep working; your data is safe and will sync after the update.';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get newVersionAvailable => 'A new version is available';
+
+  @override
+  String get updateDownloaded =>
+      'Update downloaded · reopen the app to apply it';
+
+  @override
   String get status => 'Status';
 
   @override

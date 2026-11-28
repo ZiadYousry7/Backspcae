@@ -20,3 +20,5 @@ create or replace function auth.email() returns text language sql stable as $$
                          nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email'), '')
 $$;
 create table auth.users (id uuid primary key, email text);
+-- Supabase creates this publication for Realtime.
+create publication supabase_realtime;

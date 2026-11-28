@@ -5,7 +5,7 @@ Cloud sync is built and tested; it needs your own Supabase project (free tier is
 | # | Where | What to do |
 |---|---|---|
 | 1 | supabase.com → New project | Name `bizpilot`. Region: the closest to your customers (for Egypt: **Frankfurt, eu-central-1**). Save the database password in your password manager. |
-| 2 | Dashboard → **SQL Editor** → New query | Open `supabase/setup.sql` from this repository, paste **all** of it, press **Run**. Expect "Success. No rows returned". Run it once, on a new project only. |
+| 2 | GitHub secrets (recommended) | Add the 3 Supabase secrets from `docs/AUTO-UPDATES.md` §1: the database sets itself up and stays updated with every release. *(Manual alternative: Dashboard → SQL Editor → paste all of `supabase/setup.sql` → Run, once, on a new project.)* |
 | 3 | **Authentication → Sign In / Providers → Email** | Email enabled, "Confirm email" on. |
 | 4 | **Authentication → Emails → Templates → Magic link** | Make the email show the code: put `{{ .Token }}` in the body, e.g. `Your BizPilot code: {{ .Token }}`. Do the same in **Confirm signup**. (The app signs in with a 6-digit code, no links.) |
 | 5 | **Authentication → SMTP Settings** | Before real users: connect an email sender (e.g. Resend, SendGrid, Amazon SES). Supabase's built-in sender only allows a few emails per hour, for testing. |

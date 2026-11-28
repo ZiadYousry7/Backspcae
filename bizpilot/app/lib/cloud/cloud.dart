@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../data/models.dart';
 import '../data/ops.dart';
 import '../sync/engine.dart';
+import 'app_update.dart';
 
 /// Cloud settings come from the build (`--dart-define`), never from the code:
 ///   flutter build apk --dart-define=SUPABASE_URL=https://xyz.supabase.co \
@@ -56,6 +57,9 @@ abstract class CloudService {
   Future<void> removeMember(String businessId, String email);
   Future<void> deleteAccount();
   SyncBackend backend(String businessId);
+
+  /// The owner's update rules for this platform (readable before sign-in).
+  Future<AppConfig?> appConfig(String platform);
 }
 
 /// Null when the build has no cloud settings (local mode).
@@ -159,6 +163,17 @@ class SupabaseCloud implements CloudService {
 
   @override
   SyncBackend backend(String businessId) => _SupabaseBackend(_db, businessId, this);
+
+  @override
+  Future<AppConfig?> appConfig(String platform) => _guard(() async {
+        final r = await _db.from('app_config').select().eq('platform', platform).maybeSingle();
+        if (r == null) return null;
+        return AppConfig(
+          minBuild: (r['min_build'] as num).toInt(),
+          latestBuild: (r['latest_build'] as num).toInt(),
+          storeUrl: r['store_url'] as String?,
+        );
+      });
 }
 
 class _SupabaseBackend implements SyncBackend {
@@ -183,6 +198,23 @@ class _SupabaseBackend implements SyncBackend {
         }
         return PushResult(rejected: rejected);
       });
+
+  /// Live sync: Realtime tells this phone the moment another device's op is
+  /// stored (RLS limits it to my businesses). Returns the unsubscribe call.
+  @override
+  void Function() watch(void Function() onChange) {
+    final channel = _db
+        .channel('ops:$_business')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'ledger_ops',
+          filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'business_id', value: _business),
+          callback: (_) => onChange(),
+        )
+        .subscribe();
+    return () => _db.removeChannel(channel);
+  }
 
   @override
   Future<List<RemoteOp>> pull(int afterSeq, {int limit = 500}) => _cloud._guard(() async {

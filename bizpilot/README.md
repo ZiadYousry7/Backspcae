@@ -3,15 +3,15 @@
 > "Your business. One dashboard."
 > A mobile-first business management + commercial intelligence app for small and medium businesses (Android, iOS, web preview). Arabic (RTL) and English.
 
-## Status (2026-11-28, v0.7.0)
+## Status (2026-11-28, v0.8.0)
 
 | Area | State |
 |---|---|
 | Milestone 0: architecture, scope, calc spec, decisions | ✅ Done (`docs/`, `DECISIONS.md`) |
 | **Calculation engine** `packages/bizpilot_calc` | ✅ Margin/markup, discount break-even, invoice totals (3 VAT modes), WAC, reorder engine with computed confidence, aging. 28 unit tests |
-| **Flutter app** `app/`, local/demo mode | ✅ Onboarding, Arabic/English + RTL, dashboard, sales (draft → confirm → pay → return/void), customers, inventory and adjustments, purchasing (draft → approve → receive → pay), finance (accounts, management P&L, aging, expenses), **Purchase Advisor**, **Discount & price check**, settings, team & roles, data & privacy (backup / restore / CSV export / delete all), invoice sharing (WhatsApp, PDF, print), stock count, edit drafts / customers / suppliers. Data saved on the device. 44 ledger/persistence/sync/widget tests |
+| **Flutter app** `app/`, local/demo mode | ✅ Onboarding, Arabic/English + RTL, dashboard, sales (draft → confirm → pay → return/void), customers, inventory and adjustments, purchasing (draft → approve → receive → pay), finance (accounts, management P&L, aging, expenses), **Purchase Advisor**, **Discount & price check**, settings, team & roles, data & privacy (backup / restore / CSV export / delete all), invoice sharing (WhatsApp, PDF, print), stock count, edit drafts / customers / suppliers. Data saved on the device. 50 ledger/persistence/sync/update/widget tests |
 | **Supabase backend** `supabase/` | ✅ Schema, RLS on every table, posting functions (confirm sale, payment, PO create/approve/receive, stock adjust, expense), audit log, append-only ledgers. Isolation and posting tests pass on PostgreSQL 16 |
-| CI | ✅ `.github/workflows/bizpilot.yml`: calc tests, analyze + app tests, DB tests, secret scan |
+| CI / CD | ✅ `.github/workflows/bizpilot.yml`: calc tests, analyze + app tests, DB tests, secret scan; then auto-deploy of the database and over-the-air app updates (`docs/AUTO-UPDATES.md`) |
 | **Cloud sync, sign-in, team** | ✅ Built and tested (offline-first operation log, ADR-014). Turn on with your Supabase project: `docs/CLOUD-SETUP.md` |
 | Server-side returns/void RPCs | ⏳ Milestone 2/3 remainder |
 | Store release | 📋 Checklist `docs/RELEASE.md`, listing `docs/store/STORE-LISTING.md`. Needs your store accounts + signing key |

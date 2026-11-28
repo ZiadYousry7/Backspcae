@@ -2414,6 +2414,36 @@ abstract class AppLocalizations {
   /// **'Cloud'**
   String get cloudBadge;
 
+  /// No description provided for @updateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateRequired;
+
+  /// No description provided for @updateRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update to keep working; your data is safe and will sync after the update.'**
+  String get updateRequiredBody;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// No description provided for @newVersionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get newVersionAvailable;
+
+  /// No description provided for @updateDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Update downloaded · reopen the app to apply it'**
+  String get updateDownloaded;
+
   /// No description provided for @status.
   ///
   /// In en, this message translates to:

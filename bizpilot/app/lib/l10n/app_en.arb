@@ -622,6 +622,11 @@
     }
   },
   "cloudBadge": "Cloud",
+  "updateRequired": "Update required",
+  "updateRequiredBody": "This version is no longer supported. Update to keep working; your data is safe and will sync after the update.",
+  "updateNow": "Update now",
+  "newVersionAvailable": "A new version is available",
+  "updateDownloaded": "Update downloaded · reopen the app to apply it",
   "status": "Status",
   "shareWhatsApp": "WhatsApp",
   "sharePdf": "Share PDF",

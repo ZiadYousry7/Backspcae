@@ -177,3 +177,30 @@ begin
 end $$;
 
 \echo '== all sync assertions passed =='
+
+\echo '-- app update control: readable by anyone, writable by no one from the app'
+set role anon;
+do $$
+begin
+  assert (select count(*) from app_config) = 3, 'anon reads app_config';
+end $$;
+set role authenticated;
+select pg_temp.login('aaaaaaaa-0000-0000-0000-000000000003', 'stranger@else.test');
+do $$
+begin
+  update app_config set min_build = 999;
+  assert (select max(min_build) from app_config) = 0, 'members cannot force updates';
+  begin
+    insert into app_config (platform) values ('web');
+    assert false, 'no inserts from the app';
+  exception when insufficient_privilege or unique_violation then null;
+  end;
+end $$;
+
+\echo '-- live sync: new ops are published to Realtime'
+reset role;
+do $$
+begin
+  assert exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'ledger_ops');
+end $$;
+\echo '== all update/realtime assertions passed =='

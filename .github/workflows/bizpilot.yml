@@ -5,6 +5,17 @@ on:
     paths: ["bizpilot/**", ".github/workflows/bizpilot.yml"]
   pull_request:
     paths: ["bizpilot/**", ".github/workflows/bizpilot.yml"]
+  workflow_dispatch:
+    inputs:
+      already_set_up:
+        description: "Database was set up by pasting setup.sql (mark existing migrations as applied once)"
+        type: boolean
+        default: false
+      app_release:
+        description: "Android: patch (over-the-air) or release (new store build)"
+        type: choice
+        options: [patch, release]
+        default: patch
 
 permissions:
   contents: read
@@ -72,3 +83,104 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ---------------------------------------------------------------- deploys
+  # Run only after every test above passes, on the default branch (or by hand).
+  # Each skips cleanly until its secrets exist (bizpilot/docs/AUTO-UPDATES.md).
+
+  deploy-database:
+    name: Deploy database (Supabase migrations)
+    needs: [calc, app, database]
+    if: (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    concurrency: { group: bizpilot-db-deploy, cancel-in-progress: false }
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ready
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$SUPABASE_DB_PASSWORD" ] && [ -n "$SUPABASE_PROJECT_REF" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Supabase secrets not set: database deploy skipped (see bizpilot/docs/AUTO-UPDATES.md)"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.ok == 'true'
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - if: steps.ready.outputs.ok == 'true'
+        working-directory: bizpilot
+        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - name: Mark migrations already applied by setup.sql (one time)
+        if: steps.ready.outputs.ok == 'true' && github.event.inputs.already_set_up == 'true'
+        working-directory: bizpilot
+        run: supabase migration repair --status applied $(ls supabase/migrations/*.sql | sed -E 's#.*/([0-9]+)_.*#\1#')
+      - name: Apply new migrations
+        if: steps.ready.outputs.ok == 'true'
+        working-directory: bizpilot
+        run: supabase db push
+
+  app-update-android:
+    name: App update (Android, over-the-air patch or store release)
+    needs: [calc, app]
+    if: (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    concurrency: { group: bizpilot-android-update, cancel-in-progress: false }
+    env:
+      SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ready
+        run: |
+          if [ -n "$SHOREBIRD_TOKEN" ] && [ -f bizpilot/app/shorebird.yaml ] && [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Shorebird or signing secrets not set: app update skipped (see bizpilot/docs/AUTO-UPDATES.md)"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.ok == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - if: steps.ready.outputs.ok == 'true'
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
+      - name: Signing key (from secrets, never committed)
+        if: steps.ready.outputs.ok == 'true'
+        working-directory: bizpilot/app/android
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' \
+            "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_PASSWORD" "$ANDROID_KEY_ALIAS" "$RUNNER_TEMP/upload.jks" > key.properties
+      - name: Patch phones over the air, or build a new store release
+        if: steps.ready.outputs.ok == 'true'
+        working-directory: bizpilot/app
+        run: |
+          VERSION="$(sed -n 's/^version: *//p' pubspec.yaml)"
+          DEFINES=(--dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY")
+          if [ "${{ github.event.inputs.app_release }}" = "release" ]; then
+            shorebird release android --flutter-version=3.50.1 -- "${DEFINES[@]}"
+          elif shorebird patch android --release-version="$VERSION" -- "${DEFINES[@]}"; then
+            echo "::notice::Patch for $VERSION published: phones download it on next start."
+          else
+            echo "::warning::No patch possible for $VERSION (new version or native change): building a store release instead."
+            shorebird release android --flutter-version=3.50.1 -- "${DEFINES[@]}"
+          fi
+      - if: steps.ready.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-bundle
+          path: bizpilot/app/build/app/outputs/bundle/release/*.aab
+          if-no-files-found: ignore

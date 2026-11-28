@@ -24,6 +24,10 @@ abstract class SyncBackend {
 
   /// Ops after [afterSeq], oldest first.
   Future<List<RemoteOp>> pull(int afterSeq, {int limit = 500});
+
+  /// Calls [onChange] whenever another device adds ops (live sync).
+  /// Returns a function that stops listening.
+  void Function() watch(void Function() onChange);
 }
 
 /// An op of this device that was not accepted (by the server or on replay).

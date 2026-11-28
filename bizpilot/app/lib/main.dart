@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'cloud/app_update.dart';
 import 'cloud/cloud.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
 import 'l10n/app_localizations.dart';
+import 'shared/update_gate.dart';
 import 'state/providers.dart';
 import 'state/storage.dart';
 
@@ -73,8 +75,12 @@ class _BizPilotAppState extends ConsumerState<BizPilotApp> {
   @override
   void initState() {
     super.initState();
-    // Sync as soon as the app comes back to the foreground.
-    _lifecycle = AppLifecycleListener(onResume: () => ref.read(ledgerProvider.notifier).syncNow());
+    // Back in the foreground: sync now and look for app updates.
+    _lifecycle = AppLifecycleListener(onResume: () {
+      ref.read(ledgerProvider.notifier).syncNow();
+      ref.read(appUpdateProvider.notifier).check();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(appUpdateProvider.notifier).check());
   }
 
   @override
@@ -101,6 +107,7 @@ class _BizPilotAppState extends ConsumerState<BizPilotApp> {
         ...GlobalMaterialLocalizations.delegates,
       ],
       routerConfig: router,
+      builder: (context, child) => UpdateGate(child: child ?? const SizedBox.shrink()),
     );
   }
 }

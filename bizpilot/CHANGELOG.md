@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0] 2026-11-28: Everything updates itself
+### Added
+- **Live sync**: a sale, payment or count on one phone appears on the business's other phones in about a second (Supabase Realtime; the 30-second check stays as a safety net).
+- **App updates itself**: over-the-air code updates (Shorebird). Every merge to `main` patches installed phones; a downloaded update shows "reopen the app to apply it". Native changes or a version bump automatically produce a new store build instead.
+- **Owner-controlled updates**: `app_config` in the cloud. `min_build` blocks older phones with an "Update required" screen (data stays safe); `latest_build` shows "A new version is available".
+- **Database updates itself**: CI applies new migrations to the live Supabase project after all tests pass; the first run can set up a fresh project (no SQL pasting).
+- Owner guide `docs/AUTO-UPDATES.md`; ADR-016.
+- Tests: live sync between two phones (proved to fail without live notifications), forced-update screen, update notices, version/build consistency; database: `app_config` read-only from the app, Realtime publication.
+### Changed
+- Version 0.8.0 (build 8). Builds without cloud or code-push settings behave as before.
+
 ## [0.7.0] 2026-11-28: Cloud sync, sign-in, real team
 ### Added
 - **Sign in with an emailed 6-digit code** (no passwords). Welcome screen and More → Cloud sync.

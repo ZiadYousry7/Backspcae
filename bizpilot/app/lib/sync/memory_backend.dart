@@ -8,6 +8,12 @@ import 'engine.dart';
 class MemoryServer {
   final List<RemoteOp> log = [];
   bool online = true;
+  final List<void Function()> _listeners = [];
+
+  void Function() watch(void Function() onChange) {
+    _listeners.add(onChange);
+    return () => _listeners.remove(onChange);
+  }
 
   /// Simulates "push reached the server but the reply was lost".
   bool dropNextPushReply = false;
@@ -25,6 +31,11 @@ class MemoryServer {
       } else {
         // Stored as JSON, like the real server.
         log.add(RemoteOp(log.length + 1, Op.fromJson(o.toJson())));
+      }
+    }
+    if (ops.isNotEmpty) {
+      for (final l in List.of(_listeners)) {
+        l();
       }
     }
     if (dropNextPushReply) {
@@ -50,4 +61,7 @@ class MemoryBackend implements SyncBackend {
 
   @override
   Future<List<RemoteOp>> pull(int afterSeq, {int limit = 500}) async => server.pull(afterSeq, limit);
+
+  @override
+  void Function() watch(void Function() onChange) => server.watch(onChange);
 }

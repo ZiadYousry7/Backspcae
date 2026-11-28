@@ -85,7 +85,7 @@ void main() {
     for (final (tile, expected) in [
       ('Team & roles', 'Invite member'),
       ('Data & privacy', 'Back up data'),
-      ('Report a problem', 'Version 0.7.0'),
+      ('Report a problem', 'Version 0.8.0'),
     ]) {
       await tester.scrollUntilVisible(find.text(tile).first, 200, scrollable: find.byType(Scrollable).last);
       await tester.tap(find.text(tile).first);

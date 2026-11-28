@@ -15,6 +15,7 @@ import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import '../shell/command_palette.dart';
 import '../../shared/sync_badge.dart';
+import '../../shared/update_gate.dart';
 
 String _rangeLabel(AppLocalizations l, RangePreset p) => switch (p) {
       RangePreset.today => l.rangeToday,
@@ -162,6 +163,7 @@ class HomeScreen extends ConsumerWidget {
                   ]),
                 ],
                 const SizedBox(height: Tokens.space4),
+                const UpdateBanner(),
                 _QuickRow(goBranch: goBranch).enter(3),
                 const SizedBox(height: Tokens.space4),
                 _InsightCard(count: advice.length, value: f.money(adviceValue, compact: true)).enter(4),

@@ -90,6 +90,7 @@ class LedgerNotifier extends Notifier<LedgerState> {
   TeamRole _role = TeamRole.owner;
   Timer? _timer;
   Timer? _soon;
+  void Function()? _unwatch;
 
   @override
   LedgerState build() {
@@ -226,16 +227,29 @@ class LedgerNotifier extends Notifier<LedgerState> {
     await ref.read(storageProvider).saveCloud({'businessId': _businessId, 'role': _role.name, 'engine': e.toJson()});
   }
 
+  /// Live updates from the server, plus a 30-second safety net (e.g. if the
+  /// live connection drops).
   void _startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 30), (_) => syncNow());
+    _unwatch?.call();
+    try {
+      _unwatch = _engine?.backend.watch(() {
+        _soon?.cancel();
+        _soon = Timer(const Duration(milliseconds: 250), syncNow);
+      });
+    } catch (e) {
+      ref.read(storageProvider).logError('live sync: $e');
+    }
   }
 
   void _stopTimers() {
     _timer?.cancel();
     _soon?.cancel();
+    _unwatch?.call();
     _timer = null;
     _soon = null;
+    _unwatch = null;
   }
 
   void _setLocal(Ledger? l) {

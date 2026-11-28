@@ -1,3 +1,4 @@
+import 'package:bizpilot/cloud/app_update.dart';
 import 'package:bizpilot/cloud/cloud.dart';
 import 'package:bizpilot/data/models.dart';
 import 'package:bizpilot/data/ops.dart';
@@ -10,6 +11,7 @@ class FakeCloudWorld {
   final Map<String, Map<String, TeamRole>> members = {}; // business -> email -> role
   final Map<String, Map<String, TeamRole>> invites = {};
   final Map<String, MemoryServer> logs = {};
+  AppConfig? config;
 }
 
 /// One phone's view of the cloud. Code "123456" always works.
@@ -89,4 +91,7 @@ class FakeCloud implements CloudService {
 
   @override
   SyncBackend backend(String businessId) => MemoryBackend(world.logs[businessId]!, role: _roleIn(businessId)!);
+
+  @override
+  Future<AppConfig?> appConfig(String platform) async => world.config;
 }

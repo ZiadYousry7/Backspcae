@@ -33,7 +33,7 @@ Bundle id: `app.bizpilot.bizpilot` (permanent once published, same as the Androi
 
 ## Every release
 
-1. Bump `version:` in `app/pubspec.yaml` (`name+build`, build number must always increase) and `appVersion` in `app/lib/core/app_info.dart`.
+1. Only for a new **store** version: bump `version:` in `app/pubspec.yaml` and `appVersion` / `appBuild` in `app/lib/core/app_info.dart` (a test checks they match). Fixes without a version bump reach phones as over-the-air patches (`docs/AUTO-UPDATES.md`). After the store version is live, raise `latest_build` (and `min_build` if older phones must stop) in Supabase `app_config`.
 2. `CHANGELOG.md` entry.
 3. Green CI: calc tests, `flutter analyze`, `flutter test`, database tests, secret scan.
 4. Manual pass on a real Android phone and iPhone, in Arabic and English: onboarding, sale → confirm → WhatsApp / PDF → payment, return, stock count, purchase order receive, backup → delete all → restore; with cloud: sign in, two phones, offline sale, invite a salesperson, delete a test account.
