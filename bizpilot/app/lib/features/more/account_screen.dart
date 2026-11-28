@@ -39,13 +39,20 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     super.initState();
     if (_cloud?.email != null && ref.read(ledgerProvider).cloud == null) _businesses = _cloud!.myBusinesses();
     // Signed in by tapping the email link (or by the code): show businesses.
-    _auth = _cloud?.signedIn.listen((_) {
-      if (!mounted) return;
-      setState(() {
-        _codeSent = false;
-        _businesses = _cloud!.myBusinesses();
-      });
-    });
+    _auth = _cloud?.signedIn.listen(
+      (_) {
+        if (!mounted) return;
+        setState(() {
+          _codeSent = false;
+          _businesses = _cloud!.myBusinesses();
+        });
+      },
+      // An expired or already-used email link.
+      onError: (Object e) {
+        ref.read(storageProvider).logError('sign-in link: $e');
+        if (mounted) showMessage(context, context.l10n.errBadCode, error: true);
+      },
+    );
   }
 
   @override

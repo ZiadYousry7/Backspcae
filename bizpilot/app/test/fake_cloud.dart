@@ -27,6 +27,9 @@ class FakeCloud implements CloudService {
   @override
   Stream<String> get signedIn => _signedIn.stream;
 
+  /// The user taps an expired or already-used sign-in link.
+  void openExpiredLink() => _signedIn.addError(CloudException('bad_code'));
+
   /// The user taps the link in the sign-in email on this phone.
   void openEmailLink() {
     _email = _pending;

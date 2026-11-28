@@ -113,4 +113,16 @@ void main() {
     expect(find.text('Create a new business'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('an expired sign-in link says so and keeps the user on the sign-in screen', (tester) async {
+    final cloud = FakeCloud(FakeCloudWorld());
+    await boot(tester, cloud);
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    cloud.openExpiredLink();
+    await tester.pumpAndSettle();
+    expect(find.text('Wrong or expired code.'), findsOneWidget);
+    expect(find.text('Send code'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

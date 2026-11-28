@@ -86,11 +86,14 @@ class _BizPilotAppState extends ConsumerState<BizPilotApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(appUpdateProvider.notifier).check());
     // Tapping the sign-in link in the email opens the app signed in: take
     // the user straight to choosing their business.
-    _signIns = ref.read(cloudProvider)?.signedIn.listen((_) {
-      if (ref.read(ledgerProvider).cloud != null) return;
-      final router = ref.read(routerProvider);
-      if (router.routerDelegate.currentConfiguration.uri.path != '/account') router.push('/account');
-    });
+    _signIns = ref.read(cloudProvider)?.signedIn.listen(
+      (_) {
+        if (ref.read(ledgerProvider).cloud != null) return;
+        final router = ref.read(routerProvider);
+        if (router.routerDelegate.currentConfiguration.uri.path != '/account') router.push('/account');
+      },
+      onError: (Object e) => ref.read(storageProvider).logError('sign-in link: $e'),
+    );
   }
 
   @override
