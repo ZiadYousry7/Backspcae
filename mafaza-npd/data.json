@@ -22,6 +22,8 @@
   "passAvg": 4,
   "passMin": 3,
   "minTasters": 5,
+  "evCont": 4,
+  "evMod": 2,
   "elements": [
    {
     "k": "st",
@@ -157,6 +159,33 @@
    "name": "[اختبار] منتج باستيكر + كرتونة",
    "cat": "ألبان",
    "owner": "زياد",
+   "brief": {
+    "goal": null,
+    "target": null,
+    "channel": null,
+    "competitor": null,
+    "compPrice": null,
+    "desc": null,
+    "size": null,
+    "pack": null,
+    "shelf": null,
+    "usp": null
+   },
+   "f02": {
+    "cust": null,
+    "custCode": null,
+    "requester": null,
+    "reqDate": null,
+    "spec": null,
+    "qty": null,
+    "due": null
+   },
+   "eco": {
+    "consPrice": null,
+    "tradePrice": null,
+    "maxCost": null,
+    "fcQty": null
+   },
    "briefAct": "2027-01-15",
    "appr": {
     "sales": [
@@ -176,42 +205,103 @@
      "2027-01-17"
     ]
    },
-   "stage": "Approved",
-   "trialAppr": "2027-03-20",
-   "designAct": "2027-02-14",
-   "designMgmt": "2027-02-14",
-   "els": {
-    "st": [
-     "نعم",
-     "جديد"
-    ],
-    "bd": [
-     "لا",
-     null
-    ],
-    "cp": [
-     "لا",
-     null
-    ],
-    "ct": [
-     "نعم",
-     "جديد"
-    ],
-    "vc": [
-     "لا",
-     null
-    ],
-    "jr": [
-     "لا",
-     null
-    ],
-    "ot": [
-     "لا",
-     null
-    ]
+   "hashem": [
+    "نعم",
+    "2027-01-15"
+   ],
+   "th": {
+    "repeat": null,
+    "reach": null,
+    "vel": null,
+    "margin": null,
+    "returns": null
    },
-   "launchAct": null,
-   "tasting": []
+   "notes": "صف اختبار قبول — امسحه قبل التشغيل الفعلي",
+   "rnd": {
+    "stage": "Approved",
+    "dates": {
+     "research": null,
+     "proto": null,
+     "test": null,
+     "trial": null
+    },
+    "trialAppr": "2027-03-20",
+    "init": [
+     null,
+     null,
+     null
+    ],
+    "fin": [
+     null,
+     null,
+     null
+    ],
+    "cost": null,
+    "checklist": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "notes": null
+   },
+   "tasting": [],
+   "design": {
+    "act": "2027-02-14",
+    "mgmt": "2027-02-14",
+    "els": {
+     "st": [
+      "نعم",
+      "جديد"
+     ],
+     "bd": [
+      "لا",
+      null
+     ],
+     "cp": [
+      "لا",
+      null
+     ],
+     "ct": [
+      "نعم",
+      "جديد"
+     ],
+     "vc": [
+      "لا",
+      null
+     ],
+     "jr": [
+      "لا",
+      null
+     ],
+     "ot": [
+      "لا",
+      null
+     ]
+    },
+    "notes": null
+   },
+   "launch": {
+    "act": null,
+    "notes": null
+   },
+   "eval": {
+    "first": null,
+    "repeat": null,
+    "reach": null,
+    "sales3": null,
+    "catavg": null,
+    "margin": null,
+    "returns": null,
+    "decision": null,
+    "notes": null
+   }
   },
   {
    "code": "TEST-27Q1-02",
@@ -223,6 +313,33 @@
    "name": "[اختبار] منتج بكوبايات + كرتونة",
    "cat": "ألبان",
    "owner": "زياد",
+   "brief": {
+    "goal": null,
+    "target": null,
+    "channel": null,
+    "competitor": null,
+    "compPrice": null,
+    "desc": null,
+    "size": null,
+    "pack": null,
+    "shelf": null,
+    "usp": null
+   },
+   "f02": {
+    "cust": null,
+    "custCode": null,
+    "requester": null,
+    "reqDate": null,
+    "spec": null,
+    "qty": null,
+    "due": null
+   },
+   "eco": {
+    "consPrice": null,
+    "tradePrice": null,
+    "maxCost": null,
+    "fcQty": null
+   },
    "briefAct": "2027-01-15",
    "appr": {
     "sales": [
@@ -242,42 +359,105 @@
      "2027-01-17"
     ]
    },
-   "stage": "Approved",
-   "trialAppr": "2027-03-20",
-   "designAct": "2027-02-14",
-   "designMgmt": "2027-02-14",
-   "els": {
-    "st": [
-     "لا",
-     null
-    ],
-    "bd": [
-     "لا",
-     null
-    ],
-    "cp": [
-     "نعم",
-     "جديد"
-    ],
-    "ct": [
-     "نعم",
-     "جديد"
-    ],
-    "vc": [
-     "لا",
-     null
-    ],
-    "jr": [
-     "لا",
-     null
-    ],
-    "ot": [
-     "لا",
-     null
-    ]
+   "hashem": [
+    "نعم",
+    "2027-01-15"
+   ],
+   "th": {
+    "repeat": null,
+    "reach": null,
+    "vel": null,
+    "margin": null,
+    "returns": null
    },
-   "launchAct": null,
-   "tasting": []
+   "notes": "صف اختبار قبول — امسحه قبل التشغيل الفعلي",
+   "rnd": {
+    "stage": "Approved",
+    "dates": {
+     "research": null,
+     "proto": null,
+     "test": null,
+     "trial": null
+    },
+    "trialAppr": "2027-03-20",
+    "init": [
+     null,
+     null,
+     null
+    ],
+    "fin": [
+     null,
+     null,
+     null
+    ],
+    "cost": null,
+    "checklist": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "notes": null
+   },
+   "tasting": [],
+   "design": {
+    "act": "2027-02-14",
+    "mgmt": "2027-02-14",
+    "els": {
+     "st": [
+      "لا",
+      null
+     ],
+     "bd": [
+      "لا",
+      null
+     ],
+     "cp": [
+      "نعم",
+      "جديد"
+     ],
+     "ct": [
+      "نعم",
+      "جديد"
+     ],
+     "vc": [
+      "لا",
+      null
+     ],
+     "jr": [
+      "لا",
+      null
+     ],
+     "ot": [
+      "لا",
+      null
+     ]
+    },
+    "notes": null
+   },
+   "launch": {
+    "act": null,
+    "notes": null
+   },
+   "eval": {
+    "first": null,
+    "repeat": null,
+    "reach": null,
+    "sales3": null,
+    "catavg": null,
+    "margin": null,
+    "returns": null,
+    "decision": null,
+    "notes": null
+   }
   }
- ]
+ ],
+ "research": [],
+ "weekly": []
 }
