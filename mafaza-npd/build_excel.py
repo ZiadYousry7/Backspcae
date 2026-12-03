@@ -16,7 +16,7 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.workbook.defined_name import DefinedName
 
 OUT = "مفازا_المنتجات_الجديدة_تفصيلي.xlsx"
-PASSWORD = "mafaza2027"
+PASSWORD = None  # الحماية من غير باسورد: Review > Unprotect Sheet
 FIRST, LAST = 5, 104          # 100 منتج
 
 # ---------------------------------------------------------------- styles
@@ -292,7 +292,8 @@ def style(cell, kind, fmt=None, bold=False):
     cell.number_format = FMT.get(fmt, "General")
     cell.protection = Protection(locked=(kind != "in"))
 def protect(ws):
-    ws.protection.sheet = True; ws.protection.password = PASSWORD
+    ws.protection.sheet = True
+    if PASSWORD: ws.protection.password = PASSWORD
     ws.protection.formatColumns = False; ws.protection.formatRows = False; ws.protection.autoFilter = False; ws.protection.sort = False
 def title(ws, text, sub, span=14):
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=span)
