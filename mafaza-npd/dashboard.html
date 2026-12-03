@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابعة المنتجات الجديدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لوحة تشغيل لمجلس الإدارة — الخلاصة أولاً، أرقام صريحة، بدون زخرفة.
+   IDEA: لوحة مواعيد المصنع: كل منتج سطر على خط الزمن، وخط أحمر عند آخر الربع.
+   PICTURE: Gantt من البريف لحد النزول، مسارين لكل منتج (R&D والتغليف) وماسة النزول.
+   COLOUR and TYPE: أبيض وحبر #101418، شريحة صفرا #ffd84a ورا الرقم الأهم بس، أحمر/أصفر/أخضر للحالات. IBM Plex Sans Arabic.
+   LAYOUT: عنوان = الخلاصة، 4 أرقام، الـ Gantt، التنبيهات، الجدول، ولصق البيانات في الآخر. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c33);--card:light-dark(#f6f7f8,#171c22);--y:#ffd84a;--red:light-dark(#c62828,#ff6b6b);--redbg:light-dark(#fde8e8,#3a1a1a);--amb:light-dark(#9a6a00,#ffcc4d);--ambbg:light-dark(#fff4d1,#3a3010);--grn:light-dark(#1b7f3b,#5fd38a);--grnbg:light-dark(#e3f5e9,#12301e);--rnd:light-dark(#3d5a80,#8fb3e0);--pk:light-dark(#7a5c2e,#d9b47a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,2.6vw,36px) max(5vw,16px);max-width:1340px;margin:auto}
+h1{font-size:clamp(26px,3.6vw,42px);line-height:1.1;margin:0 0 6px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 0}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+select,textarea,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px}
+select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border:0;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(28px,4vw,44px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi.hot b{background:var(--y);color:#101418;display:inline-block;padding:0 10px;border-radius:6px}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.kpi.bad b{color:var(--red)}.kpi.bad.hot b{color:#101418}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{overflow-x:auto}
+.gantt{min-width:760px;position:relative;padding-top:26px}
+.g-axis{position:relative;height:26px;border-bottom:1px solid var(--line);margin-inline-start:210px;font-size:13px;color:var(--mute)}
+.g-axis i{position:absolute;top:2px;font-style:normal;white-space:nowrap;transform:translateX(50%)}
+.g-row{display:flex;border-bottom:1px solid var(--line);min-height:58px}
+.g-name{width:210px;flex:none;padding:6px 0 6px 10px;font-size:14px;line-height:1.3}
+.g-name small{display:block;color:var(--mute);font-size:13px}
+.g-track{position:relative;flex:1}
+.lane{position:absolute;height:12px;border-radius:3px}
+.lane.r{top:12px;background:var(--rnd)}.lane.p{top:32px;background:var(--pk)}
+.lane.wait{background:transparent;border:2px dashed var(--rnd)}
+.lane.b{opacity:.5}
+.dia{position:absolute;top:20px;width:16px;height:16px;transform:translateX(50%) rotate(45deg);background:var(--ink);border:2px solid var(--bg)}
+.dia.next{background:var(--amb)}
+.vl{position:absolute;top:0;bottom:0;width:0;border-inline-start:2px dashed var(--red);pointer-events:none}
+.vl.today{border-color:var(--mute);border-style:solid;border-width:0 0 0 1px}
+.vl em{position:absolute;top:-24px;font-size:12px;font-style:normal;color:var(--red);white-space:nowrap;transform:translateX(50%);background:var(--bg);padding:0 4px}
+.vl.today em{color:var(--mute);top:auto;bottom:-20px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.alerts{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.alerts li{padding:10px 14px;border-radius:8px;border-inline-start:5px solid}
+.alerts .r{background:var(--redbg);border-color:var(--red)}.alerts .a{background:var(--ambbg);border-color:var(--amb)}
+.alerts .g{background:var(--grnbg);border-color:var(--grn)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.a{background:var(--ambbg);color:var(--amb)}.pill.g{background:var(--grnbg);color:var(--grn)}
+.test{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-inline-start:4px}
+details{margin-top:8px;background:var(--card);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea{width:100%;min-height:160px;font-family:ui-monospace,monospace;font-size:13px;direction:ltr}
+.msg{font-size:14px;color:var(--mute)}
+.empty{padding:20px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.lane,.dia{transition:inset-inline-start .3s,width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <h1 id="title">متابعة المنتجات الجديدة</h1>
+  <p class="sub" id="asof">مفازا للأغذية — R&D والمبيعات والتسويق</p>
+  <div class="bar">
+    <label>الربع<select id="fq"></select></label>
+    <label>الفئة<select id="fc"><option value="">كل الفئات</option></select></label>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+<section class="band">
+  <h2>من البريف لحد النزول</h2>
+  <div class="scroll"><div class="gantt" id="gantt"></div></div>
+  <div class="legend">
+    <span><i style="background:var(--rnd)"></i>البريف والتجارب (R&D)</span>
+    <span><i style="border:2px dashed var(--rnd)"></i>تجارب لسه متعتمدتش (لحد آخر الربع)</span>
+    <span><i style="background:var(--pk)"></i>التصميم ← الكرومالين ← التغليف</span>
+    <span>◆ ميعاد النزول = أول فاتورة</span>
+    <span style="color:var(--red)">┆ آخر الربع</span>
+  </div>
+</section>
+<section class="band cols">
+  <div><h2>التنبيهات</h2><ul class="alerts" id="alerts"></ul></div>
+  <div><h2>المنتجات</h2>
+    <table class="stack"><thead><tr><th>المنتج</th><th>الفئة</th><th>المرحلة</th><th>اعتماد البريف</th><th>اعتماد التجارب</th><th>جاهزية التغليف</th><th>ميعاد النزول</th><th>متأخر</th><th>المسؤول</th></tr></thead><tbody id="tbl"></tbody></table>
+  </div>
+  <details><summary>تحديث البيانات (لصق JSON من سكربت التصدير)</summary>
+    <p class="msg">كل ما زياد يبعت الإكسيل بيتعمل منه JSON جديد ويتحط في الصفحة. تقدر كمان تلصقه هنا للمعاينة على جهازك بس.</p>
+    <textarea id="paste" spellcheck="false"></textarea>
+    <p><button id="apply" type="button">اعرض البيانات دي</button> <span class="msg" id="pmsg"></span></p>
+  </details>
+  <p class="msg">البيانات الحالية: صفين اختبار قبول (Q1-2027) — مش منتجات حقيقية.</p>
+</section>
+
+<script type="application/json" id="npd-data">
+{"generated":"2026-12-03","settings":{"curQ":"Q1-2027","unplMax":2,"apprDays":2,"briefDay":15,"designDay":45,"crom":10,"label":7,"cromApp":3,"warn":7,"followDate":null,"showTest":"نعم","weights":[0.3,0.25,0.2,0.15,0.1],"passAvg":4,"passMin":3,"minTasters":5,"elements":[{"k":"st","name":"استيكر","dur":30},{"k":"bd","name":"باند / شرنك","dur":30},{"k":"cp","name":"كوبايات","dur":90},{"k":"ct","name":"كرتونة خارجية","dur":20},{"k":"vc","name":"فاكيوم","dur":0},{"k":"jr","name":"برطمانات","dur":0},{"k":"ot","name":"عنصر آخر","dur":0}]},"quarters":[{"q":"Q1-2027","y":2027,"n":1,"x":8,"lock":null},{"q":"Q2-2027","y":2027,"n":2,"x":null,"lock":null},{"q":"Q3-2027","y":2027,"n":3,"x":null,"lock":null},{"q":"Q4-2027","y":2027,"n":4,"x":null,"lock":null},{"q":"Q1-2028","y":2028,"n":1,"x":null,"lock":null},{"q":"Q2-2028","y":2028,"n":2,"x":null,"lock":null},{"q":"Q3-2028","y":2028,"n":3,"x":null,"lock":null},{"q":"Q4-2028","y":2028,"n":4,"x":null,"lock":null},{"q":"Q1-2029","y":2029,"n":1,"x":null,"lock":null},{"q":"Q2-2029","y":2029,"n":2,"x":null,"lock":null},{"q":"Q3-2029","y":2029,"n":3,"x":null,"lock":null},{"q":"Q4-2029","y":2029,"n":4,"x":null,"lock":null}],"products":[{"code":"TEST-27Q1-01","test":"نعم","quarter":"Q1-2027","type":"مخطط","ceo":null,"added":"2027-01-01","name":"[اختبار] منتج باستيكر + كرتونة","cat":"ألبان","owner":"زياد","briefAct":"2027-01-15","appr":{"sales":["موافق","2027-01-17"],"mkt":["موافق","2027-01-17"],"ops":["موافق","2027-01-17"],"mgmt":["موافق","2027-01-17"]},"stage":"Approved","trialAppr":"2027-03-20","designAct":"2027-02-14","designMgmt":"2027-02-14","els":{"st":["نعم","جديد"],"bd":["لا",null],"cp":["لا",null],"ct":["نعم","جديد"],"vc":["لا",null],"jr":["لا",null],"ot":["لا",null]},"launchAct":null,"tasting":[]},{"code":"TEST-27Q1-02","test":"نعم","quarter":"Q1-2027","type":"مخطط","ceo":null,"added":"2027-01-01","name":"[اختبار] منتج بكوبايات + كرتونة","cat":"ألبان","owner":"زياد","briefAct":"2027-01-15","appr":{"sales":["موافق","2027-01-17"],"mkt":["موافق","2027-01-17"],"ops":["موافق","2027-01-17"],"mgmt":["موافق","2027-01-17"]},"stage":"Approved","trialAppr":"2027-03-20","designAct":"2027-02-14","designMgmt":"2027-02-14","els":{"st":["لا",null],"bd":["لا",null],"cp":["نعم","جديد"],"ct":["نعم","جديد"],"vc":["لا",null],"jr":["لا",null],"ot":["لا",null]},"launchAct":null,"tasting":[]}]}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const D=s=>{if(!s)return null;const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const F=n=>{if(n==null)return'';const d=new Date(n*864e5);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const T_CAP=['مخطط','طلب عميل F02 (ضمن الطاقة)'],T_UN=['غير مخطط - طلب الرئيس التنفيذي','طلب عميل F02 - مكان غير مخطط'];
+let DATA=JSON.parse($('npd-data').textContent);
+
+function quarterInfo(S,quarters){
+  const Q={};
+  for(const q of quarters){const st=Date.UTC(q.y,(q.n-1)*3,1)/864e5,en=Date.UTC(q.y,q.n*3,1)/864e5-1;
+    Q[q.q]={...q,start:st,end:en,d15:st+S.briefDay-1,d45:st+S.designDay-1,idx:q.y*4+q.n,lock:D(q.lock)}}
+  return Q;
+}
+function compute(data){
+  const S=data.settings,Q=quarterInfo(S,data.quarters);
+  const now=new Date(),today=S.followDate?D(S.followDate):Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5;
+  const W=S.weights;
+  const P=data.products.map(p=>{
+    const q=Q[p.quarter]||null,r={p,q};
+    r.counted=!(p.test==='نعم'&&S.showTest!=='نعم');
+    r.cap=r.counted&&T_CAP.includes(p.type);r.unpl=r.counted&&T_UN.includes(p.type);
+    const ba=D(p.briefAct);r.briefPlan=q?q.d15:null;
+    const b0=ba??r.briefPlan;r.deadline=b0==null?null:b0+S.apprDays;
+    const ap=Object.values(p.appr||{}),n=ap.filter(a=>a[0]==='موافق').length,rej=ap.some(a=>a[0]==='مرفوض');
+    r.apprDate=n===4?Math.max(...ap.map(a=>D(a[1])??-1e9)):null;
+    r.brief=!ba?'مسودة / لم يُسلّم':rej?'مرفوض':n===4?(r.apprDate>r.deadline?'معتمد (بعد المهلة)':'معتمد'):(today>r.deadline?'متأخر عن 48 ساعة':'قيد الاعتماد');
+    r.toRnd=r.brief.startsWith('معتمد');
+    const ts=p.tasting||[];let tres='';
+    if(ts.length){const avg=i=>ts.reduce((s,t)=>s+t.s[i],0)/ts.length,a=[0,1,2,3,4].map(avg),w=a.reduce((s,v,i)=>s+v*W[i],0);
+      r.tw=w;tres=ts.length<S.minTasters?'ناقص متذوقين (أقل من 5)':(!ts.some(t=>t.dept==='R&D')||!ts.some(t=>t.dept==='القطاع التجاري'))?'ناقص حضور R&D أو التجاري':(w>=S.passAvg&&Math.min(...a)>=S.passMin)?'مقبول':'مرفوض'}
+    r.taste=tres;
+    const ta=D(p.trialAppr);r.trialAppr=ta;r.limit=q?q.end:null;
+    r.trial=(p.stage==='فشل'||tres==='مرفوض')?'فشل (يُحتسب من الطاقة)':ta!=null?'معتمدة':(r.limit!=null&&today>r.limit)?'متأخر — الربع خلص':!r.toRnd?'في انتظار اعتماد البريف':'في التجارب';
+    r.dDead=q?q.d45:null;const da=D(p.designAct),dm=D(p.designMgmt);r.dAct=da;r.dMgmt=dm;
+    r.design=dm!=null?(dm>r.dDead?'اتعتمد بعد يوم 45':'معتمد في الميعاد'):(r.dDead!=null&&today>r.dDead)?'متأخر — عدّى يوم 45':da!=null?'منفذ — مستني اعتماد الإدارة':'قيد التنفيذ';
+    const base=da??r.dDead;r.crom=base==null?null:base+S.crom;r.label=base==null?null:base+S.label;r.cromApp=r.crom==null?null:r.crom+S.cromApp;
+    r.els=[];for(const e of S.elements){const v=(p.els||{})[e.k];if(v&&v[0]==='نعم'&&r.cromApp!=null)r.els.push({name:e.name,d:r.cromApp+(v[1]==='موجود'?0:e.dur)})}
+    r.pack=r.els.length?Math.max(...r.els.map(e=>e.d)):null;r.crit=r.els.find(e=>e.d===r.pack)?.name||'';
+    r.launch=ta!=null?Math.max(ta,r.pack??-1e9):null;
+    r.launchTxt=r.launch!=null?F(r.launch):r.trial.startsWith('فشل')?'فشل':r.trial.startsWith('متأخر')?'متأخر':r.trial==='في انتظار اعتماد البريف'?'في انتظار البريف':'في التجارب';
+    r.nextQ=r.launch!=null&&q&&r.launch>q.end;
+    const la=D(p.launchAct);r.launchAct=la;
+    const diff=(r.launch!=null&&la!=null)?la-r.launch:null,left=(r.launch!=null&&la==null)?r.launch-today:null;
+    r.late=r.launchTxt==='متأخر'||(diff!=null&&diff>0)||(left!=null&&left<0)||r.design.startsWith('متأخر')||r.brief==='متأخر عن 48 ساعة';
+    r.stage=la!=null?'نزل السوق':!r.toRnd?'البريف: '+r.brief:r.trial.startsWith('فشل')?'فشل في التجارب/التذوق':ta!=null?'تجهيز الإطلاق (تغليف)':'R&D: '+(p.stage||'لم يبدأ');
+    r.month=r.launch!=null?MONTHS[new Date(r.launch*864e5).getUTCMonth()]+' '+new Date(r.launch*864e5).getUTCFullYear():r.launchTxt;
+    return r});
+  // ترتيب غير المخطط / الطاقة داخل كل ربع
+  const cU={},cC={};for(const r of P){const k=r.p.quarter;if(r.unpl){cU[k]=(cU[k]||0)+1;r.unplN=cU[k]}if(r.cap){cC[k]=(cC[k]||0)+1;r.capN=cC[k]}}
+  return{S,Q,P,today};
+}
+function tone(t){t=String(t);if(/متأخر|تجاوز|مرفوض|فشل|بعد يوم 45|بعد المهلة|ناقص|عدّى يوم/.test(t))return'r';if(/الربع التالي|قيد|انتظار|التجارب/.test(t))return'a';if(/معتمد|مقبول|نزل/.test(t))return'g';return''}
+
+function render(){
+  const M=compute(DATA),{S,Q,P,today}=M,fq=$('fq').value,fc=$('fc').value;
+  const rows=P.filter(r=>r.counted&&(!fq||r.p.quarter===fq)&&(!fc||r.p.cat===fc));
+  const qs=fq?[fq]:Object.keys(Q).filter(k=>P.some(r=>r.p.quarter===k));
+  const capN=rows.filter(r=>r.cap).length,unN=rows.filter(r=>r.unpl).length;
+  const X=qs.reduce((s,k)=>s+(Q[k]?.x||0),0),UM=S.unplMax*qs.length;
+  const late=rows.filter(r=>r.late).length,launched=rows.filter(r=>r.launchAct!=null).length,nq=rows.filter(r=>r.nextQ).length;
+  const qLab=fq?'\u2068'+fq+'\u2069':'كل الأرباع';
+  $('title').textContent=rows.length?`${qLab}: ${capN} منتج في الخطة من طاقة ${X||'—'}`+(late?` — ${late} متأخر`:' — مفيش تأخير')+(nq?`، و${nq} هينزل الربع التالي`:''):`${qLab}: مفيش منتجات في الفلتر ده`;
+  $('asof').textContent=`مفازا للأغذية — محسوب بتاريخ ${F(today)} — آخر بيانات من الإكسيل: ${F(D(DATA.generated))}`;
+  const k=(lab,val,sub,cls)=>`<div class="kpi ${cls}"><span>${esc(lab)}</span><b>${esc(val)}</b><span>${esc(sub)}</span></div>`;
+  $('kpis').innerHTML=k('المخطط مقابل الطاقة X',`${capN} من ${X||'—'}`,capN>X&&X?'تعدّى الطاقة':'شامل طلبات العملاء F02',capN>X&&X?'bad':'')+
+    k('غير المخطط مقابل الحد',`${unN} من ${UM}`,unN>UM?'تعدّى الحد — أحمر':'زيادة على X، بطلب الرئيس التنفيذي',unN>UM?'bad':'')+
+    k('متأخر',late,late?'محتاج قرار':'كل حاجة في ميعادها',late?'bad hot':'hot')+
+    k('نزل السوق',launched,'أول فاتورة اتعملت','');
+  // Gantt
+  const g=$('gantt');
+  if(!rows.length){g.innerHTML='<p class="empty">مفيش منتجات.</p>'}else{
+    let t0=Infinity,t1=-Infinity;const qe=new Set();
+    for(const r of rows){if(!r.q)continue;t0=Math.min(t0,r.q.start);t1=Math.max(t1,r.q.end,r.pack??0,r.launch??0,r.launchAct??0);qe.add(r.q.end)}
+    t1+=7;const sp=t1-t0,X_=d=>((d-t0)/sp*100).toFixed(2)+'%',Wd=(a,b)=>Math.max(.4,(b-a)/sp*100).toFixed(2)+'%';
+    let ax='';for(let y=new Date(t0*864e5).getUTCFullYear(),m=new Date(t0*864e5).getUTCMonth();;m++){const d=Date.UTC(y,m,1)/864e5;if(d>t1)break;if(d>=t0)ax+=`<i style="inset-inline-start:${X_(d)}">${MONTHS[m%12]}</i>`}
+    const lines=[...qe].map(e=>`<div class="vl" style="inset-inline-start:${X_(e)}"></div>`).join('')+(today>=t0&&today<=t1?`<div class="vl today" style="inset-inline-start:${X_(today)}"></div>`:'');
+    const lab=[...qe].map(e=>{const q=Object.values(Q).find(q=>q.end===e);return`<div class="vl" style="inset-inline-start:${X_(e)}"><em>آخر ${esc(q?q.q:'')}</em></div>`}).join('')+(today>=t0&&today<=t1?`<div class="vl today" style="inset-inline-start:${X_(today)}"><em>النهارده</em></div>`:'');
+    g.innerHTML=`<div class="g-axis">${ax}${lab}</div>`+rows.map(r=>{
+      if(!r.q)return'';const q=r.q,bEnd=D(r.p.briefAct)??q.d15,aEnd=r.apprDate??r.deadline,tEnd=r.trialAppr??q.end;
+      const tip=`البريف ${F(bEnd)} | اعتماد البريف ${F(aEnd)} | التجارب ${r.trialAppr!=null?'اتعتمدت '+F(r.trialAppr):'لحد '+F(q.end)} | التصميم ${F(r.dAct??r.dDead)} | الكرومالين ${F(r.crom)} | اعتماده ${F(r.cromApp)}`+r.els.map(e=>` | ${e.name} ${F(e.d)}`).join('')+` | النزول ${r.launchTxt}`;
+      let h=`<div class="lane r b" style="inset-inline-start:${X_(q.start)};width:${Wd(q.start,bEnd)}"></div>`+
+        `<div class="lane r" style="inset-inline-start:${X_(bEnd)};width:${Wd(bEnd,aEnd)};opacity:.75"></div>`+
+        `<div class="lane r ${r.trialAppr==null?'wait':''}" style="inset-inline-start:${X_(aEnd)};width:${Wd(aEnd,tEnd)}"></div>`+
+        `<div class="lane p b" style="inset-inline-start:${X_(q.start)};width:${Wd(q.start,r.dAct??r.dDead)}"></div>`;
+      if(r.cromApp!=null)h+=`<div class="lane p" style="inset-inline-start:${X_(r.dAct??r.dDead)};width:${Wd(r.dAct??r.dDead,r.cromApp)};opacity:.75"></div>`;
+      if(r.pack!=null)h+=`<div class="lane p" style="inset-inline-start:${X_(r.cromApp)};width:${Wd(r.cromApp,r.pack)}"></div>`;
+      const L=r.launchAct??r.launch;if(L!=null)h+=`<div class="dia ${r.nextQ?'next':''}" style="inset-inline-start:${X_(L)}"></div>`;
+      return`<div class="g-row" title="${esc(tip)}"><div class="g-name">${esc(r.p.name)}${r.p.test==='نعم'?'<span class="test">اختبار</span>':''}<small>${esc(r.launchTxt)}${r.nextQ?' — الربع التالي':''}${r.crit?' · الحاكم: '+esc(r.crit):''}</small></div><div class="g-track">${lines}${h}</div></div>`}).join('');
+  }
+  // Alerts
+  const A=[];
+  for(const k of qs){const q=Q[k];if(!q)continue;const inQ=P.filter(r=>r.p.quarter===k);const c=inQ.filter(r=>r.cap).length,u=inQ.filter(r=>r.unpl).length;
+    if(u>S.unplMax)A.push(['r',`${k}: غير المخطط ${u} منتجات — الحد ${S.unplMax}. المنتج التالت محتاج يتشال أو يتأجل.`]);
+    if(q.x&&c>q.x)A.push(['r',`${k}: المخطط ${c} عدّى الطاقة X = ${q.x}.`])}
+  for(const r of rows){const n=r.p.name;
+    if(r.unplN>S.unplMax)A.push(['r',`${n}: منتج غير مخطط رقم ${r.unplN} في ${r.p.quarter} — تجاوز الحد.`]);
+    if(r.unpl&&r.p.ceo!=='نعم')A.push(['a',`${n}: غير مخطط ومستني اعتماد الرئيس التنفيذي.`]);
+    if(r.brief==='متأخر عن 48 ساعة')A.push(['r',`${n}: البريف متأخر عن 48 ساعة — المهلة كانت ${F(r.deadline)} (${today-r.deadline} يوم تأخير).`]);
+    if(r.brief==='معتمد (بعد المهلة)')A.push(['a',`${n}: البريف اتعتمد ${F(r.apprDate)} بعد المهلة ${F(r.deadline)}.`]);
+    if(/يوم 45/.test(r.design))A.push(['r',`${n}: التصميم ${r.design} (آخر ميعاد ${F(r.dDead)}).`]);
+    if(r.trial==='متأخر — الربع خلص')A.push(['r',`${n}: التجارب عدّت آخر الربع ${F(r.limit)} ومتعتمدتش.`]);
+    if(r.trial.startsWith('فشل'))A.push(['r',`${n}: فشل في التجارب/التذوق — بيتحسب من الطاقة.`]);
+    const soon=(d,cond,what)=>{if(d!=null&&cond&&d>=today&&d-today<S.warn)A.push(['a',`${n}: ${what} ${F(d)} — باقي ${d-today} يوم.`])};
+    soon(r.deadline,!r.brief.startsWith('معتمد')&&r.brief!=='مرفوض','مهلة اعتماد البريف');
+    soon(r.dDead,r.dMgmt==null,'آخر ميعاد للتصميم');
+    soon(r.limit,r.trialAppr==null,'حد التجارب');
+    soon(r.launch,r.launchAct==null,'ميعاد النزول');
+    if(r.nextQ)A.push(['a',`${n}: هينزل في الربع التالي (${F(r.launch)}) — العنصر الحاكم: ${r.crit}. مقبول.`])}
+  A.sort((a,b)=>(a[0]==='r'?0:1)-(b[0]==='r'?0:1));
+  $('alerts').innerHTML=A.length?A.map(a=>`<li class="${a[0]}">${esc(a[1])}</li>`).join(''):'<li class="g">مفيش تنبيهات.</li>';
+  $('tbl').innerHTML=rows.map(r=>`<tr><td>${esc(r.p.name)}${r.p.test==='نعم'?'<span class="test">اختبار</span>':''}</td><td>${esc(r.p.cat)}</td><td><span class="pill ${tone(r.stage)}">${esc(r.stage)}</span></td><td class="n">${esc(F(r.apprDate)||r.brief)}</td><td class="n">${esc(F(r.trialAppr)||r.trial)}</td><td class="n">${esc(F(r.pack))}${r.crit?' <small>('+esc(r.crit)+')</small>':''}</td><td class="n"><span class="pill ${tone(r.nextQ?'الربع التالي':r.launchTxt)}">${esc(r.launchTxt)}</span>${r.nextQ?' <small>الربع التالي</small>':''}</td><td><span class="pill ${r.late?'r':'g'}">${r.late?'نعم':'لا'}</span></td><td>${esc(r.p.owner)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">مفيش منتجات.</td></tr>';
+}
+function fillFilters(){
+  const S=DATA.settings,qs=[...new Set([...DATA.quarters.map(q=>q.q)].filter(q=>DATA.products.some(p=>p.quarter===q)||q===S.curQ))];
+  $('fq').innerHTML='<option value="">كل الأرباع</option>'+qs.map(q=>`<option ${q===S.curQ?'selected':''}>${esc(q)}</option>`).join('');
+  const cats=[...new Set(['ألبان','لحوم مصنعة','دواجن','زيتون',...DATA.products.map(p=>p.cat).filter(Boolean)])];
+  $('fc').innerHTML='<option value="">كل الفئات</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+}
+$('fq').addEventListener('change',render);$('fc').addEventListener('change',render);
+$('apply').addEventListener('click',()=>{try{DATA=JSON.parse($('paste').value);fillFilters();render();$('pmsg').textContent='اتعرضت (على جهازك بس).'}catch(e){$('pmsg').textContent='الـ JSON مش سليم: '+e.message}});
+fillFilters();render();
+window.__npd={compute,get data(){return DATA}};
+}
+</script>
+</body>
+</html>
