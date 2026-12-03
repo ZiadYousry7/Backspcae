@@ -43,20 +43,15 @@ for r in range(5, 17):
     if y and n:
         quarters.append(dict(q="Q%s-%s" % (n, y), y=y, n=n, x=s["K%d" % r].value, lock=iso(s["L%d" % r].value)))
 
-B, R, Dd, L, E = (wb[n] for n in ["البريف", "R&D", "التصميم والتغليف", "الإطلاق", "تقييم ما بعد الإطلاق"])
-g = lambda ws, sk, k, r: val(ws["%s%d" % (cols[sk][k], r)].value)
-
-tast = {}
-for row in wb["التذوق"].iter_rows(min_row=6, values_only=True):
-    if row[0] and all(isinstance(x, (int, float)) for x in row[4:9]):
-        tast.setdefault(str(row[0]).strip(), []).append(dict(date=iso(row[1]), name=val(row[2]), dept=val(row[3]), s=list(row[4:9])))
-
-products = []
-for r in range(5, 65):
-    code = g(B, "b", "code", r)
+ws = wb["المتابعة"]
+g = lambda k, r: val(ws["%s%d" % (cols[k], r)].value)
+products, research, weekly = [], [], []
+for r in range(5, 105):
+    code = g("code", r)
     if not code:
         continue
-    b = lambda k: g(B, "b", k, r)
+    b = lambda k: g(k, r)
+    tn = b("t_n")
     products.append(dict(
         code=code, test=b("test"), quarter=b("quarter"), type=b("type"), ceo=b("ceo"), added=b("added"),
         name=b("name") or code, cat=b("cat"), owner=b("owner"),
@@ -70,28 +65,21 @@ for r in range(5, 65):
         hashem=[b("hashem"), b("hashem_d")],
         th=dict(repeat=b("th_repeat"), reach=b("th_reach"), vel=b("th_vel"), margin=b("th_margin"), returns=b("th_returns")),
         notes=b("notes"),
-        rnd=dict(stage=g(R, "r", "stage", r), dates=dict(research=g(R, "r", "d_research", r), proto=g(R, "r", "d_proto", r),
-                                                           test=g(R, "r", "d_test", r), trial=g(R, "r", "d_trial", r)),
-                 trialAppr=g(R, "r", "trial_appr", r),
-                 init=[g(R, "r", k, r) for k in ["i_mkt", "i_qa", "i_prod"]], fin=[g(R, "r", k, r) for k in ["f_mkt", "f_qa", "f_prod"]],
-                 cost=g(R, "r", "act_cost", r), checklist=[g(R, "r", "ck%d" % i, r) for i in range(10)], notes=g(R, "r", "notes", r)),
-        tasting=tast.get(code, []),
-        design=dict(act=g(Dd, "d", "act", r), mgmt=g(Dd, "d", "mgmt", r),
-                    els={k: [g(Dd, "d", k + "_req", r), g(Dd, "d", k + "_new", r)] for k in ELK}, notes=g(Dd, "d", "notes", r)),
-        launch=dict(act=g(L, "l", "launch_act", r), notes=g(L, "l", "notes", r)),
-        eval=dict(first=g(E, "e", "first", r), repeat=g(E, "e", "repeat", r), reach=g(E, "e", "reach", r), sales3=g(E, "e", "sales3", r),
-                  catavg=g(E, "e", "catavg", r), margin=g(E, "e", "margin", r), returns=g(E, "e", "returns", r),
-                  decision=g(E, "e", "zd", r), notes=g(E, "e", "notes", r))))
-
-research = []
-for row in wb["الماركت ريسيرش"].iter_rows(min_row=5, max_col=9, values_only=True):
-    if row[0]:
-        research.append(dict(topic=val(row[0]), code=val(row[1]), quarter=val(row[3]), act=iso(row[5]), owner=val(row[7]), notes=val(row[8])))
-weekly = []
-for row in wb["التحديث الأسبوعي"].iter_rows(min_row=5, max_col=10, values_only=True):
-    if row[0] or row[1]:
-        weekly.append(dict(date=iso(row[0]), code=val(row[1]), stage=val(row[3]), done=val(row[4]), blockers=val(row[5]),
-                           decision=val(row[6]), frm=val(row[7]), due=iso(row[8]), status=val(row[9])))
+        rnd=dict(stage=b("stage"), dates=dict(research=b("d_research"), proto=b("d_proto"), test=b("d_test"), trial=b("d_trial")),
+                 trialAppr=b("trial_appr"), init=[b(k) for k in ["i_mkt", "i_qa", "i_prod"]], fin=[b(k) for k in ["f_mkt", "f_qa", "f_prod"]],
+                 cost=b("act_cost"), checklist=[b("ck%d" % i) for i in range(10)], notes=None),
+        tasting=[], tastingAgg=dict(date=b("t_date"), n=tn, rnd=b("t_rnd"), com=b("t_com"),
+                                    avg=[b(k) for k in ["t_taste", "t_comp", "t_texture", "t_look", "t_smell"]]) if tn else None,
+        design=dict(act=b("d_act"), mgmt=b("d_mgmt"), els={k: [b(k + "_req"), b(k + "_new")] for k in ELK},
+                    cromAppAct=b("crom_app_act"), packAct=b("pack_act"), notes=None),
+        launch=dict(act=b("launch_act"), notes=None),
+        eval=dict(first=b("first"), repeat=b("repeat"), reach=b("reach"), sales3=b("sales3"), catavg=b("catavg"), margin=b("margin"),
+                  returns=b("returns"), decision=b("zd"), date=b("zd_date"), notes=None)))
+    if b("mr_topic") or b("mr_act"):
+        research.append(dict(topic=b("mr_topic") or "ريسيرش " + code, code=code, quarter=b("quarter"), act=b("mr_act"), owner=b("owner"), notes=None))
+    if b("w_date") or b("w_dec") or b("w_done"):
+        weekly.append(dict(date=b("w_date"), code=code, stage=b("stage"), done=b("w_done"), blockers=b("w_block"), decision=b("w_dec"),
+                           frm=b("w_from"), due=b("w_due"), status=b("w_status")))
 
 data = dict(generated=dt.date.today().isoformat(), settings=settings, quarters=quarters, products=products,
             research=research, weekly=weekly)

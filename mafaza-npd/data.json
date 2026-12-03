@@ -252,6 +252,7 @@
     "notes": null
    },
    "tasting": [],
+   "tastingAgg": null,
    "design": {
     "act": "2027-02-14",
     "mgmt": "2027-02-14",
@@ -285,6 +286,8 @@
       null
      ]
     },
+    "cromAppAct": null,
+    "packAct": null,
     "notes": null
    },
    "launch": {
@@ -300,6 +303,7 @@
     "margin": null,
     "returns": null,
     "decision": null,
+    "date": null,
     "notes": null
    }
   },
@@ -406,6 +410,7 @@
     "notes": null
    },
    "tasting": [],
+   "tastingAgg": null,
    "design": {
     "act": "2027-02-14",
     "mgmt": "2027-02-14",
@@ -439,6 +444,8 @@
       null
      ]
     },
+    "cromAppAct": null,
+    "packAct": null,
     "notes": null
    },
    "launch": {
@@ -454,6 +461,7 @@
     "margin": null,
     "returns": null,
     "decision": null,
+    "date": null,
     "notes": null
    }
   }
