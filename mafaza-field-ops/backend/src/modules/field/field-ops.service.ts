@@ -30,12 +30,16 @@ const REASON_TYPES: Record<OosReason, OosType[]> = {
   OTHER: [OosType.ZERO_PHYSICAL_STOCK, OosType.NOT_AVAILABLE_FOR_SALE, OosType.NOT_LISTED],
 };
 
-/** Collected soft-check findings: online => reject, offline => quarantine (REQUIRES_REVIEW). */
+/**
+ * Collected findings. Soft rule failures: online => reject, offline => quarantine (REQUIRES_REVIEW).
+ * Risk: WARNING => accepted + flagged; SUSPICIOUS (one strong signal, not proof of fraud) => quarantined for human
+ * review and excluded from KPIs; RESTRICTED (corroborated signals) => quarantined / blocked where applicable.
+ */
 class Findings {
   soft: { code: ErrorCode; details?: unknown }[] = [];
   risk: RiskReason[] = [];
   level: RiskLevel = RiskLevel.NORMAL;
-  get reviewRequired() { return this.soft.length > 0 || this.level === RiskLevel.RESTRICTED; }
+  get reviewRequired() { return this.soft.length > 0 || levelAtLeast(this.level, RiskLevel.SUSPICIOUS); }
   reasons() { return [...this.risk, ...this.soft.map((s) => ({ code: s.code, level: RiskLevel.SUSPICIOUS, detail: s.details ? JSON.stringify(s.details) : undefined }))]; }
 }
 
@@ -91,7 +95,7 @@ export class FieldOpsService {
     } else if (el.duringBreak) {
       f.risk.push({ code: 'DURING_BREAK', level: RiskLevel.NORMAL, detail: 'event during scheduled break' });
     }
-    if (ctx.reviewOverride) { f.soft = []; if (f.level === RiskLevel.RESTRICTED) f.level = RiskLevel.SUSPICIOUS; }
+    if (ctx.reviewOverride) { f.soft = []; if (levelAtLeast(f.level, RiskLevel.SUSPICIOUS)) f.level = RiskLevel.WARNING; }
     return { session, f };
   }
 
@@ -124,7 +128,7 @@ export class FieldOpsService {
 
   private status(f: Findings): { status: TxStatus; flagged: boolean } {
     if (f.reviewRequired) return { status: TxStatus.REQUIRES_REVIEW, flagged: true };
-    return { status: TxStatus.ACCEPTED, flagged: f.level === RiskLevel.SUSPICIOUS };
+    return { status: TxStatus.ACCEPTED, flagged: f.level === RiskLevel.WARNING };
   }
 
   private async existing(em: EntityManager, table: 'visits' | 'stock_transactions' | 'oos_records', clientEventId: string, userId: string) {

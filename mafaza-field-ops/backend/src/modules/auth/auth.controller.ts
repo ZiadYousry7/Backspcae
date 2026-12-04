@@ -11,7 +11,7 @@ export class AuthController {
   constructor(private auth: AuthService) {}
 
   /** Web: username + password. Mobile: additionally device, GPS, integrity signals; validated server-side. */
-  @Public() @Throttle({ default: { limit: 10, ttl: 60_000 } }) @Post('login') @HttpCode(200)
+  @Public() @Throttle({ default: { limit: parseInt(process.env.LOGIN_RATE_LIMIT ?? '10', 10), ttl: 60_000 } }) @Post('login') @HttpCode(200)
   login(@Body() dto: LoginDto, @ReqMeta() m: RequestMeta) {
     return this.auth.login(dto, m);
   }
