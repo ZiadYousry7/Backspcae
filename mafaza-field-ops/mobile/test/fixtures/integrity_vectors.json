@@ -1,0 +1,61 @@
+{
+ "cases": [
+  {
+   "input": {
+    "skuId": "s1",
+    "quantity": 5,
+    "unitCode": "PCS"
+   },
+   "canonical": "{\"quantity\":5,\"skuId\":\"s1\",\"unitCode\":\"PCS\"}"
+  },
+  {
+   "input": {
+    "b": [
+     1,
+     2.5,
+     -0.1,
+     1e+21,
+     1.5e-7,
+     0
+    ],
+    "a": null,
+    "c": true,
+    "d": "سكر \"مفازة\"\n\t\u0001/\\",
+    "nested": {
+     "z": 1,
+     "Z": 2,
+     "_": 3,
+     "aa": []
+    }
+   },
+   "canonical": "{\"a\":null,\"b\":[1,2.5,-0.1,1e+21,1.5e-7,0],\"c\":true,\"d\":\"سكر \\\"مفازة\\\"\\n\\t\\u0001/\\\\\",\"nested\":{\"Z\":2,\"_\":3,\"aa\":[],\"z\":1}}"
+  },
+  {
+   "input": {
+    "quantity": 12.75,
+    "location": {
+     "lat": 30.0566,
+     "lng": 31.3302,
+     "accuracyM": 8.4,
+     "isMocked": false
+    }
+   },
+   "canonical": "{\"location\":{\"accuracyM\":8.4,\"isMocked\":false,\"lat\":30.0566,\"lng\":31.3302},\"quantity\":12.75}"
+  }
+ ],
+ "chain": {
+  "prevHash": "GENESIS",
+  "seq": 1,
+  "clientEventId": "evt-00000001",
+  "type": "STOCK",
+  "eventAt": "2026-12-04T10:00:00.000Z",
+  "payload": {
+   "skuId": "s1",
+   "quantity": 5,
+   "unitCode": "PCS"
+  },
+  "hash": "d5db01dda61f493585f4fa0f2039b4a6bd57f3512e89dbcc9b5b1052bc94aaa2",
+  "keyB64": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+  "signature": "8309aa20660b08fb6ba2fb248d884cb4dd6303f2cee06b46de81849fbe507f83"
+ }
+}
