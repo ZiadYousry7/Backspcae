@@ -19,18 +19,18 @@ if [ "${2:-}" != "--yes" ]; then
 fi
 
 WORK="$(mktemp -d)"
-chmod 777 "$WORK"
 trap 'rm -rf -- "$WORK"' EXIT
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSPHRASE -in "$FILE" | tar -C "$WORK" -xzf -
 [ -s "$WORK/db.dump" ] || { echo "backup has no database dump"; exit 1; }
 
 echo "stopping API and portal…"
 docker compose stop web backend
-docker compose up -d db minio
+docker compose up -d db
 docker compose exec -T db pg_restore -U "${POSTGRES_USER:-mafaza}" -d "${POSTGRES_DB:-mafaza}" --clean --if-exists --no-owner --single-transaction < "$WORK/db.dump"
-if [ -d "$WORK/photos" ]; then
-  docker compose run --rm -T --no-deps -v "$WORK:/backup" --entrypoint /bin/sh minio-init -c \
-    'mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && mc mb --ignore-existing local/$S3_BUCKET && mc mirror --quiet --overwrite /backup/photos local/$S3_BUCKET'
+docker compose up -d backend
+if [ -f "$WORK/photos.tar" ]; then
+  for i in $(seq 1 30); do docker compose exec -T backend true 2>/dev/null && break; sleep 2; done
+  docker compose exec -T backend tar -C /app/storage -xf - < "$WORK/photos.tar"
 fi
-docker compose up -d backend web
+docker compose up -d web
 echo "restore complete: $(cat "$WORK/manifest.json" 2>/dev/null)"

@@ -4,8 +4,6 @@ set -euo pipefail
 r() { openssl rand -base64 "$1" | tr -d '\n=+/' | cut -c1-"$2"; }
 echo "POSTGRES_PASSWORD=$(r 48 40)"
 echo "REDIS_PASSWORD=$(r 48 40)"
-echo "MINIO_ROOT_USER=mafaza-$(r 12 8)"
-echo "MINIO_ROOT_PASSWORD=$(r 48 40)"
 echo "JWT_ACCESS_SECRET=$(r 64 64)"
 echo "OFFLINE_TOKEN_SECRET=$(r 64 64)"
 echo "DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)"

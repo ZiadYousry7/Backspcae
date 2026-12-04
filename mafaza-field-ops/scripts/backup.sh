@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Encrypted backup of the database (PostgreSQL custom dump) and all OOS photos (MinIO bucket).
+# Encrypted backup of the database (PostgreSQL custom dump) and all OOS photos (photos volume).
+# Keep DATA_ENCRYPTION_KEY safe and separate from backups: without it photos and offline keys cannot be read.
 #   ./scripts/backup.sh
 # Schedule daily on the host, e.g. crontab:
 #   15 2 * * * cd /opt/mafaza-field-ops && ./scripts/backup.sh >> /var/log/mafaza-backup.log 2>&1
@@ -14,13 +15,16 @@ TS="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT="$DIR/mafaza-$TS.tar.gz.enc"
 mkdir -p "$DIR"
 WORK="$(mktemp -d)"
-chmod 777 "$WORK" # the MinIO client container writes into it
 trap 'rm -rf -- "$WORK"' EXIT
 
 echo "[$(date -u +%FT%TZ)] backup start"
 docker compose exec -T db pg_dump -U "${POSTGRES_USER:-mafaza}" -d "${POSTGRES_DB:-mafaza}" -Fc > "$WORK/db.dump"
-docker compose run --rm -T --no-deps -v "$WORK:/backup" --entrypoint /bin/sh minio-init -c \
-  'mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && mc mirror --quiet local/$S3_BUCKET /backup/photos'
+if [ "${STORAGE_DRIVER:-local}" = "local" ]; then
+  # Photos are already encrypted at rest; copied as-is (they need DATA_ENCRYPTION_KEY to be read).
+  docker compose exec -T backend tar -C /app/storage -cf - . > "$WORK/photos.tar"
+else
+  echo "STORAGE_DRIVER=s3: protect photos with bucket versioning + replication at the provider"
+fi
 echo "{\"createdAt\":\"$TS\",\"appVersion\":\"${APP_VERSION:-}\"}" > "$WORK/manifest.json"
 
 tar -C "$WORK" -czf - . | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSPHRASE -out "$OUT"
