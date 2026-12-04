@@ -22,7 +22,7 @@
 
 ## نتيجة كل إرسال
 * **تم القبول**: سُجل بنجاح.
-* **قيد المراجعة**: سُجل، وسيراجعه المشرف.
+* **قيد المراجعة**: سُجل، وسيراجعه المشرف. مثال: إذا سجّلت كمية لصنف ثم سجّلته «رصيد فعلي صفر» في نفس الزيارة.
 * **مرفوض**: يظهر السبب، فصحّح وأعد الإرسال.
 * **تم الحفظ دون اتصال**: محفوظ ومشفّر على الهاتف، ويُرسل تلقائياً عند عودة الإنترنت.
 
@@ -60,7 +60,7 @@
 
 ## What each result means
 * **Accepted**: recorded.
-* **Under review**: recorded; your supervisor will check it.
+* **Under review**: recorded; your supervisor will check it. Example: you counted a product and then reported it as "zero physical stock" in the same visit.
 * **Rejected**: the reason is shown. Fix it and submit again.
 * **Saved offline**: stored encrypted on the phone; it syncs by itself when the internet is back.
 
