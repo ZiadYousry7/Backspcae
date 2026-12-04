@@ -44,5 +44,7 @@ export function useI18n() {
     const label = d[`risk.${code}`] ?? (en as Record<string, string>)[`risk.${code}`];
     return label ?? (typeof x === 'string' ? x : `${x.code}${x.detail ? ` — ${x.detail}` : ''}`);
   };
-  return { lang, t, n, setLang, fmtDate, fmtNum, err, risk, dir: lang === 'ar' ? 'rtl' : 'ltr' };
+  /** Translation if one exists, otherwise the given fallback (e.g. a server-side English description). */
+  const tOr = (k: string, fallback: string) => d[k] ?? (en as Record<string, string>)[k] ?? fallback;
+  return { lang, t, tOr, n, setLang, fmtDate, fmtNum, err, risk, dir: lang === 'ar' ? 'rtl' : 'ltr' };
 }

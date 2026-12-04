@@ -53,7 +53,7 @@ See [DEPLOYMENT](docs/DEPLOYMENT.md). In short, on a fresh Ubuntu server as root
 | Suite | Command | Result at hand-over |
 |---|---|---|
 | Backend unit | `cd backend && npm run test:unit` | 45 passed |
-| Backend API e2e (acceptance, security, admin) | `cd backend && npm run test:e2e` | 51 passed |
+| Backend API e2e (acceptance, security, admin) | `cd backend && npm run test:e2e` | 52 passed |
 | Web build + type check | `cd web && npm run build` | passes |
 | Mobile analyze + tests | `cd mobile && flutter analyze && flutter test` | 0 issues, 28 passed |
 

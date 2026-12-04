@@ -203,11 +203,12 @@ export class InventoryService {
     if (areas) { p.push(areas); w += ` AND b.area_id = ANY($2::uuid[])`; }
     return this.ds.query(
       `SELECT b.id AS "branchId", b.code AS "branchCode", b.name_ar AS "branchNameAr", b.name_en AS "branchNameEn", a.name_ar AS "areaNameAr", a.name_en AS "areaNameEn",
-              ls.qty AS quantity, ls.event_at AS "stockAt", lo.event_at AS "oosAt", lo.oos_type AS "oosType", lo.reason AS "oosReason",
+              ls.qty AS quantity, ls.unit_code AS "unitCode", ls.event_at AS "stockAt", lo.event_at AS "oosAt", lo.oos_type AS "oosType", lo.reason AS "oosReason",
               CASE WHEN lo.event_at IS NOT NULL AND (ls.event_at IS NULL OR lo.event_at >= ls.event_at) THEN lo.oos_type
                    WHEN ls.qty = 0 THEN 'ZERO_PHYSICAL_STOCK' WHEN ls.qty > 0 THEN 'AVAILABLE' ELSE 'NOT_CHECKED' END AS "currentStatus"
          FROM branches b JOIN areas a ON a.id = b.area_id
-         LEFT JOIN LATERAL (SELECT t.quantity::float AS qty, t.event_at FROM stock_transactions t WHERE t.branch_id = b.id AND t.sku_id = $1 AND t.status = 'ACCEPTED' AND t.counts_for_kpi ORDER BY t.event_at DESC LIMIT 1) ls ON true
+         LEFT JOIN LATERAL (SELECT COALESCE((SELECT (c.corrected_values->>'quantity')::float FROM correction_transactions c WHERE c.original_type = 'STOCK' AND c.original_id = t.id AND c.correction_type = 'QUANTITY_CORRECTION' ORDER BY c.created_at DESC LIMIT 1), t.quantity::float) AS qty, t.unit_code, t.event_at
+           FROM stock_transactions t WHERE t.branch_id = b.id AND t.sku_id = $1 AND t.status = 'ACCEPTED' AND t.counts_for_kpi ORDER BY t.event_at DESC LIMIT 1) ls ON true
          LEFT JOIN LATERAL (SELECT o.event_at, o.oos_type, o.reason FROM oos_records o WHERE o.branch_id = b.id AND o.sku_id = $1 AND o.status = 'ACCEPTED' AND o.counts_for_kpi ORDER BY o.event_at DESC LIMIT 1) lo ON true
         WHERE ${w} ORDER BY a.code, b.code`, p);
   }

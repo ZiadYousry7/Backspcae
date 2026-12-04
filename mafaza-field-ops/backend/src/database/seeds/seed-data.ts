@@ -88,7 +88,7 @@ export async function seedDemo(ds: DataSource) {
       ? [0, 1, 2, 3, 4, 5, 6].map((d) => ({ day: d, start: '00:30', end: '23:30', breaks: [{ start: '13:00', end: '13:30' }] }))
       : [0, 1, 2, 3, 4].map((d) => ({ day: d, start: un === 'coord2' ? '10:00' : '09:00', end: un === 'coord2' ? '18:00' : '17:00', breaks: [{ start: '13:00', end: '13:30' }] }));
     const [s] = await ds.query(`INSERT INTO work_schedules (coordinator_id, area_id, name, status, effective_start, days) VALUES ($1,$2,$3,'ACTIVE', CURRENT_DATE - 30, $4) RETURNING id`,
-      [id, areas[area], un === 'coord1' ? 'Demo extended schedule' : 'Standard schedule', JSON.stringify(days)]);
+      [id, areas[area], un === 'coord1' ? 'جدول ممتد (تجريبي)' : 'الجدول القياسي', JSON.stringify(days)]);
     await ds.query(`INSERT INTO schedule_versions (schedule_id, version, days, effective_start, area_id, status, change_reason) SELECT id, 1, days, effective_start, area_id, status, 'seed' FROM work_schedules WHERE id = $1`, [s.id]);
   }
 

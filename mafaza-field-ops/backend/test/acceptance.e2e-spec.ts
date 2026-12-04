@@ -173,6 +173,23 @@ describe('Online field transactions', () => {
     expect(n).toBe(1);
   });
 
+  it('A count and a "zero physical stock" report that contradict each other in one visit are kept but held for review', async () => {
+    // skus[1] was reported as zero physical stock in test 8: a positive count of it now is contradictory.
+    const st = await coord.post('/stock', { ...stockBody(), skuId: skus[1].id, unitCode: skus[1].unitCode, quantity: 12 });
+    expect(st.status).toBe(201);
+    expect(st.body.data.status).toBe('REQUIRES_REVIEW');
+    expect(st.body.data.data.reasons.map((r: any) => r.code)).toContain('CONTRADICTS_SAME_VISIT');
+    // skus[0] was counted > 0 in test 6: reporting zero physical stock for it is contradictory too.
+    const img = jpeg();
+    const up = await coord.upload('/attachments', img, { clientAttachmentId: uuid(), sha256: sha256(img), capturedAt: new Date().toISOString(), captureSource: 'CAMERA' });
+    const oos = await coord.post('/oos', { clientEventId: uuid(), visitId: visit1, skuId: skus[0].id, reason: 'EMPTY_SHELF', oosType: 'ZERO_PHYSICAL_STOCK', attachmentId: up.body.data.id, location: at(branches.get(visits[0].branchId)!) });
+    expect(oos.status).toBe(201);
+    expect(oos.body.data.status).toBe('REQUIRES_REVIEW');
+    // Held records are excluded from branch stock and KPIs (accepted records only) until a supervisor decides.
+    const [row] = await ds.query(`SELECT status, flagged FROM oos_records WHERE id = $1`, [oos.body.data.entityId]);
+    expect(row).toEqual({ status: 'REQUIRES_REVIEW', flagged: true });
+  });
+
   it('completes the online visit', async () => {
     const r = await coord.post(`/visits/${visit1}/complete`, { clientEventId: uuid(), location: at(branches.get(visits[0].branchId)!) });
     expect(r.status).toBe(200);

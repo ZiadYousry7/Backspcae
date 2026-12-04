@@ -126,6 +126,15 @@ export class FieldOpsService {
     return v;
   }
 
+  /**
+   * A positive stock count and a "zero physical stock" OOS for the same SKU in the same visit cannot both be true.
+   * The record is kept (never lost) but held for supervisor review and excluded from KPIs until decided.
+   */
+  private contradiction(f: Findings, detail: string) {
+    f.risk.push({ code: 'CONTRADICTS_SAME_VISIT', level: RiskLevel.SUSPICIOUS, detail });
+    if (!levelAtLeast(f.level, RiskLevel.SUSPICIOUS)) f.level = RiskLevel.SUSPICIOUS;
+  }
+
   private status(f: Findings): { status: TxStatus; flagged: boolean } {
     if (f.reviewRequired) return { status: TxStatus.REQUIRES_REVIEW, flagged: true };
     return { status: TxStatus.ACCEPTED, flagged: f.level === RiskLevel.WARNING };
@@ -247,6 +256,10 @@ export class FieldOpsService {
     const { session, f } = await this.baseChecks(ctx);
     const dist = await this.branchCheck(ctx, f, v.branchId);
     if (!sku.inAssortment) f.risk.push({ code: 'SKU_NOT_IN_BRANCH_ASSORTMENT', level: RiskLevel.WARNING });
+    if (input.quantity > 0) {
+      const [z] = await em.query(`SELECT 1 FROM oos_records WHERE visit_id = $1 AND sku_id = $2 AND oos_type = 'ZERO_PHYSICAL_STOCK' AND status IN ('ACCEPTED', 'REQUIRES_REVIEW') LIMIT 1`, [v.id, input.skuId]);
+      if (z) this.contradiction(f, 'reported zero physical stock in this visit');
+    }
     const st = this.status(f);
     const tx = await em.getRepository(StockTransaction).save({
       clientEventId: ctx.clientEventId, coordinatorId: ctx.userId, sessionId: session.id, visitId: v.id, branchId: v.branchId, skuId: input.skuId,
@@ -289,6 +302,10 @@ export class FieldOpsService {
     if (att.captureSource !== 'CAMERA') f.risk.push({ code: 'PHOTO_NOT_FROM_CAMERA', level: RiskLevel.SUSPICIOUS });
     if (att.capturedAt && Math.abs(att.capturedAt.getTime() - ctx.eventAt.getTime()) > 30 * 60_000) f.risk.push({ code: 'PHOTO_TIME_MISMATCH', level: RiskLevel.WARNING, detail: 'photo captured >30 min from event' });
     if (f.risk.some((r) => r.level === RiskLevel.SUSPICIOUS) && f.level === RiskLevel.NORMAL) f.level = RiskLevel.SUSPICIOUS;
+    if (input.oosType === OosType.ZERO_PHYSICAL_STOCK) {
+      const [c] = await em.query(`SELECT quantity::float AS q FROM stock_transactions WHERE visit_id = $1 AND sku_id = $2 AND quantity > 0 AND status IN ('ACCEPTED', 'REQUIRES_REVIEW') ORDER BY event_at DESC LIMIT 1`, [v.id, input.skuId]);
+      if (c) this.contradiction(f, `counted ${c.q} in this visit`);
+    }
     const st = this.status(f);
     const rec = await em.getRepository(OosRecord).save({
       clientEventId: ctx.clientEventId, coordinatorId: ctx.userId, sessionId: session.id, visitId: v.id, branchId: v.branchId, skuId: input.skuId,
