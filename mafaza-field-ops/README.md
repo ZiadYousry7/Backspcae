@@ -44,11 +44,9 @@ cd mobile && flutter pub get && flutter run --dart-define=API_URL=http://10.0.2.
 Demo users (development seed only — never seeded in production): `admin`, `manager`, `supervisor1`, `supervisor2`, `coord1`…`coord5`. The seed prints the demo password.
 
 ## Production
-See [DEPLOYMENT](docs/DEPLOYMENT.md). In short:
+See [DEPLOYMENT](docs/DEPLOYMENT.md). In short, on a fresh Ubuntu server as root:
 ```bash
-cp .env.production.example .env && ./scripts/gen-secrets.sh >> .env   # then set WEB_DOMAIN / API_DOMAIN
-docker compose up -d --build
-docker compose exec backend node dist/database/seeds/seed.js         # roles, permissions, units, first admin
+./scripts/install.sh --email it@<domain> --domain <domain>   # or without --domain for a pilot on <ip>.sslip.io
 ```
 
 ## Tests

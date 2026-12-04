@@ -10,6 +10,15 @@
 | Backups | A second location (another provider or region) for the nightly backup files |
 
 ## 2. First installation
+**One command** (fresh Ubuntu server, as root): installs Docker, creates `.env` with fresh secrets, starts everything, creates the first admin and schedules the nightly backup. Safe to re-run for upgrades; it never replaces existing secrets.
+```bash
+git clone <repo> /opt/mafaza && cd /opt/mafaza/mafaza-field-ops
+./scripts/install.sh --email it@<domain> --domain <domain>   # portal.<domain> + api.<domain>
+./scripts/install.sh --email it@<domain>                     # pilot without a domain: <server-ip>.sslip.io names
+```
+For a pilot without a company domain, the `sslip.io` names point at the server's IP and still get a real HTTPS certificate. Use the company domain for production.
+
+The same steps by hand:
 ```bash
 git clone <repo> /opt/mafaza && cd /opt/mafaza/mafaza-field-ops
 cp .env.production.example .env
