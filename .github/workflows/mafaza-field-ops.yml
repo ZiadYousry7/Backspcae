@@ -1,0 +1,91 @@
+name: mafaza-field-ops
+
+on:
+  push:
+    paths: ["mafaza-field-ops/**", ".github/workflows/mafaza-field-ops.yml"]
+  pull_request:
+    paths: ["mafaza-field-ops/**", ".github/workflows/mafaza-field-ops.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mfo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mafaza-field-ops/backend } }
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mafaza_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mafaza-field-ops/backend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run test:unit
+      - name: API e2e (18 acceptance scenarios + security + admin)
+        run: npx jest --config test/jest-e2e.json --runInBand --forceExit
+      - run: npm audit --omit=dev --audit-level=high
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mafaza-field-ops/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mafaza-field-ops/web/package-lock.json }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mafaza-field-ops/mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.50.1, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Android release APK (unsigned unless signing secrets are configured)
+        run: flutter build apk --release --dart-define=API_URL=${{ vars.MFO_API_URL || 'https://api.example.com/api/v1' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: mafaza-field-apk, path: mafaza-field-ops/mobile/build/app/outputs/flutter-apk/app-release.apk, retention-days: 14 }
+
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mafaza-field-ops/mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.50.1, cache: true }
+      - run: flutter pub get
+      - name: iOS build (no code signing; signing/TestFlight needs an Apple account in repo secrets)
+        run: flutter build ios --release --no-codesign --dart-define=API_URL=${{ vars.MFO_API_URL || 'https://api.example.com/api/v1' }}
+
+  images:
+    runs-on: ubuntu-latest
+    needs: [backend, web]
+    defaults: { run: { working-directory: mafaza-field-ops } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t mafaza/field-ops-backend:ci backend
+      - run: docker build -t mafaza/field-ops-web:ci web
