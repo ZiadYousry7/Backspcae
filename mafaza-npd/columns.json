@@ -184,10 +184,13 @@
  "m6d": "GA",
  "m7s": "GB",
  "m7d": "GC",
- "cnt": "GD",
- "cap": "GE",
- "unpl": "GF",
- "qidx": "GG",
- "mgmt_in": "GH",
- "mgmt_ord": "GI"
+ "ph": "GD",
+ "cnt": "GE",
+ "cap": "GF",
+ "unpl": "GG",
+ "qidx": "GH",
+ "mgmt_in": "GI",
+ "ph_n": "GJ",
+ "ph_key": "GK",
+ "mgmt_ord": "GL"
 }

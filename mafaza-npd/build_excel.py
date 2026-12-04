@@ -4,7 +4,8 @@
 ملف واحد فيه:
   1) "المتابعة": جدول واحد، صف لكل منتج، فيه كل التفاصيل (إدخال + معادلات).
   2) "الإدارة العليا": المنتج + 7 مراحل، كل مرحلة: تم بتاريخ إيه، أو متوقع/متأخر بتاريخ إيه.
-  3) "الإعدادات": الربع، الطاقة X، المدد، الأوزان، القوائم.
+  3) 7 تابات مراحل: المنتج بيظهر في تاب مرحلته الحالية ويتنقل لوحده للي بعدها لما تخلص، ومعاه كل بيانات المرحلة.
+  4) "الإعدادات": الربع، الطاقة X، المدد، الأوزان، القوائم.
 تشغيل:  python3 build_excel.py
 """
 import datetime as dt, json
@@ -263,6 +264,11 @@ MS = [
 ]
 for k, h, fs, fd in MS:
     COLS += [C(k + "s", h + ": الحالة", S_MS, "f", 13, f=fs), C(k + "d", h + ": التاريخ", S_MS, "f", 11, "date", f=fd)]
+# تابات المراحل: المنتج بيتنقل لوحده للتاب اللي بعدها لما المرحلة تخلص
+PHASES = ["1- البريف والريسيرش", "2- اعتماد البريف", "3- التطوير والتجارب", "4- التجهيز للنزول", "5- في السوق", "6- تم التقييم", "7- متوقف وفشل"]
+COLS += [
+    C("ph", "التاب الحالي (المرحلة)", S_MS, "f", 18, f='=IF({ph_n}{r}="","",CHOOSE({ph_n}{r},%s))' % ",".join('"%s"' % x for x in PHASES)),
+]
 COLS += [
     C("cnt", "يُحتسب", S_HLP, "f", 6, "num", f='=IF({code}{r}="",0,IF(AND({test}{r}="نعم",SHOW_TEST<>"نعم"),0,1))'),
     C("cap", "من X", S_HLP, "f", 6, "num", f='=IF(AND({cnt}{r}=1,OR({type}{r}="%s",{type}{r}="%s")),1,0)' % (T_PLAN, T_CUST)),
@@ -270,6 +276,9 @@ COLS += [
     C("qidx", "ترتيب الربع", S_HLP, "f", 7, "num", f='=IF({code}{r}="","",%s)' % QL("Q_IDX")),
     C("mgmt_in", "يظهر للإدارة", S_HLP, "f", 6, "num",
       f='=IF(OR({cnt}{r}=0,{qidx}{r}=""),0,IF({qidx}{r}=CUR_IDX,1,IF(AND({qidx}{r}<CUR_IDX,OR({launch_act}{r}="",{zd}{r}=""),LEFT({trial_st}{r},3)<>"فشل",{stage}{r}<>"متوقف"),1,0)))'),
+    C("ph_n", "رقم التاب", S_HLP, "f", 6, "num",
+      f='=IF(OR({code}{r}="",{cnt}{r}=0),"",IF(OR({status}{r}="مرفوض",LEFT({trial_st}{r},3)="فشل",{stage}{r}="متوقف",{stage}{r}="فشل"),7,IF({zd}{r}<>"",6,IF({launch_act}{r}<>"",5,IF({trial_appr}{r}<>"",4,IF({to_rnd}{r}="نعم",3,IF({brief_act}{r}<>"",2,1)))))))'),
+    C("ph_key", "مفتاح التاب", S_HLP, "f", 7, "num", f='=IF({ph_n}{r}="","",{ph_n}{r}*1000+COUNTIF({ph_n}$%d:{ph_n}{r},{ph_n}{r}))' % FIRST),
     C("mgmt_ord", "ترتيب الإدارة", S_HLP, "f", 6, "num", f='=IF({mgmt_in}{r}=1,SUM({mgmt_in}$%d:{mgmt_in}{r}),"")' % FIRST),
 ]
 L = {}
@@ -368,8 +377,10 @@ ws.auto_filter.ref = "A4:%s%d" % (COLS[-1]["col"], LAST)
 col = lambda k: "%s%d:%s%d" % (L[k], FIRST, L[k], LAST)
 first = lambda k: "%s%d" % (L[k], FIRST)
 abs1 = lambda k: "$%s%d" % (L[k], FIRST)
-for k in ["plan_alert", "mr_st", "status", "trial_st", "t_res", "cost_st", "ready", "d_st", "nextq", "stage_all", "month", "calc",
-          "p1", "p2", "p3", "p4", "p5", "sug", "est", "w_alert"] + [m[0] + "s" for m in MS]:
+TXT_CF = ["plan_alert", "mr_st", "status", "trial_st", "t_res", "cost_st", "ready", "d_st", "nextq", "stage_all", "month", "calc",
+          "p1", "p2", "p3", "p4", "p5", "sug", "est", "w_alert", "zd"] + [m[0] + "s" for m in MS]
+APPR_CF = [a for a, _ in ap4] + ["i_mkt", "i_qa", "i_prod", "f_mkt", "f_qa", "f_prod"]
+for k in TXT_CF:
     cf_text(ws, col(k), first(k))
 cf_due(ws, col("brief_plan"), first("brief_plan"), '%s=""' % abs1("brief_act"))
 cf_due(ws, col("deadline"), first("deadline"), 'LEFT(%s,5)<>"معتمد"' % abs1("status"))
@@ -382,7 +393,7 @@ cf_due(ws, col("w_due"), first("w_due"), '%s<>"مغلق"' % abs1("w_status"))
 for k in ["late", "ready"]:
     ws.conditional_formatting.add(col(k), FormulaRule(formula=['%s="%s"' % (first(k), "نعم" if k == "late" else "لا")], stopIfTrue=True, **(RED if k == "late" else YEL)))
     ws.conditional_formatting.add(col(k), FormulaRule(formula=['%s="%s"' % (first(k), "لا" if k == "late" else "نعم")], **GRN))
-for k in [a for a, _ in ap4] + ["i_mkt", "i_qa", "i_prod", "f_mkt", "f_qa", "f_prod"]:
+for k in APPR_CF:
     ws.conditional_formatting.add(col(k), FormulaRule(formula=['%s="موافق"' % first(k)], **GRN))
     ws.conditional_formatting.add(col(k), FormulaRule(formula=['%s="مرفوض"' % first(k)], **RED))
 ckr = "%s%d:%s%d" % (L["ck0"], FIRST, L["ck9"], LAST)
@@ -479,6 +490,116 @@ wx.freeze_panes = "C%d" % R0
 wx.print_area = "A1:%s%d" % (get_column_letter(LASTCOL), LR)
 wx.page_setup.orientation = "landscape"; wx.sheet_properties.pageSetUpPr.fitToPage = True; wx.page_setup.fitToHeight = 0
 protect(wx)
+
+# ================================================================ تابات المراحل (عرض تلقائي من شيت المتابعة)
+WK = ["w_date", "w_done", "w_block", "w_dec", "w_from", "w_due", "w_status", "w_alert"]
+ELS_RD = sum([[k + "_req", k + "_new", k + "_rd"] for k, _, _ in ELEMENTS], [])
+PH_COLS = {
+    1: ["cat", "ceo", "added", "brief_plan", "mr_topic", "mr_act", "mr_st", "goal", "target", "channel", "competitor", "comp_price", "desc",
+        "size", "pack", "shelf", "usp", "cust", "cust_code", "requester", "req_date", "cust_spec", "sample_qty", "cust_due",
+        "cons_price", "trade_price", "max_cost", "tgt_margin", "fc_qty"],
+    2: ["brief_plan", "brief_act", "deadline"] + sum([[k, k + "_d"] for k, _ in ap4], []) + ["appr_n", "status", "hashem", "hashem_d",
+        "mr_st", "goal", "desc", "size", "pack", "channel", "cons_price", "trade_price", "max_cost", "tgt_margin", "cust", "cust_due"],
+    3: ["appr_date", "stage", "d_research", "d_proto", "d_test", "d_trial", "limit", "days_left", "trial_st",
+        "i_mkt", "i_qa", "i_prod", "f_mkt", "f_qa", "f_prod",
+        "t_date", "t_n", "t_rnd", "t_com", "t_taste", "t_comp", "t_texture", "t_look", "t_smell", "t_wavg", "t_res",
+        "max_cost", "act_cost", "cost_var", "cost_st", "d_deadline", "d_act", "d_mgmt", "d_st", "crom", "crom_app", "pack_rd", "crit", "calc", "nextq"],
+    4: ["trial_appr", "t_res", "t_wavg", "cost_st", "d_mgmt", "d_st", "base", "crom", "label", "crom_app", "crom_app_act", "mat_from"] + ELS_RD +
+       ["pack_rd", "crit", "pack_act"] + ["ck%d" % i for i in range(10)] + ["ck_pct", "ready", "calc", "nextq", "month", "days_to"],
+    5: ["calc", "launch_act", "diff", "eval_date", "est", "th_repeat", "th_reach", "th_vel", "th_margin", "th_returns",
+        "first", "repeat", "rep_pct", "p1", "reach", "p2", "sales3", "catavg", "vel", "p3", "margin", "th4", "p4", "returns", "p5",
+        "measured", "passed", "sug", "zd", "zd_date"],
+    6: ["launch_act", "eval_date", "rep_pct", "p1", "reach", "p2", "vel", "p3", "margin", "p4", "returns", "p5", "passed", "sug", "zd", "zd_date"],
+    7: ["stage_all", "status", "trial_st", "stage", "limit", "t_n", "t_wavg", "t_res", "max_cost", "act_cost", "cost_st", "brief_act", "appr_date"],
+}
+PH_ENTRY = {1: ("added", "دخل الخطة"), 2: ("brief_act", "البريف اتسلم"), 3: ("appr_date", "البريف اتعتمد"), 4: ("trial_appr", "التجارب اتعتمدت"),
+            5: ("launch_act", "أول فاتورة"), 6: ("zd_date", "تاريخ القرار"), 7: None}
+PH_NEXT = {1: "بيتنقل لـ (2) أول ما تكتب تاريخ تسليم البريف الفعلي",
+           2: "بيتنقل لـ (3) أول ما الأربع موافقات تبقى \"موافق\" (مرفوض = يروح متوقف)",
+           3: "بيتنقل لـ (4) أول ما تكتب تاريخ اعتماد التجارب الفعلي (فشل التذوق أو المرحلة \"فشل/متوقف\" = يروح متوقف)",
+           4: "بيتنقل لـ (5) أول ما تكتب النزول الفعلي (أول فاتورة)",
+           5: "بيتنقل لـ (6) أول ما تكتب قرار زياد بعد التقييم",
+           6: "أرشيف المنتجات اللي اتقيّمت",
+           7: "المنتجات الفاشلة أو المرفوضة أو المتوقفة — بتتحسب من طاقة الربع"}
+TABC = ["2F75B5", "7030A0", "C55A11", "BF8F00", "548235", "1F4E3D", "C00000"]
+COLD = {c["key"]: c for c in COLS}
+KEYR = rng("ph_key")
+for ph, name in enumerate(PHASES, 1):
+    wp = wb.create_sheet(name)
+    wp.sheet_view.rightToLeft = True; wp.sheet_view.zoomScale = 85; wp.sheet_properties.tabColor = TABC[ph - 1]
+    spec = [("#", "م", 5, None, "المنتج"), ("#row", "صف", 4, None, "المنتج")]
+    spec += [(k, COLD[k]["head"], COLD[k]["w"], COLD[k]["fmt"], "المنتج") for k in ["code", "name", "quarter", "type", "owner", "late", "plan_alert"]]
+    if PH_ENTRY[ph]:
+        ek, eh = PH_ENTRY[ph]
+        spec += [("#in", "دخل المرحلة (%s)" % eh, 12, "date", "المدة في المرحلة"), ("#days", "أيام في المرحلة", 9, "num", "المدة في المرحلة")]
+    spec += [(k, COLD[k]["head"], COLD[k]["w"], COLD[k]["fmt"], COLD[k]["sec"]) for k in PH_COLS[ph]]
+    spec += [(k, COLD[k]["head"], COLD[k]["w"], COLD[k]["fmt"], COLD[k]["sec"]) for k in WK + ["notes"]]
+    NC = len(spec)
+    title(wp, "%s — المنتجات اللي في المرحلة دي دلوقتي" % name,
+          "عرض تلقائي من شيت \"المتابعة\" (الإدخال هناك بس). %s." % PH_NEXT[ph], min(NC, 20))
+    wp.merge_cells(start_row=2, start_column=1, end_row=2, end_column=min(NC, 20))
+    wp["A2"] = '="عدد المنتجات: "&COUNTIF(%s,%d)&"   |   المتأخر منها: "&COUNTIFS(%s,%d,%s,"نعم")&"   |   %s"' % (
+        rng("ph_n"), ph, rng("ph_n"), ph, rng("late"), PH_NEXT[ph].replace('"', '""'))
+    wp["A2"].font = Font(name="Arial", bold=True, size=10, color="404040"); wp["A2"].alignment = RIGHT
+    j = 0
+    while j < NC:
+        e = j
+        while e + 1 < NC and spec[e + 1][4] == spec[j][4]:
+            e += 1
+        if e > j:
+            wp.merge_cells(start_row=3, start_column=j + 1, end_row=3, end_column=e + 1)
+        c = wp.cell(3, j + 1, spec[j][4]); c.fill = F_SEC; c.font = BOLD; c.alignment = CENTER
+        for k in range(j, e + 1):
+            wp.cell(3, k + 1).border = BORDER
+        j = e + 1
+    for j, (k, h, w, fmt, _) in enumerate(spec):
+        cell = wp.cell(4, j + 1, h); cell.fill = F_HEAD; cell.font = WHITE_B; cell.alignment = CENTER; cell.border = BORDER
+        wp.column_dimensions[get_column_letter(j + 1)].width = w
+    wp.row_dimensions[4].height = 62
+    wp.column_dimensions["B"].hidden = True
+    PL = dict((k, get_column_letter(j + 1)) for j, (k, *_ ) in enumerate(spec))
+    for n in range(1, LAST - FIRST + 2):
+        r = FIRST + n - 1
+        for j, (k, h, w, fmt, _) in enumerate(spec):
+            if k == "#":
+                v = '=IF($B%d="","",%d)' % (r, n)
+            elif k == "#row":
+                v = '=IFERROR(MATCH(%d,%s,0),"")' % (ph * 1000 + n, KEYR)
+            elif k == "#in":
+                v = '=IF($B{r}="","",IF(INDEX({s},$B{r})="","",INDEX({s},$B{r})))'.format(r=r, s=rng(PH_ENTRY[ph][0]))
+            elif k == "#days":
+                v = '=IF(ISNUMBER({c}{r}),IF({c}{r}>TODAY_D,"",TODAY_D-{c}{r}),"")'.format(c=PL["#in"], r=r)
+            else:
+                v = '=IF($B{r}="","",IF(INDEX({s},$B{r})="","",INDEX({s},$B{r})))'.format(r=r, s=rng(k))
+            cell = wp.cell(r, j + 1, v)
+            cell.font = Font(name="Arial", size=10, bold=(k == "name")); cell.border = BORDER
+            cell.alignment = RIGHT if k == "name" else CENTER
+            cell.number_format = FMT[fmt]
+    rr = lambda k: "%s%d:%s%d" % (PL[k], FIRST, PL[k], LAST)
+    ff = lambda k: "%s%d" % (PL[k], FIRST)
+    for k in PL:
+        if k in TXT_CF:
+            cf_text(wp, rr(k), ff(k))
+        elif k in APPR_CF:
+            wp.conditional_formatting.add(rr(k), FormulaRule(formula=['%s="موافق"' % ff(k)], **GRN))
+            wp.conditional_formatting.add(rr(k), FormulaRule(formula=['%s="مرفوض"' % ff(k)], **RED))
+        elif k.startswith("ck") and k[2:].isdigit():
+            wp.conditional_formatting.add(rr(k), FormulaRule(formula=['%s="تم"' % ff(k)], **GRN))
+            wp.conditional_formatting.add(rr(k), FormulaRule(formula=['%s="لم يتم"' % ff(k)], **RED))
+        elif k in ("w_alert",):
+            cf_text(wp, rr(k), ff(k))
+    wp.conditional_formatting.add(rr("late"), FormulaRule(formula=['%s="نعم"' % ff("late")], **RED))
+    wp.conditional_formatting.add(rr("late"), FormulaRule(formula=['%s="لا"' % ff("late")], **GRN))
+    for k, pend in [("brief_plan", "brief_act"), ("deadline", "appr_date"), ("limit", "trial_appr"), ("d_deadline", "d_mgmt"),
+                    ("calc", "launch_act"), ("pack_rd", "pack_act"), ("eval_date", "zd"), ("w_due", None)]:
+        if k in PL:
+            pc = ('INDEX(%s,$B%d)=""' % (rng(pend), FIRST)) if pend else '$%s%d<>"مغلق"' % (PL["w_status"], FIRST)
+            cf_due(wp, rr(k), ff(k), pc)
+    if "#days" in PL:
+        wp.conditional_formatting.add(rr("#days"), FormulaRule(formula=['AND(ISNUMBER(%s),%s>30)' % (ff("#days"), ff("#days"))], **YEL))
+    wp.freeze_panes = "E5"
+    wp.auto_filter.ref = "A4:%s%d" % (get_column_letter(NC), LAST)
+    protect(wp)
 
 # ================================================================ الإعدادات
 s = wb.create_sheet(SET)
