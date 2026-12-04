@@ -73,11 +73,13 @@ export class BranchesService {
     return paged(items, count, q);
   }
 
-  async get(id: string) {
+  async get(id: string, actor: AuthUser) {
     const [b] = await this.ds.query(
       `SELECT b.id, b.code, b.name_ar AS "nameAr", b.name_en AS "nameEn", b.chain, b.address, ST_Y(b.location) AS lat, ST_X(b.location) AS lng,
               b.geofence_radius_m AS "geofenceRadiusM", b.area_id AS "areaId", a.name_ar AS "areaNameAr", a.name_en AS "areaNameEn", b.status, b.visit_requirements AS "visitRequirements"
          FROM branches b JOIN areas a ON a.id = b.area_id WHERE b.id = $1 AND b.deleted_at IS NULL`, [id]);
+    const scoped = await this.scope.areaIds(actor);
+    if (b && scoped && !scoped.includes(b.areaId)) throw new AppException('FORBIDDEN');
     if (!b) throw new AppException('NOT_FOUND');
     const assortment = await this.ds.query(`SELECT s.id, s.sku_code AS "skuCode", p.name_ar AS "nameAr", p.name_en AS "nameEn" FROM branch_assortments ba JOIN skus s ON s.id = ba.sku_id JOIN products p ON p.id = s.product_id WHERE ba.branch_id = $1 ORDER BY s.sku_code`, [id]);
     return { ...b, assortment };
@@ -101,7 +103,7 @@ export class BranchesService {
   }
 
   async update(id: string, dto: BranchDto, actor: AuthUser) {
-    const before = await this.get(id);
+    const before = await this.get(id, actor);
     if (!(await this.validateInsideArea(dto.areaId, dto.lat, dto.lng))) throw new AppException('VALIDATION_FAILED', { location: 'branch location must be inside its area boundary' });
     await this.ds.query(
       `UPDATE branches SET code=$2, name_ar=$3, name_en=$4, chain=$5, address=$6, location=ST_SetSRID(ST_MakePoint($7,$8),4326), geofence_radius_m=$9, area_id=$10, status=$11, visit_requirements=$12, updated_at=now() WHERE id=$1`,
@@ -197,7 +199,7 @@ export class BranchesController {
     if (!file) throw new AppException('VALIDATION_FAILED', { file: 'xlsx file required' });
     return this.branches.import(file.buffer, q.dryRun === 'true', u);
   }
-  @Get(':id') @RequirePermissions('branches.view') get(@Param('id', ParseUUIDPipe) id: string) { return this.branches.get(id); }
+  @Get(':id') @RequirePermissions('branches.view') get(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser) { return this.branches.get(id, u); }
   @Post() @RequirePermissions('branches.manage') create(@Body() dto: BranchDto, @CurrentUser() u: AuthUser) { return this.branches.create(dto, u); }
   @Patch(':id') @RequirePermissions('branches.manage') update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: BranchDto, @CurrentUser() u: AuthUser) { return this.branches.update(id, dto, u); }
   @Delete(':id') @RequirePermissions('branches.manage') remove(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser) { return this.branches.remove(id, u); }

@@ -183,7 +183,8 @@ export class AuthService {
   async changePassword(userId: string, current: string, next: string) {
     const u = await this.ds.getRepository(User).createQueryBuilder('u').addSelect('u.passwordHash').where('u.id = :id', { id: userId }).getOneOrFail();
     if (!(await verifyPassword(u.passwordHash, current))) throw new AppException('INVALID_CREDENTIALS');
-    const errs = passwordPolicyErrors(next);
+    const errs = passwordPolicyErrors(next, u.username);
+    if (current === next) errs.push('new password must differ from the current one');
     if (errs.length) throw new AppException('VALIDATION_FAILED', errs);
     await this.ds.getRepository(User).update(userId, { passwordHash: await hashPassword(next), mustChangePassword: false });
     await this.audit.log({ actor: u, action: 'PASSWORD_CHANGED', entityType: 'user', entityId: userId });

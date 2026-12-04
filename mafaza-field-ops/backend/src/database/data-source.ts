@@ -4,6 +4,10 @@ import { ALL_ENTITIES } from './entities';
 import { SnakeNamingStrategy } from './naming.strategy';
 import * as fs from 'fs';
 import * as path from 'path';
+import { types as pgTypes } from 'pg';
+
+// Return SQL DATE columns as 'YYYY-MM-DD' strings (calendar dates have no timezone; a JS Date would shift them).
+pgTypes.setTypeParser(1082, (v: string) => v);
 
 // Minimal .env loader for CLI usage (migrations / seed) without extra deps.
 const envFile = path.resolve(process.cwd(), '.env');

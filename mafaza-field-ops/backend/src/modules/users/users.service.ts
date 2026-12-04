@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { randomBytes } from 'crypto';
-import { DataSource, EntityManager } from 'typeorm';
+import { DataSource, EntityManager, IsNull } from 'typeorm';
 import { AppException } from '../../common/errors';
 import { AuditService } from '../../common/audit/audit.service';
 import { ScopeService } from '../../common/scope/scope.service';
@@ -17,7 +17,7 @@ const PUBLIC_COLS = `u.id, u.employee_id AS "employeeId", u.username, u.full_nam
   u.locked_until AS "lockedUntil", u.failed_login_count AS "failedLoginCount", u.created_at AS "createdAt", u.preferred_language AS "preferredLanguage"`;
 
 export function generatePassword(): string {
-  return `Mf${randomBytes(9).toString('base64url')}7`;
+  return `Mf-${randomBytes(9).toString('base64url')}7`;
 }
 
 @Injectable()
@@ -66,7 +66,7 @@ export class UsersService {
 
   async create(dto: CreateUserDto, actor: AuthUser) {
     const password = dto.password ?? generatePassword();
-    const errs = passwordPolicyErrors(password);
+    const errs = passwordPolicyErrors(password, dto.username);
     if (errs.length) throw new AppException('VALIDATION_FAILED', errs);
     return this.ds.transaction(async (em) => {
       const exists = await em.query(`SELECT 1 FROM users WHERE lower(username) = lower($1) OR employee_id = $2`, [dto.username, dto.employeeId]);
@@ -133,7 +133,7 @@ export class UsersService {
       const role = (dto.role ?? 'COORDINATOR') as AssignmentRole;
       const area = await m.query(`SELECT id FROM areas WHERE id = $1 AND deleted_at IS NULL`, [dto.areaId]);
       if (!area.length) throw new AppException('NOT_FOUND', { entity: 'area' });
-      const current = await m.getRepository(AreaAssignment).find({ where: { userId, assignmentRole: role, effectiveTo: null as any } });
+      const current = await m.getRepository(AreaAssignment).find({ where: { userId, assignmentRole: role, effectiveTo: IsNull() } });
       if (current.some((c) => c.areaId === dto.areaId)) throw new AppException('DUPLICATE_ASSIGNMENT');
       const now = new Date();
       // Coordinators have exactly one current area; previous assignment is closed (history preserved).

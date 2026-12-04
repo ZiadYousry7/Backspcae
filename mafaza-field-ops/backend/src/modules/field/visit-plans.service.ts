@@ -83,7 +83,8 @@ export class VisitPlansService {
               CASE WHEN v.completed_at IS NOT NULL THEN round(extract(epoch FROM v.completed_at - v.started_at) / 60) END AS "actualDurationMin",
               (SELECT count(*)::int FROM stock_transactions t WHERE t.visit_id = v.id) AS "stockCount",
               (SELECT count(*)::int FROM oos_records o WHERE o.visit_id = v.id) AS "oosCount",
-              (SELECT json_agg(json_build_object('type', e.type, 'reason', e.reason, 'source', e.source, 'createdAt', e.created_at)) FROM visit_exceptions e WHERE e.scheduled_visit_id = sv.id) AS exceptions
+              (SELECT json_agg(json_build_object('id', e.id, 'type', e.type, 'reason', e.reason, 'source', e.source, 'createdAt', e.created_at, 'approvalId', ap.id, 'approvalStatus', ap.status))
+                 FROM visit_exceptions e LEFT JOIN approvals ap ON ap.entity_type = 'visit_exception' AND ap.entity_id = e.id WHERE e.scheduled_visit_id = sv.id) AS exceptions
          FROM scheduled_visits sv JOIN users u ON u.id = sv.coordinator_id JOIN branches b ON b.id = sv.branch_id JOIN areas a ON a.id = b.area_id
          LEFT JOIN visits v ON v.scheduled_visit_id = sv.id
         WHERE ${w.join(' AND ')} ORDER BY sv.scheduled_date DESC, u.full_name_ar, sv.visit_order LIMIT $${p.length - 1} OFFSET $${p.length}`, p);
@@ -213,7 +214,7 @@ export class VisitPlansService {
     const [{ count }] = await this.ds.query(`SELECT count(*)::int AS count FROM work_sessions s WHERE ${w.join(' AND ')}`, p);
     p.push(q.pageSize, (q.page - 1) * q.pageSize);
     const items = await this.ds.query(
-      `SELECT s.id, s.status, s.login_time AS "loginTime", s.started_at AS "startedAt", s.expires_at AS "expiresAt", s.ended_at AS "endedAt", s.end_reason AS "endReason",
+      `SELECT s.id, s.user_id AS "userId", s.status, s.login_time AS "loginTime", s.started_at AS "startedAt", s.expires_at AS "expiresAt", s.ended_at AS "endedAt", s.end_reason AS "endReason",
               s.last_location_at AS "lastLocationAt", s.pending_sync_count AS "pendingSyncCount", s.last_sync_at AS "lastSyncAt", s.risk_level AS "riskLevel",
               u.full_name_ar AS "coordinatorNameAr", u.full_name_en AS "coordinatorNameEn", u.employee_id AS "employeeId", a.name_ar AS "areaNameAr", a.name_en AS "areaNameEn",
               (SELECT count(*)::int FROM location_logs l WHERE l.session_id = s.id) AS "locationPoints"
