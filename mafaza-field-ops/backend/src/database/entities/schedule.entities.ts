@@ -85,6 +85,10 @@ export class WorkSession {
   @Column({ type: 'timestamptz', nullable: true }) lastLocationAt: Date | null;
   @Column({ type: 'varchar', length: 12, default: 'NORMAL' }) riskLevel: string;
   @Column({ type: 'jsonb', nullable: true }) riskReasons: any;
+  @Column({ default: 0 }) pendingSyncCount: number;
+  @Column({ type: 'timestamptz', nullable: true }) lastSyncAt: Date | null;
+  @Column({ type: 'timestamptz', nullable: true }) lastHeartbeatAt: Date | null;
+  @Column({ type: 'varchar', length: 20, nullable: true }) appState: string | null;
   @CreateDateColumn({ type: 'timestamptz' }) createdAt: Date;
 }
 

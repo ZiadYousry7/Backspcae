@@ -32,7 +32,7 @@ export class LocationLog {
   @Column({ type: 'smallint', nullable: true }) batteryLevel: number | null;
 }
 
-export enum AttachmentStatus { PENDING_LINK = 'PENDING_LINK', LINKED = 'LINKED', REJECTED = 'REJECTED' }
+export enum AttachmentStatus { PENDING_LINK = 'PENDING_LINK', LINKED = 'LINKED', REJECTED = 'REJECTED', PURGED = 'PURGED' }
 
 @Entity('attachments')
 export class Attachment {

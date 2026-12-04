@@ -47,7 +47,7 @@ export class PushService implements OnModuleInit, OnModuleDestroy {
       if (r.push_token && this.cfg.fcm.projectId && this.cfg.fcm.serviceAccountJson) {
         status = (await this.sendFcm(r.push_token, r.title_ar, r.body ?? '', { type: r.type, notificationId: r.id })) ? 'SENT' : 'FAILED';
       }
-      await this.ds.query(`UPDATE notifications SET push_status = $2, channel = CASE WHEN $2 = 'SENT' THEN 'PUSH' ELSE channel END WHERE id = $1`, [r.id, status]);
+      await this.ds.query(`UPDATE notifications SET push_status = $2::varchar, channel = CASE WHEN $2::varchar = 'SENT' THEN 'PUSH' ELSE channel END WHERE id = $1`, [r.id, status]);
     }
   }
 
