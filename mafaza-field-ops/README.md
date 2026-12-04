@@ -22,6 +22,7 @@ Field-coordinator management for retail branches. The system covers sign-in, wor
 | [UI-UX](docs/UI-UX.md) | Screens, language/RTL rules, status colours |
 | [PRIVACY](docs/PRIVACY.md) | What is collected, when, who sees it, retention |
 | [LIMITATIONS](docs/LIMITATIONS.md) | Known limits and risks of V1 (read before go-live) |
+| [DEMO](docs/DEMO.md) | Final demonstration script |
 | [templates/](docs/templates) | Excel import templates (branches, products) |
 
 ## Quick start (development)
