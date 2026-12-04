@@ -1,0 +1,28 @@
+# HTTPS is automatic (Let's Encrypt) for real domains; "localhost" names get a local internal certificate.
+{
+	email {$ACME_EMAIL}
+}
+
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+}
+
+# Web portal (supervisors, management, admins)
+{$WEB_DOMAIN} {
+	import security
+	reverse_proxy web:3000
+}
+
+# Mobile API (Swagger is disabled in production: SWAGGER_ENABLED=false)
+{$API_DOMAIN} {
+	import security
+	reverse_proxy backend:4000
+}

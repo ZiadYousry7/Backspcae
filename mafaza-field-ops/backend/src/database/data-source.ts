@@ -18,11 +18,24 @@ if (fs.existsSync(envFile)) {
   }
 }
 
+/**
+ * TLS to PostgreSQL. Certificates are VERIFIED by default; provide the provider's CA with DATABASE_SSL_CA
+ * (PEM text or a file path). Skipping verification needs an explicit DATABASE_SSL_INSECURE=true (not for production).
+ */
+function sslOptions(): false | import('tls').TlsOptions {
+  if (process.env.DATABASE_SSL !== 'true') return false;
+  const ca = process.env.DATABASE_SSL_CA;
+  const caPem = ca ? (ca.includes('BEGIN CERTIFICATE') ? ca : fs.readFileSync(ca, 'utf8')) : undefined;
+  const insecure = process.env.DATABASE_SSL_INSECURE === 'true';
+  if (insecure && process.env.NODE_ENV === 'production') throw new Error('DATABASE_SSL_INSECURE is not allowed in production');
+  return { rejectUnauthorized: !insecure, ...(caPem ? { ca: caPem } : {}) };
+}
+
 export function buildDataSourceOptions(url = process.env.DATABASE_URL): DataSourceOptions {
   return {
     type: 'postgres',
     url,
-    ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    ssl: sslOptions(),
     entities: ALL_ENTITIES,
     migrations: [path.join(__dirname, 'migrations', '*.{ts,js}')],
     namingStrategy: new SnakeNamingStrategy(),
