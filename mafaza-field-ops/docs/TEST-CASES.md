@@ -38,7 +38,7 @@ All 18 are automated. API: `backend/test/acceptance.e2e-spec.ts` runs a real ser
 | Other | lockout, username enumeration, mass-assignment, injection as data, no stack traces, security headers |
 
 ## 3. Administration tests (`backend/test/admin.e2e-spec.ts`, 7 tests)
-User creation with a one-time temporary password, area reassignment history, password policy, disable/enable with audit, supervisor branch scope, schedule dates, calendar windows.
+User creation with a one-time temporary password, area reassignment history, password policy, disable/enable with audit, supervisor branch scope, schedule dates, calendar windows, temporary password blocked by the API until changed.
 
 ## 4. Mobile tests (`mobile/test`, 24 tests)
 * `integrity_test.dart`: canonical JSON, hashes and HMAC match the server's vectors byte for byte (Arabic text, control characters, numbers).

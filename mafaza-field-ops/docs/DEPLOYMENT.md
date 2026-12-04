@@ -67,7 +67,7 @@ Phone settings to brief coordinators on: location "Allow all the time", battery 
 ./scripts/restore.sh /var/backups/mafaza/mafaza-<ts>.tar.gz.enc   # asks you to type RESTORE
 ```
 * Schedule `backup.sh` nightly via cron (see the script header) and copy `BACKUP_DIR` off-site.
-* **Test a restore every month** on a staging server.
+* **Test a restore every month** on a staging server. Drill done at hand-over on the Docker stack: backup encrypted, a tampered file refused, database rows and photos returned exactly to the backup point, health green after restore.
 * Targets: RPO ≤ 24 h (nightly backups). For a smaller RPO, use a managed PostgreSQL with point-in-time recovery. RTO about 1 h.
 
 ## 7. Upgrades and rollback

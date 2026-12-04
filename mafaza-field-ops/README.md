@@ -55,7 +55,7 @@ docker compose exec backend node dist/database/seeds/seed.js         # roles, pe
 | Suite | Command | Result at hand-over |
 |---|---|---|
 | Backend unit | `cd backend && npm run test:unit` | 45 passed |
-| Backend API e2e (acceptance, security, admin) | `cd backend && npm run test:e2e` | 50 passed |
+| Backend API e2e (acceptance, security, admin) | `cd backend && npm run test:e2e` | 51 passed |
 | Web build + type check | `cd web && npm run build` | passes |
 | Mobile analyze + tests | `cd mobile && flutter analyze && flutter test` | 0 issues, 24 passed |
 

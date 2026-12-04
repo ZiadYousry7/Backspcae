@@ -20,11 +20,11 @@ Read this before go-live. Each item says what can happen and what to do about it
 ## 3. Verification status at hand-over
 | Item | Status |
 |---|---|
-| Backend: 45 unit + 50 API end-to-end tests, including all 18 acceptance scenarios | Pass |
+| Backend: 45 unit + 51 API end-to-end tests, including all 18 acceptance scenarios | Pass |
 | Web portal: production build; browser-tested in Arabic and English for admin and supervisor roles | Pass |
 | Mobile: static analysis (0 issues) + 24 tests, including full UI flows against a fake API | Pass |
 | Mobile on **real Android and iOS devices** | **Not yet done.** The build environment had no Android SDK / Xcode. CI builds the APK and iOS app; run the manual checklist in [TEST-CASES §5](TEST-CASES.md) on at least 2 Android brands and 1 iPhone before rollout. |
-| Docker stack | Built and started; see the [DEPLOYMENT](DEPLOYMENT.md) smoke test |
+| Docker production stack (Caddy HTTPS, API, portal, PostGIS, Redis) | Pass: migrations auto-applied; only the admin is seeded; the admin is blocked until the temporary password is changed; httpOnly + Secure cookies; cross-site requests refused; Swagger off; database and Redis not exposed; backup → restore drill exact (DB + photos) |
 | Map tiles | The portal uses OpenStreetMap tiles. For heavy production use, switch to a commercial tile provider (OSM's usage policy). |
 
 ## 4. Operational dependencies

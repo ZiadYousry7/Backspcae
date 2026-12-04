@@ -76,3 +76,24 @@ describe('Visit planning data for the portal', () => {
     expect(cal.some((c: any) => c.days.some((d: any) => d.windows.length > 0))).toBe(true);
   });
 });
+
+describe('Temporary password is enforced by the server, not only the UI', () => {
+  it('blocks every endpoint except me / change-password / logout until the password is changed', async () => {
+    const uname = `e2e_tmp_${Date.now().toString(36)}`;
+    const created = await admin.post('/users', { employeeId: `T-${uname.slice(-6)}`, username: uname, fullNameAr: 'مشرف مؤقت', userType: 'SUPERVISOR' });
+    expect(created.status).toBe(201);
+    const temp = created.body.data.temporaryPassword;
+    const login = await new Api().post('/auth/login', { username: uname, password: temp, client: 'WEB' });
+    expect(login.status).toBe(200);
+    expect(login.body.data.mustChangePassword).toBe(true);
+    const u = new Api(login.body.data.accessToken);
+
+    const blocked = await u.get('/branches');
+    expect(blocked.status).toBe(403);
+    expect(blocked.body.error.code).toBe('PASSWORD_CHANGE_REQUIRED');
+    expect((await u.get('/auth/me')).status).toBe(200);
+
+    expect((await u.post('/auth/change-password', { currentPassword: temp, newPassword: 'Str0ng!Pass#2026' })).status).toBe(200);
+    expect((await u.get('/branches')).status).toBe(200);
+  });
+});

@@ -3,7 +3,7 @@ import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { DataSource } from 'typeorm';
 import { AppException } from '../errors';
-import { AuthUser, IS_PUBLIC, PERMS_KEY } from './decorators';
+import { ALLOW_PENDING_PASSWORD, AuthUser, IS_PUBLIC, PERMS_KEY } from './decorators';
 import { User, UserStatus } from '../../database/entities';
 import { AuditService } from '../audit/audit.service';
 
@@ -39,6 +39,10 @@ export class AuthGuard implements CanActivate {
     if (revoked.length) throw new AppException('TOKEN_INVALID');
     const user: AuthUser = { ...base, client: payload.cl, deviceId: payload.did ?? null, familyId: payload.fam };
     req.user = user;
+    // A temporary password must be replaced before the account can do anything else (enforced here, not only in the apps).
+    if (user.mustChangePassword && !this.reflector.getAllAndOverride<boolean>(ALLOW_PENDING_PASSWORD, [ctx.getHandler(), ctx.getClass()])) {
+      throw new AppException('PASSWORD_CHANGE_REQUIRED');
+    }
     const required = this.reflector.getAllAndOverride<string[]>(PERMS_KEY, [ctx.getHandler(), ctx.getClass()]) ?? [];
     const clientPerm = user.client === 'MOBILE' ? 'mobile.access' : 'web.access';
     const missing = [clientPerm, ...required].filter((p) => !user.permissions.has(p));
@@ -56,7 +60,7 @@ export class AuthGuard implements CanActivate {
     if (!u || u.status !== UserStatus.ACTIVE) throw new AppException('TOKEN_INVALID');
     const rows: { code: string }[] = await this.ds.query(
       `SELECT DISTINCT p.code FROM user_roles ur JOIN role_permissions rp ON rp.role_id = ur.role_id JOIN permissions p ON p.id = rp.permission_id WHERE ur.user_id = $1`, [id]);
-    const user = { id: u.id, username: u.username, userType: u.userType, fullNameAr: u.fullNameAr, fullNameEn: u.fullNameEn, permissions: new Set(rows.map((r) => r.code)) };
+    const user = { id: u.id, username: u.username, userType: u.userType, fullNameAr: u.fullNameAr, fullNameEn: u.fullNameEn, mustChangePassword: u.mustChangePassword, permissions: new Set(rows.map((r) => r.code)) };
     AuthGuard.cache.set(id, { at: Date.now(), user });
     return user;
   }

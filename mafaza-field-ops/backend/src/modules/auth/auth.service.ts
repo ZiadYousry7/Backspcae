@@ -187,6 +187,7 @@ export class AuthService {
     if (current === next) errs.push('new password must differ from the current one');
     if (errs.length) throw new AppException('VALIDATION_FAILED', errs);
     await this.ds.getRepository(User).update(userId, { passwordHash: await hashPassword(next), mustChangePassword: false });
+    AuthGuard.invalidate(userId); // lift the "change temporary password" restriction immediately
     await this.audit.log({ actor: u, action: 'PASSWORD_CHANGED', entityType: 'user', entityId: userId });
     return { changed: true };
   }

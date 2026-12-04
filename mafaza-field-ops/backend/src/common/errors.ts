@@ -9,6 +9,7 @@ export const ERRORS = {
   UNAUTHENTICATED: [401, 'Authentication required', 'يجب تسجيل الدخول'],
   TOKEN_INVALID: [401, 'Invalid or expired token', 'رمز الدخول غير صالح أو منتهي'],
   TOKEN_REUSED: [401, 'Refresh token reuse detected; all sessions revoked', 'تم اكتشاف إعادة استخدام رمز التجديد وتم إلغاء الجلسات'],
+  PASSWORD_CHANGE_REQUIRED: [403, 'You must change your temporary password first', 'يجب تغيير كلمة المرور المؤقتة أولاً'],
   FORBIDDEN: [403, 'You do not have permission for this action', 'ليس لديك صلاحية لتنفيذ هذا الإجراء'],
   CLIENT_NOT_ALLOWED: [403, 'This account cannot use this application', 'هذا الحساب غير مسموح له باستخدام هذا التطبيق'],
   DEVICE_REQUIRED: [400, 'Device information is required', 'بيانات الجهاز مطلوبة'],

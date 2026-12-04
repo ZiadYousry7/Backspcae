@@ -19,6 +19,9 @@ async function req<T>(method: string, path: string, body?: unknown, raw = false)
   const j = await r.json().catch(() => null);
   if (!r.ok || !j?.success) {
     const e = j?.error ?? {};
+    if (e.code === 'PASSWORD_CHANGE_REQUIRED' && typeof window !== 'undefined' && window.location.pathname !== '/account') {
+      window.location.href = '/account?mustChange=1';
+    }
     throw new ApiError(r.status, e.code ?? 'INTERNAL', e.message ?? `HTTP ${r.status}`, e.messageAr, e.details);
   }
   return { data: j.data as T, meta: j.meta };

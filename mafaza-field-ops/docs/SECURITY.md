@@ -6,7 +6,7 @@
 | Area | Control |
 |---|---|
 | Transport | HTTPS only (Caddy, automatic certificates, HSTS). Release mobile builds refuse `http://`. Android `usesCleartextTraffic=false`; iOS ATS on. |
-| Passwords | argon2id hashes. Policy: ≥ 10 characters with upper, lower, digit and symbol, and must not contain the username (enforced on the server). Temporary passwords must be changed at first login. Lockout after 5 failures for 15 min. Login errors don't reveal whether a username exists. |
+| Passwords | argon2id hashes. Policy: ≥ 10 characters with upper, lower, digit and symbol, and must not contain the username (enforced on the server). Temporary passwords must be changed at first login: until then the API refuses every request except profile, change-password and logout (`PASSWORD_CHANGE_REQUIRED`), so skipping the screen does not help. Lockout after 5 failures for 15 min. Login errors don't reveal whether a username exists. |
 | Tokens | 15-min JWT access tokens plus rotating refresh tokens (stored hashed). Reusing a refresh token revokes the whole token family. Web tokens live only in `httpOnly; Secure; SameSite=Strict` cookies; browser JavaScript never sees them. Mobile tokens are kept in the Keychain/Keystore (`first_unlock_this_device`, not backed up). |
 | Authorization | Server-side RBAC (permissions per role) plus data scope (supervisor: own areas and team; coordinator: own data). Coordinators can't use the portal; web users can't use mobile endpoints. Role changes need `roles.manage`; nobody can grant a permission they don't have. |
 | Devices | One authorized device per coordinator. A new device needs supervisor/admin approval, and its id is shown in the app. Revoked devices are refused immediately. |
