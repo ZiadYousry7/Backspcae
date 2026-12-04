@@ -8,7 +8,7 @@ import { Badge, Button, Card, ErrorBox, Field, Input, Modal, PageHeader, Select,
 import { api, qs } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
-import { addDays, LK, todayCairo, useLookup } from '@/lib/lookups';
+import { addDays, LK, todayCairo, useLookup, useUnitName } from '@/lib/lookups';
 
 const STATUSES = ['PLANNED', 'IN_PROGRESS', 'COMPLETED', 'MISSED', 'BRANCH_CLOSED', 'CANCELLED', 'RESCHEDULED'];
 
@@ -52,11 +52,11 @@ export default function Visits() {
         { key: 'c', header: t('coordinator'), render: (r: any) => n(r, 'coordinatorName') },
         { key: 'b', header: t('branch'), render: (r: any) => <span>{r.branchCode} · {n(r, 'branchName')}<br /><span className="text-xs text-slate-500">{n(r, 'areaName')}{r.source !== 'PLANNED' ? ` · ${r.source}` : ''}</span></span> },
         { key: 'w', header: t('visits.window'), render: (r: any) => <span className="num">{r.startTime}–{r.endTime}</span> },
-        { key: 'a', header: t('visits.actual'), render: (r: any) => r.actualStart ? <span className="text-xs">{fmtDate(r.actualStart)}{r.actualEnd ? ` → ${fmtDate(r.actualEnd).slice(-5)}` : ''}{r.actualDurationMin !== null ? ` (${r.actualDurationMin}m)` : ''}<br />
-          {r.isLate && <Badge value="WARNING" label={`${t('visits.late')} ${r.lateMinutes}m`} />} {r.verificationStatus && <Badge value={r.verificationStatus} />} {r.offline && <Badge value="INFO" label={t('offline')} />}</span> : '—' },
+        { key: 'a', header: t('visits.actual'), render: (r: any) => r.actualStart ? <span className="text-xs">{fmtDate(r.actualStart)}{r.actualEnd ? ` → ${fmtDate(r.actualEnd).slice(-5)}` : ''}{r.actualDurationMin !== null ? ` (${t('minutes', { n: r.actualDurationMin })})` : ''}<br />
+          {r.isLate && <Badge value="WARNING" label={`${t('visits.late')} ${t('minutes', { n: r.lateMinutes })}`} />} {r.verificationStatus && <Badge value={r.verificationStatus} />} {r.offline && <Badge value="INFO" label={t('offline')} />}</span> : '—' },
         { key: 'x', header: `${t('kpi.stock')} / OOS`, render: (r: any) => <span className="num">{r.stockCount} / {r.oosCount}</span> },
         { key: 's', header: t('status'), render: (r: any) => <span><Badge value={r.status} />{(r.exceptions ?? []).map((e: any) => <div key={e.id} className="mt-1 text-[11px]">
-          <span className="text-slate-600">{t(`st.${e.type}`) || e.type}: {e.reason}</span>
+          <span className="text-slate-600">{t(`st.${e.type}`) || e.type}: {e.source === 'SYSTEM' && e.metadata?.lateMinutes !== undefined ? t('visits.lateBy', { n: e.metadata.lateMinutes }) : e.reason}</span>
           {e.approvalStatus && <Badge value={e.approvalStatus} />}
           {e.approvalStatus === 'PENDING' && can('visits.manage') && <span className="ms-1 inline-flex gap-1">
             <Button size="sm" onClick={(ev) => { ev.stopPropagation(); decide(e.approvalId, 'APPROVED'); }}>✓</Button>
@@ -201,6 +201,7 @@ function ExceptionModal({ sv, onClose, onDone }: { sv: any; onClose: () => void;
 
 function VisitDetail({ id, onClose }: { id: string; onClose: () => void }) {
   const { t, n, fmtDate, fmtNum } = useI18n();
+  const unitName = useUnitName();
   const { data: v, error, reload } = useFetch<any>(`/visits/${id}`);
   const [tx, setTx] = useState<{ kind: 'stock' | 'oos'; id: string } | null>(null);
   if (!v) return <Modal open title="…" onClose={onClose}><ErrorBox error={error} /></Modal>;
@@ -225,7 +226,7 @@ function VisitDetail({ id, onClose }: { id: string; onClose: () => void }) {
       <div className="mt-3 grid gap-3 md:grid-cols-2">
         <Card title={`${t('kpi.stock')} (${v.stock.length})`}><DataTable rows={v.stock} onRowClick={(r: any) => setTx({ kind: 'stock', id: r.id })} columns={[
           { key: 's', header: t('sku'), render: (r: any) => <span>{r.skuCode}<br /><span className="text-xs text-slate-500">{n(r, 'productName')}</span></span> },
-          { key: 'q', header: t('quantity'), render: (r: any) => <span className="num">{fmtNum(r.quantity)} {r.unitCode}</span> },
+          { key: 'q', header: t('quantity'), render: (r: any) => <span className="num">{fmtNum(r.quantity)} {unitName(r.unitCode)}</span> },
           { key: 'st', header: t('status'), render: (r: any) => <span><Badge value={r.status} />{r.flagged && <Badge value="WARNING" label={t('flagged')} />}</span> },
         ]} /></Card>
         <Card title={`${t('kpi.oos')} (${v.oos.length})`}><DataTable rows={v.oos} onRowClick={(r: any) => setTx({ kind: 'oos', id: r.id })} columns={[

@@ -32,7 +32,7 @@ A rate whose denominator is 0 is shown as "—", not 0 %.
 ## 3. Reports
 | Report | Content | Formats |
 |---|---|---|
-| Dashboard (`/dashboard`) | Today in Cairo time: coordinators, sessions, visits, completion %, stock/OOS counts, 7-day trend, top OOS SKUs, recent alerts | screen |
+| Dashboard (`/dashboard`) | Today in Cairo time: coordinators, sessions, visits, completion %, stock/OOS counts (accepted only, as in reports; records under review are shown in their own card), 7-day trend, top OOS SKUs, recent alerts | screen |
 | Daily (`/reports/daily`) | Per coordinator per day: planned / completed / missed visits, completion %, stock and OOS records | Excel, CSV, PDF |
 | Coordinators (`/reports/coordinators`) | Scheduled days, days worked, on-time days, login compliance %, visit completion %, late visits, availability / OOS % | Excel, CSV, PDF |
 | Branches (`/reports/branches`) | Per branch: checks by category, availability %, OOS %, not listed | Excel, CSV, PDF |

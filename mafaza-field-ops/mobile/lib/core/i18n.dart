@@ -7,6 +7,10 @@ class S {
   static S of(BuildContext context) => S(Localizations.localeOf(context).languageCode == 'en' ? 'en' : 'ar');
   bool get isAr => lang == 'ar';
   bool has(String k) => _en.containsKey(k);
+  /// Event type (STOCK, VISIT_START, ...) as a readable name.
+  String ev(Object? type) => has('ev.$type') ? t('ev.$type') : '$type';
+  /// Server result / rejection code as a readable reason; falls back to the server's message (English) or the code.
+  String rc(Object? code, [Object? message]) => has('rc.$code') ? t('rc.$code') : (has('$code') ? t('$code') : (message ?? code).toString());
   String t(String k, [Map<String, Object?> vars = const {}]) {
     var s = (lang == 'en' ? _en[k] : _ar[k]) ?? _en[k] ?? k;
     vars.forEach((key, v) => s = s.replaceAll('{$key}', '$v'));
@@ -52,6 +56,28 @@ const _en = <String, String>{
   'st.ACCEPTED': 'Accepted', 'st.REJECTED': 'Rejected', 'st.REQUIRES_REVIEW': 'Under review', 'st.DUPLICATE': 'Duplicate', 'st.PENDING': 'Pending sync',
   'r.NOT_AVAILABLE': 'Not available', 'r.EMPTY_SHELF': 'Empty shelf', 'r.WAREHOUSE_SHORTAGE': 'Warehouse shortage', 'r.DELIVERY_DELAY': 'Delivery delay', 'r.PRODUCT_DISCONTINUED': 'Discontinued', 'r.NOT_LISTED': 'Not listed', 'r.OTHER': 'Other',
   'o.ZERO_PHYSICAL_STOCK': 'Zero physical stock', 'o.NOT_AVAILABLE_FOR_SALE': 'Not available for sale', 'o.NOT_LISTED': 'Not listed at branch',
+  'ev.STOCK': 'Stock count',
+  'ev.OOS': 'Out of stock',
+  'ev.VISIT_START': 'Visit started',
+  'ev.VISIT_COMPLETE': 'Visit completed',
+  'ev.BRANCH_CLOSED': 'Branch closed',
+  'rc.DUPLICATE': 'Already received',
+  'rc.NOT_PROCESSED': 'Not processed yet',
+  'rc.ATTACHMENT_PENDING': 'Waiting for the photo upload',
+  'rc.PHOTO_REQUIRED': 'Photo is required',
+  'rc.CHAIN_BROKEN': 'Offline record chain broken',
+  'rc.CHAIN_GAP': 'Offline records missing in sequence',
+  'rc.CHAIN_REPLAY_OR_FORK': 'Record replayed or forked',
+  'rc.HASH_MISMATCH': 'Record was altered',
+  'rc.SIGNATURE_INVALID': 'Invalid signature',
+  'rc.OUTSIDE_OFFLINE_AUTHORIZATION': 'Outside the offline window',
+  'rc.NOT_FOUND': 'Not found',
+  'rc.CONFLICT': 'Conflicts with an existing record',
+  'rc.VALIDATION_FAILED': 'Invalid data',
+  'rc.LOCATION_REQUIRED': 'Location is required',
+  'rc.SERVER_ERROR': 'Server error, will retry',
+  'rc.DEVICE_NOT_AUTHORIZED': 'Device not authorized',
+  'rc.CLIENT_NOT_ALLOWED': 'Not allowed from this app',
 };
 const _ar = <String, String>{
   'netError': 'لا يوجد اتصال بالخادم.', 'loc.SERVICE_DISABLED': 'خدمات الموقع متوقفة. قم بتشغيلها.', 'loc.PERMISSION_DENIED': 'تم رفض إذن الموقع.',
@@ -85,4 +111,26 @@ const _ar = <String, String>{
   'st.ACCEPTED': 'مقبول', 'st.REJECTED': 'مرفوض', 'st.REQUIRES_REVIEW': 'قيد المراجعة', 'st.DUPLICATE': 'مكرر', 'st.PENDING': 'بانتظار المزامنة',
   'r.NOT_AVAILABLE': 'غير متوفر', 'r.EMPTY_SHELF': 'رف فارغ', 'r.WAREHOUSE_SHORTAGE': 'نقص في المخزن', 'r.DELIVERY_DELAY': 'تأخر التوريد', 'r.PRODUCT_DISCONTINUED': 'منتج متوقف', 'r.NOT_LISTED': 'غير مُدرج', 'r.OTHER': 'أخرى',
   'o.ZERO_PHYSICAL_STOCK': 'رصيد فعلي صفر', 'o.NOT_AVAILABLE_FOR_SALE': 'غير متاح للبيع', 'o.NOT_LISTED': 'غير مُدرج بالفرع',
+  'ev.STOCK': 'جرد مخزون',
+  'ev.OOS': 'عدم توفر',
+  'ev.VISIT_START': 'بدء زيارة',
+  'ev.VISIT_COMPLETE': 'إنهاء زيارة',
+  'ev.BRANCH_CLOSED': 'الفرع مغلق',
+  'rc.DUPLICATE': 'تم استلامه مسبقاً',
+  'rc.NOT_PROCESSED': 'لم تتم معالجته بعد',
+  'rc.ATTACHMENT_PENDING': 'بانتظار رفع الصورة',
+  'rc.PHOTO_REQUIRED': 'الصورة مطلوبة',
+  'rc.CHAIN_BROKEN': 'انقطاع في سلسلة السجلات',
+  'rc.CHAIN_GAP': 'سجلات مفقودة في التسلسل',
+  'rc.CHAIN_REPLAY_OR_FORK': 'سجل مكرر أو متفرع',
+  'rc.HASH_MISMATCH': 'تم تعديل السجل',
+  'rc.SIGNATURE_INVALID': 'توقيع غير صالح',
+  'rc.OUTSIDE_OFFLINE_AUTHORIZATION': 'خارج فترة العمل دون اتصال',
+  'rc.NOT_FOUND': 'غير موجود',
+  'rc.CONFLICT': 'يتعارض مع سجل موجود',
+  'rc.VALIDATION_FAILED': 'بيانات غير صالحة',
+  'rc.LOCATION_REQUIRED': 'الموقع مطلوب',
+  'rc.SERVER_ERROR': 'خطأ في الخادم، ستتم إعادة المحاولة',
+  'rc.DEVICE_NOT_AUTHORIZED': 'الجهاز غير معتمد',
+  'rc.CLIENT_NOT_ALLOWED': 'غير مسموح من هذا التطبيق',
 };

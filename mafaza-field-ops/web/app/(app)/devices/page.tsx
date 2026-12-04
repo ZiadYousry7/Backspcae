@@ -42,7 +42,7 @@ export default function Devices() {
       <DataTable rows={p.rows} loading={p.loading} columns={[
         { key: 'u', header: t('coordinator'), render: (r: any) => <span>{n(r, 'fullName')}<br /><span className="text-xs text-slate-500">{r.username} · {r.employeeId}</span></span> },
         { key: 'd', header: t('device'), render: (r: any) => <span>{r.model} <span className="text-xs text-slate-500">{r.platform} {r.osVersion} · v{r.appVersion}</span><br /><span className="num text-[11px] text-slate-400">{r.deviceUid}</span></span> },
-        { key: 'at', header: 'Attestation', render: (r: any) => <Badge value={r.attestationStatus === 'PASS' ? 'VERIFIED' : r.attestationStatus === 'FAIL' ? 'CRITICAL' : 'INFO'} label={r.attestationStatus} /> },
+        { key: 'at', header: t('col.attestation'), render: (r: any) => <Badge value={r.attestationStatus === 'PASS' ? 'VERIFIED' : r.attestationStatus === 'FAIL' ? 'CRITICAL' : 'INFO'} label={t(`att.${r.attestationStatus}`)} /> },
         { key: 'l', header: t('lastSeen'), render: (r: any) => <span className="text-xs">{fmtDate(r.lastSeenAt)}</span> },
         { key: 's', header: t('status'), render: (r: any) => <span><Badge value={r.status} />{r.revokeReason && <><br /><span className="text-[11px] text-slate-500">{r.revokeReason}</span></>}</span> },
         { key: 'a', header: t('actions'), render: devActions },

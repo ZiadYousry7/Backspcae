@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import { useI18n } from './i18n';
 
 const cache = new Map<string, Promise<any[]>>();
 /** Cached reference lists for filters and forms (scoped server-side to what the user may see). */
@@ -29,3 +30,10 @@ export const LK = {
 };
 export const todayCairo = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
 export const addDays = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+
+/** Unit code → unit name in the current language (falls back to the code while the list loads). */
+export function useUnitName() {
+  const units = useLookup<any>(LK.units);
+  const { n } = useI18n();
+  return (code?: string | null) => { const u = units.find((x) => x.code === code); return u ? n(u) : code ?? ''; };
+}

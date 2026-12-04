@@ -52,13 +52,13 @@ class _HistoryState extends ConsumerState<HistoryTab> {
                 ListTile(
                   dense: true,
                   leading: Icon(r['type'] == 'OOS' ? Icons.remove_shopping_cart : (r['type'] == 'STOCK' ? Icons.inventory_2 : Icons.event_note)),
-                  title: Text(r['skuCode'] != null ? '${r['skuCode']} · ${s.n(r, 'productName')}' : '${r['type']}'),
+                  title: Text(r['skuCode'] != null ? '${r['skuCode']} · ${s.n(r, 'productName')}' : s.ev(r['type'])),
                   subtitle: Text([
                     dhm(r['eventAt']),
                     if (r['branchNameAr'] != null) s.n(r, 'branchName'),
-                    if (r['quantity'] != null) '${s.t('quantity')}: ${r['quantity']} ${r['unitCode']}',
+                    if (r['quantity'] != null) '${s.t('quantity')}: ${r['quantity']} ${st.unitName(r['unitCode'], s)}',
                     if (r['reason'] != null) s.t('r.${r['reason']}'),
-                    if (r['code'] != null) '${r['code']}',
+                    if (r['code'] != null) s.rc(r['code'], r['message']),
                   ].join(' · ')),
                   trailing: StatusChip('${r['status']}'),
                 ),
@@ -75,8 +75,8 @@ class _HistoryState extends ConsumerState<HistoryTab> {
     return ListTile(
       dense: true,
       leading: Icon(e.status == OutboxStatus.pending ? Icons.schedule : Icons.info_outline),
-      title: Text('${e.type}${sku != null ? ' · ${sku['skuCode']} ${s.n(sku)}' : ''}'),
-      subtitle: Text([dhm(e.createdAt), if (p['quantity'] != null) '${p['quantity']} ${p['unitCode']}', if (e.code != null) '${e.code}', if (e.message != null) '${e.message}'].join(' · ')),
+      title: Text('${s.ev(e.type)}${sku != null ? ' · ${sku['skuCode']} ${s.n(sku)}' : ''}'),
+      subtitle: Text([dhm(e.createdAt), if (p['quantity'] != null) '${p['quantity']} ${ref.read(appProvider).unitName(p['unitCode'], s)}', if (e.code != null) s.rc(e.code, e.message)].join(' · ')),
       trailing: StatusChip(_statusKey[e.status]!),
     );
   }

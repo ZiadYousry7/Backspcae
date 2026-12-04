@@ -40,7 +40,7 @@ All 18 are automated. API: `backend/test/acceptance.e2e-spec.ts` runs a real ser
 ## 3. Administration tests (`backend/test/admin.e2e-spec.ts`, 7 tests)
 User creation with a one-time temporary password, area reassignment history, password policy, disable/enable with audit, supervisor branch scope, schedule dates, calendar windows, temporary password blocked by the API until changed.
 
-## 4. Mobile tests (`mobile/test`, 24 tests)
+## 4. Mobile tests (`mobile/test`, 28 tests)
 * `integrity_test.dart`: canonical JSON, hashes and HMAC match the server's vectors byte for byte (Arabic text, control characters, numbers).
 * `sync_test.dart`: online accept, rejection not queued, offline chain, 5xx queued, expired authorization, photo-first sync, RETRY ordering, final statuses, queue-behind-pending, network failure, GPS point upload.
 * `app_flow_test.dart` (real screens against a fake API):
@@ -50,6 +50,7 @@ User creation with a one-time temporary password, area reassignment history, pas
   * full field day;
   * logout keeps unsynced records, and another user is blocked;
   * expired offline authorization.
+* `cairo_time_test.dart`: times always shown in Cairo time whatever the phone's time zone (winter UTC+2, summer UTC+3, both change-over nights).
 
 ## 5. Manual device checklist (before each release, Android **and** iOS)
 | # | Check | Pass when |

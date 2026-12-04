@@ -8,7 +8,7 @@ import { useI18n } from '@/lib/i18n';
 
 type Tab = 'stock' | 'oos' | 'visits' | 'security' | 'syncRejected';
 export default function Reviews() {
-  const { t, n, fmtDate, err } = useI18n();
+  const { t, n, fmtDate, err, risk } = useI18n();
   const { data, error, reload, loading } = useFetch<Record<Tab, any[]>>('/reviews/queue');
   const [tab, setTab] = useState<Tab>('stock');
   const [sel, setSel] = useState<{ kind: 'stock' | 'oos'; id: string } | null>(null);
@@ -18,8 +18,8 @@ export default function Reviews() {
     if (!note) return;
     try { await api.post(path, { decision, note }); toast(t('saved')); reload(); } catch (e) { toast(err(e), 'err'); }
   };
-  const reasons = (r: any) => <ul className="text-xs">{(r.riskReasons ?? r.reasons ?? r.integrityIssues ?? []).map((x: any, i: number) => <li key={i}>{typeof x === 'string' ? x : `${x.code}${x.detail ? ` — ${x.detail}` : ''}`}</li>)}</ul>;
-  const tabs: { k: Tab; label: string }[] = [{ k: 'stock', label: t('nav.stock') }, { k: 'oos', label: t('nav.oos') }, { k: 'visits', label: t('nav.visits') }, { k: 'security', label: t('kpi.suspicious') }, { k: 'syncRejected', label: 'Sync' }];
+  const reasons = (r: any) => <ul className="text-xs">{(r.riskReasons ?? r.reasons ?? r.integrityIssues ?? []).map((x: any, i: number) => <li key={i}>{risk(x)}</li>)}</ul>;
+  const tabs: { k: Tab; label: string }[] = [{ k: 'stock', label: t('nav.stock') }, { k: 'oos', label: t('nav.oos') }, { k: 'visits', label: t('nav.visits') }, { k: 'security', label: t('kpi.suspicious') }, { k: 'syncRejected', label: t('review.syncTab') }];
   const rows = data?.[tab] ?? [];
   const cols: Record<Tab, any[]> = {
     stock: [], oos: [],
@@ -34,8 +34,8 @@ export default function Reviews() {
       { key: 'x', header: t('actions'), render: (r: any) => <div className="flex gap-1"><Button size="sm" onClick={() => decide(`/security-events/${r.id}/decision`, 'REVIEWED', t('review.reviewed'))}>{t('review.reviewed')}</Button><Button size="sm" variant="secondary" onClick={() => decide(`/security-events/${r.id}/decision`, 'DISMISSED', t('review.dismiss'))}>{t('review.dismiss')}</Button></div> },
     ],
     syncRejected: [
-      { key: 'a', header: t('receivedAt'), render: (r: any) => fmtDate(r.receivedAt) }, { key: 'u', header: t('coordinator'), render: (r: any) => n(r, 'userName') }, { key: 'e', header: 'Event', render: (r: any) => r.eventType },
-      { key: 's', header: t('status'), render: (r: any) => <Badge value={r.status} /> }, { key: 'c', header: t('reason'), render: (r: any) => <span className="text-xs">{r.code} {r.message}</span> }, { key: 'i', header: 'Integrity', render: reasons },
+      { key: 'a', header: t('receivedAt'), render: (r: any) => fmtDate(r.receivedAt) }, { key: 'u', header: t('coordinator'), render: (r: any) => n(r, 'userName') }, { key: 'e', header: t('col.event'), render: (r: any) => r.eventType },
+      { key: 's', header: t('status'), render: (r: any) => <Badge value={r.status} /> }, { key: 'c', header: t('reason'), render: (r: any) => <span className="text-xs">{risk(r.code) !== r.code ? risk(r.code) : `${r.code} ${r.message ?? ''}`}</span> }, { key: 'i', header: t('col.integrity'), render: reasons },
     ],
   };
   const txCols = [

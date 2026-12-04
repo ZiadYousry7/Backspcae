@@ -23,7 +23,7 @@ export function Photo({ id, className = '' }: { id: string; className?: string }
   return (
     <figure>
       <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={t('photo')} className={`rounded-lg border object-contain ${className || 'max-h-80'}`} /></a>
-      <figcaption className={`mt-1 text-xs ${intact === 'true' ? 'text-emerald-700' : 'text-red-700'}`}>{intact === 'true' ? '✓ SHA-256 verified' : '⚠ integrity check failed'}</figcaption>
+      <figcaption className={`mt-1 text-xs ${intact === 'true' ? 'text-emerald-700' : 'text-red-700'}`}>{intact === 'true' ? `✓ ${t('photo.verified')}` : `⚠ ${t('photo.tampered')}`}</figcaption>
     </figure>
   );
 }

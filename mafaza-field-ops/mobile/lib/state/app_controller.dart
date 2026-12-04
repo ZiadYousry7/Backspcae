@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/api/api_client.dart';
 import '../core/db/local_store.dart';
+import '../core/i18n.dart';
 import '../core/location/location_service.dart';
 import '../core/sync/field_repository.dart';
 import 'services.dart';
@@ -44,6 +45,8 @@ class AppState {
   Map<String, dynamic> get config => (boot?['config'] as Map<String, dynamic>?) ?? const {};
   List<Map<String, dynamic>> get branches => ((boot?['branches'] as List?) ?? const []).cast<Map<String, dynamic>>();
   List<Map<String, dynamic>> get skus => ((boot?['skus'] as List?) ?? const []).cast<Map<String, dynamic>>();
+  /// Unit name in the current language (falls back to the code).
+  String unitName(Object? code, S s) { final u = units.where((x) => x['code'] == code).firstOrNull; return u == null ? '${code ?? ''}' : s.n(u); }
   List<Map<String, dynamic>> get units => ((boot?['units'] as List?) ?? const []).cast<Map<String, dynamic>>();
   Map<String, dynamic>? branch(String id) => branches.where((b) => b['id'] == id).firstOrNull;
 

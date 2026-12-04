@@ -83,7 +83,7 @@ export class VisitPlansService {
               CASE WHEN v.completed_at IS NOT NULL THEN round(extract(epoch FROM v.completed_at - v.started_at) / 60) END AS "actualDurationMin",
               (SELECT count(*)::int FROM stock_transactions t WHERE t.visit_id = v.id) AS "stockCount",
               (SELECT count(*)::int FROM oos_records o WHERE o.visit_id = v.id) AS "oosCount",
-              (SELECT json_agg(json_build_object('id', e.id, 'type', e.type, 'reason', e.reason, 'source', e.source, 'createdAt', e.created_at, 'approvalId', ap.id, 'approvalStatus', ap.status))
+              (SELECT json_agg(json_build_object('id', e.id, 'type', e.type, 'reason', e.reason, 'source', e.source, 'metadata', e.metadata, 'createdAt', e.created_at, 'approvalId', ap.id, 'approvalStatus', ap.status))
                  FROM visit_exceptions e LEFT JOIN approvals ap ON ap.entity_type = 'visit_exception' AND ap.entity_id = e.id WHERE e.scheduled_visit_id = sv.id) AS exceptions
          FROM scheduled_visits sv JOIN users u ON u.id = sv.coordinator_id JOIN branches b ON b.id = sv.branch_id JOIN areas a ON a.id = b.area_id
          LEFT JOIN visits v ON v.scheduled_visit_id = sv.id

@@ -16,4 +16,4 @@ Setup: portal on a laptop/projector (Arabic), one Android phone and one iPhone w
 | 10 | 25–27 | **Reports** → Branches → export Excel + PDF; formulas in REPORTING.md | Official KPIs, exports |
 | 11 | 27–30 | **Audit** log: device approval, live-map view, export, correction — each with actor, time, reason | #17 |
 
-Backup slide: the automated test run (`npm run test:e2e` → 51 passed, `flutter test` → 24 passed), and [LIMITATIONS](LIMITATIONS.md).
+Backup slide: the automated test run (`npm run test:e2e` → 51 passed, `flutter test` → 28 passed), and [LIMITATIONS](LIMITATIONS.md).

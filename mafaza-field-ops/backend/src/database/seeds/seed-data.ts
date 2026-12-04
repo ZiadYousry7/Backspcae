@@ -101,7 +101,7 @@ export async function seedDemo(ds: DataSource) {
     ['BR-NAS-02', 'خير زمان عباس العقاد', 'Kheir Zaman Abbas El Akkad', 'Kheir Zaman', 'CAI-NASR', 30.0571, 31.3402],
     ['BR-NAS-03', 'فتح الله مكرم عبيد', 'Fathalla Makram Ebeid', 'Fathalla', 'CAI-NASR', 30.0601, 31.3455],
     ['BR-HEL-01', 'سبينيس الكوربة', 'Spinneys Korba', 'Spinneys', 'CAI-HELIO', 30.0917, 31.3253],
-    ['BR-HEL-02', 'متro ميريلاند', 'Metro Merryland', 'Metro', 'CAI-HELIO', 30.0981, 31.3301],
+    ['BR-HEL-02', 'مترو ميريلاند', 'Metro Merryland', 'Metro', 'CAI-HELIO', 30.0981, 31.3301],
     ['BR-DOK-01', 'كارفور الدقي', 'Carrefour Dokki', 'Carrefour', 'GIZ-DOKKI', 30.0385, 31.2108],
     ['BR-DOK-02', 'سعودي المهندسين', 'Seoudi Mohandessin', 'Seoudi', 'GIZ-DOKKI', 30.0561, 31.2006],
     ['BR-ALX-01', 'كارفور سيتي سنتر الإسكندرية', 'Carrefour Alex City Center', 'Carrefour', 'ALX-CENTER', 31.1795, 29.9471],
@@ -111,7 +111,7 @@ export async function seedDemo(ds: DataSource) {
   for (const [code, ar, en, chain, area, lat, lng] of branches) {
     const [b] = await ds.query(`INSERT INTO branches (code, name_ar, name_en, chain, address, location, geofence_radius_m, area_id, visit_requirements)
       VALUES ($1,$2,$3,$4,$5, ST_SetSRID(ST_MakePoint($6,$7),4326), 150, $8, '{"minDurationMinutes":20,"frequencyPerWeek":2}') RETURNING id`,
-      [code, ar.replace('متro', 'مترو'), en, chain, `${en}, Egypt`, lng, lat, areas[area]]);
+      [code, ar, en, chain, `${ar}، مصر`, lng, lat, areas[area]]);
     branchIds[code] = b.id;
   }
 

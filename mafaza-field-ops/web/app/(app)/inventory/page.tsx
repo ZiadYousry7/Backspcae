@@ -3,10 +3,11 @@ import { useState } from 'react';
 import { DataTable, useFetch } from '@/components/DataTable';
 import { Badge, Card, ErrorBox, Field, PageHeader, Select } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
-import { LK, useLookup } from '@/lib/lookups';
+import { LK, useLookup, useUnitName } from '@/lib/lookups';
 
 export default function Inventory() {
   const { t, n, fmtDate, fmtNum } = useI18n();
+  const unitName = useUnitName();
   const branches = useLookup<any>(LK.branches), skus = useLookup<any>(LK.skus);
   const [branchId, setBranch] = useState('');
   const [skuId, setSku] = useState('');
@@ -22,7 +23,7 @@ export default function Inventory() {
           <div className="mt-3"><ErrorBox error={b.error} />
             {branchId && <DataTable rows={b.data ?? []} loading={b.loading} columns={[
               { key: 's', header: t('sku'), render: (r: any) => <span>{r.skuCode}<br /><span className="text-xs text-slate-500">{n(r, 'productName')}</span></span> },
-              { key: 'q', header: t('quantity'), render: (r: any) => r.quantity === null ? '—' : <span className="num">{fmtNum(r.quantity, 3)} {r.unitCode}</span> },
+              { key: 'q', header: t('quantity'), render: (r: any) => r.quantity === null ? '—' : <span className="num">{fmtNum(r.quantity, 3)} {unitName(r.unitCode)}</span> },
               { key: 'st', header: t('status'), render: status },
               { key: 'at', header: t('lastSeen'), render: (r: any) => <span className="text-xs">{fmtDate(r.stockAt && r.oosAt ? (r.stockAt > r.oosAt ? r.stockAt : r.oosAt) : r.stockAt ?? r.oosAt)}</span> },
             ]} />}</div>

@@ -5,6 +5,8 @@ import { AlertsService } from '../../common/alerts/alerts.service';
 import { SettingsService } from '../../common/settings/settings.service';
 import { StorageService } from '../../common/storage/storage.service';
 
+const cairoHm = (d: Date | null) => (d ? new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(d)) : '—');
+
 /**
  * Background jobs. Each run takes a Postgres advisory lock so only one API instance executes a job at a time
  * (safe for horizontal scaling). Jobs are idempotent and can be triggered manually from tests.
@@ -65,7 +67,7 @@ export class JobsService implements OnApplicationBootstrap {
         RETURNING sv.id, sv.coordinator_id, sv.branch_id, b.name_ar, b.name_en, to_char(sv.scheduled_date, 'YYYY-MM-DD') AS scheduled_date, b.area_id`, [String(after)]);
     for (const r of rows) {
       await this.alerts.raise({
-        type: 'MISSED_VISIT', titleAr: `زيارة فائتة: ${r.name_ar}`, titleEn: `Missed visit: ${r.name_en}`, message: `Scheduled ${r.scheduled_date}`,
+        type: 'MISSED_VISIT', titleAr: `زيارة فائتة: ${r.name_ar}`, titleEn: `Missed visit: ${r.name_en}`, message: r.scheduled_date,
         subjectUserId: r.coordinator_id, areaId: r.area_id, entityType: 'scheduled_visit', entityId: r.id, dedupeKey: `MISSED_VISIT:${r.id}`,
       });
     }
@@ -82,8 +84,9 @@ export class JobsService implements OnApplicationBootstrap {
     let raised = 0;
     for (const r of rows) {
       const a = await this.alerts.raise({
-        type: 'LONG_OFFLINE', titleAr: `انقطاع طويل: ${r.name_ar}`, titleEn: `Long offline: ${r.name_en}`,
-        message: `No location since ${r.last ? new Date(r.last).toISOString() : 'session start'}. This can be caused by no network, battery saver or the OS stopping the app.`,
+        // Titles carry the last-seen Cairo time in both languages; causes (no network, battery saver, OS limits) are explained on the live map.
+        type: 'LONG_OFFLINE', titleAr: `انقطاع طويل: ${r.name_ar} — آخر موقع ${cairoHm(r.last)}`, titleEn: `Long offline: ${r.name_en} — last location ${cairoHm(r.last)}`,
+        message: r.last ? new Date(r.last).toISOString() : undefined,
         subjectUserId: r.user_id, areaId: r.area_id, entityType: 'work_session', entityId: r.id, dedupeKey: `LONG_OFFLINE:${r.id}:${Math.floor(Date.now() / 3_600_000)}`,
       });
       if (a) raised++;

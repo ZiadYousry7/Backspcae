@@ -279,8 +279,8 @@ export class ReportsService {
         (SELECT count(*)::int FROM scheduled_visits WHERE coordinator_id = ANY($1::uuid[]) AND scheduled_date = $5 AND status = 'COMPLETED') AS "completedVisits",
         (SELECT count(*)::int FROM scheduled_visits WHERE coordinator_id = ANY($1::uuid[]) AND scheduled_date = $5 AND status = 'IN_PROGRESS') AS "inProgressVisits",
         (SELECT count(*)::int FROM scheduled_visits WHERE coordinator_id = ANY($1::uuid[]) AND scheduled_date = $5 AND status = 'MISSED') AS "missedVisits",
-        (SELECT count(*)::int FROM stock_transactions WHERE coordinator_id = ANY($1::uuid[]) AND event_at BETWEEN $2 AND $3) AS "stockTransactions",
-        (SELECT count(*)::int FROM oos_records WHERE coordinator_id = ANY($1::uuid[]) AND event_at BETWEEN $2 AND $3) AS "oosTransactions",
+        (SELECT count(*)::int FROM stock_transactions WHERE coordinator_id = ANY($1::uuid[]) AND event_at BETWEEN $2 AND $3 AND status = 'ACCEPTED') AS "stockTransactions",
+        (SELECT count(*)::int FROM oos_records WHERE coordinator_id = ANY($1::uuid[]) AND event_at BETWEEN $2 AND $3 AND status = 'ACCEPTED') AS "oosTransactions",
         (SELECT COALESCE(sum(pending_sync_count), 0)::int FROM work_sessions WHERE user_id = ANY($1::uuid[]) AND status = 'ACTIVE') AS "pendingOnDevices",
         (SELECT count(*)::int FROM stock_transactions WHERE coordinator_id = ANY($1::uuid[]) AND status = 'REQUIRES_REVIEW')
           + (SELECT count(*)::int FROM oos_records WHERE coordinator_id = ANY($1::uuid[]) AND status = 'REQUIRES_REVIEW') AS "quarantined",

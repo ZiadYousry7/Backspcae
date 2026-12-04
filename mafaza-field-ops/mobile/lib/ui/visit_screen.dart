@@ -99,7 +99,7 @@ class _VisitState extends ConsumerState<VisitScreen> {
                       return ListTile(
                         key: Key('sku-${k['skuCode']}'),
                         title: Text(s.n(k)),
-                        subtitle: Text('${k['skuCode']} · ${s.n(k, 'categoryName')} · ${k['unitCode']}'),
+                        subtitle: Text('${k['skuCode']} · ${s.n(k, 'categoryName')} · ${st.unitName(k['unitCode'], s)}'),
                         trailing: const Icon(Icons.edit_note),
                         onTap: () => showModalBottomSheet(context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => RecordSheet(visit: v, sku: k)),
                       );

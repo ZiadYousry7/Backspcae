@@ -6,10 +6,11 @@ import { Badge, Button, Card, Input, PageHeader, Select, toast } from './ui';
 import { download, qs } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
-import { addDays, LK, todayCairo, useLookup } from '@/lib/lookups';
+import { addDays, LK, todayCairo, useLookup, useUnitName } from '@/lib/lookups';
 
 export function TxList({ kind }: { kind: 'stock' | 'oos' }) {
   const { t, n, fmtDate, fmtNum, err } = useI18n();
+  const unitName = useUnitName();
   const { can } = useAuth();
   const [sel, setSel] = useState<string | null>(null);
   const today = todayCairo();
@@ -23,7 +24,7 @@ export function TxList({ kind }: { kind: 'stock' | 'oos' }) {
     { key: 'branch', header: t('branch'), render: (r: any) => <span>{n(r, 'branchName')}<br /><span className="text-xs text-slate-500">{n(r, 'areaName')}</span></span> },
     { key: 'sku', header: t('sku'), render: (r: any) => <span>{r.skuCode}<br /><span className="text-xs text-slate-500">{n(r, 'productName')}</span></span> },
     ...(kind === 'stock'
-      ? [{ key: 'q', header: t('quantity'), render: (r: any) => <span className="num">{fmtNum(r.quantity, 3)} {r.unitCode}{r.correctedQuantity !== null && <span className="ms-1 text-amber-700">→ {fmtNum(r.correctedQuantity, 3)}</span>}</span> }]
+      ? [{ key: 'q', header: t('quantity'), render: (r: any) => <span className="num">{fmtNum(r.quantity, 3)} {unitName(r.unitCode)}{r.correctedQuantity !== null && <span className="ms-1 text-amber-700">→ {fmtNum(r.correctedQuantity, 3)}</span>}</span> }]
       : [{ key: 'reason', header: t('oosReason'), render: (r: any) => <span>{t(`st.${r.reason}`)}<br /><span className="text-xs text-slate-500">{t(`st.${r.oosType}`)}</span></span> }]),
     { key: 'status', header: t('status'), render: (r: any) => <div className="flex flex-wrap gap-1"><Badge value={r.status} />{r.offline && <Badge value="PENDING" label={t('offline')} />}{r.flagged && <Badge value="WARNING" label={t('flagged')} />}{r.riskLevel && r.riskLevel !== 'NORMAL' && <Badge value={r.riskLevel} />}</div> },
   ];

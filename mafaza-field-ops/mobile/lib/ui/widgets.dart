@@ -6,6 +6,7 @@ import '../core/i18n.dart';
 import '../core/location/location_service.dart';
 import '../core/sync/field_repository.dart';
 import '../state/app_controller.dart';
+import '../core/cairo_time.dart';
 
 String errText(Object e, S s) => switch (e) {
       ApiException x => x.messageAr == null && s.has(x.code) ? s.t(x.code) : x.localized(s.isAr),
@@ -17,12 +18,12 @@ String errText(Object e, S s) => switch (e) {
 
 String hm(Object? iso) {
   final d = iso is DateTime ? iso : DateTime.tryParse('$iso');
-  return d == null ? '—' : DateFormat('HH:mm').format(d.toLocal());
+  return d == null ? '—' : DateFormat('HH:mm').format(cairo(d));
 }
 
 String dhm(Object? iso) {
   final d = iso is DateTime ? iso : DateTime.tryParse('$iso');
-  return d == null ? '—' : DateFormat('dd/MM HH:mm').format(d.toLocal());
+  return d == null ? '—' : DateFormat('dd/MM HH:mm').format(cairo(d));
 }
 
 void toast(BuildContext context, String msg, {Color? color}) {

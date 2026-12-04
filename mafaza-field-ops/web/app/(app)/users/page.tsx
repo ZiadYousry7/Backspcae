@@ -150,7 +150,7 @@ function UserDetail({ id, onClose, onChanged, onSecret }: { id: string; onClose:
           <DataTable rows={hist ?? []} columns={[
             { key: 'c', header: t('time'), render: (r: any) => <span className="whitespace-nowrap text-xs">{fmtDate(r.createdAt)}</span> },
             { key: 's', header: t('status'), render: (r: any) => <Badge value={r.success ? 'ACCEPTED' : 'REJECTED'} label={r.success ? '✓' : r.failureReason} /> },
-            { key: 'cl', header: 'Client', render: (r: any) => r.client },
+            { key: 'cl', header: t('col.client'), render: (r: any) => t(`client.${r.client}`) },
             { key: 'ip', header: t('audit.ip'), render: (r: any) => <span className="num text-xs">{r.ip}</span> },
             { key: 'g', header: 'GPS', render: (r: any) => r.latitude ? <span className="num text-xs">{Number(r.latitude).toFixed(5)}, {Number(r.longitude).toFixed(5)} ±{Math.round(r.accuracyM ?? 0)}m</span> : '—' },
             { key: 'r', header: t('risk'), render: (r: any) => r.riskLevel ? <Badge value={r.riskLevel} /> : '—' },

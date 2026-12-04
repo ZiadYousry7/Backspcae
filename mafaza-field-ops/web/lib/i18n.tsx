@@ -29,6 +29,20 @@ export function useI18n() {
   };
   const fmtNum = (v?: number | null, digits = 0) => (v === null || v === undefined ? '—' : new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: digits }).format(v));
   /** Server error messages come in both languages. */
-  const err = (e: unknown) => { const x = e as { message?: string; messageAr?: string; details?: unknown }; const m = (lang === 'ar' && x.messageAr) || x.message || String(e); const det = x.details && typeof x.details === 'object' ? ` ${JSON.stringify(x.details)}` : ''; return m + det; };
-  return { lang, t, n, setLang, fmtDate, fmtNum, err, dir: lang === 'ar' ? 'rtl' : 'ltr' };
+  const err = (e: unknown) => {
+    const x = e as { status?: number; message?: string; messageAr?: string; details?: unknown };
+    const m = (lang === 'ar' && x.messageAr) || x.message || String(e);
+    // Details help only when the user can fix the input (validation, conflict); never show raw internals such as missing permission names.
+    if (!x.details || ![400, 409, 422].includes(x.status ?? 0)) return m;
+    const flat = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : v === null || v === undefined ? [] : [String(v)]);
+    const det = flat(x.details).slice(0, 5).join(' · ');
+    return det ? `${m}: ${det}` : m;
+  };
+  /** Risk / integrity reason → plain-language label in the current language (falls back to code + server detail). */
+  const risk = (x: string | { code: string; detail?: string }) => {
+    const code = typeof x === 'string' ? x : x.code;
+    const label = d[`risk.${code}`] ?? (en as Record<string, string>)[`risk.${code}`];
+    return label ?? (typeof x === 'string' ? x : `${x.code}${x.detail ? ` — ${x.detail}` : ''}`);
+  };
+  return { lang, t, n, setLang, fmtDate, fmtNum, err, risk, dir: lang === 'ar' ? 'rtl' : 'ltr' };
 }

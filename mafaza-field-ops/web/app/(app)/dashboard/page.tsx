@@ -56,12 +56,12 @@ export default function Dashboard() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-2 h-40" dir="ltr">
+              <div className="mt-4 h-56" dir="ltr">
                 <ResponsiveContainer>
                   <LineChart data={d.trend}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis dataKey="date" tickFormatter={(v) => v.slice(5)} fontSize={12} />
-                    <YAxis allowDecimals={false} fontSize={12} />
+                    <YAxis allowDecimals={false} fontSize={12} tickCount={5} width={40} />
                     <Tooltip /><Legend />
                     <Line dataKey="stock" name={t('kpi.stock')} stroke="#2563eb" />
                     <Line dataKey="oos" name={t('kpi.oos')} stroke="#dc2626" />
