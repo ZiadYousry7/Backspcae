@@ -1,1 +1,26 @@
-{"skill": "48b56b1a.8af51a6f", "harness": "1.1", "name": "Daily Habits", "prompt": "Home screen widget for my daily habits: water 8, prayers 5, doaa 2, 10,000 steps, call Mom. Tap to count, resets every day.", "look": {"level": 3, "style": "Tally tiles", "idea": "Five tiles fill up like glasses as habits get done", "hero": "How many habits are left today", "palette": "deep blue with sunny yellow", "type": "rounded, count 20", "archetype": "tiles"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "48b56b1a.a848a740",
+ "harness": "1.1",
+ "name": "Daily Habits",
+ "prompt": "Home screen widget for my daily habits: water 8, prayers 5, doaa 2, 10,000 steps, call Mom. Tap to count, resets every day.",
+ "look": {
+  "level": 4,
+  "style": "Start lights",
+  "idea": "Race day: start lights show habits left",
+  "hero": "How many habits are left today",
+  "palette": "carbon, orange, red lights",
+  "type": "rounded, count 20",
+  "archetype": "tiles"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

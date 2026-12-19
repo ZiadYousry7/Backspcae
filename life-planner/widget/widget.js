@@ -6,7 +6,7 @@ const HABITS = [
   { id: "steps", name: "Steps", icon: "person-simple-run", goal: 10, unit: "k" },   // each tap is 1,000 steps
   { id: "mom", name: "Mom", icon: "phone", goal: 1 },
 ];
-const ACC = "#F6DA6F", INK = "#FFFFFF", FAINT = { color: INK, opacity: 0.25 }, FILL = { color: ACC, opacity: 0.3 };
+const ACC = "#FF7A1A", INK = "#FFFFFF", FAINT = { color: INK, opacity: 0.25 }, FILL = { color: ACC, opacity: 0.3 };
 const P = (light, dark) => ({ light, dark });
 
 // from start.js, as it is
@@ -37,7 +37,7 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
     box: (o, ...kids) => VStack({ align: "leading", spacing: 6, padding: 12, background: well, cornerRadius: 16, ...o }, kids),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, ...FULL } }; };
 
-const { t, second, hero, root, round, well, ground } = system({ ground: P("#2046B4", "#132D77"), well: P("#173796", "#0B1F5B"), ink: P("#FFFFFF", "#FFFFFF"), gray: P("#FFFFFFC7", "#FFFFFFB8"), accent: P("#F6DA6F", "#F6DA6F"), muted: P("#FFFFFFBF", "#FFFFFF9E") });
+const { t, second, hero, root, round, well, ground } = system({ ground: P("#14161C", "#0B0C10"), well: P("#1E2128", "#15171C"), ink: P("#FFFFFF", "#FFFFFF"), gray: P("#FFFFFFC7", "#FFFFFFB8"), accent: P("#FF7A1A", "#FF7A1A"), muted: P("#FFFFFFA6", "#FFFFFF8C") });
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 
 // 1 log by day, today too: log["<day number>"] = { water: 3, ... }
@@ -48,7 +48,11 @@ const dayShare = (ctx, d) => HABITS.reduce((s, h) => s + Math.min(val(ctx, h.id,
 const canUndo = ctx => ctx.state.last.some(e => e.d === String(dayN(ctx)));
 const fmt = (h, v) => v + (h.unit || "");
 
-const heroOf = ctx => hero("Habits today", doneCount(ctx) === HABITS.length ? "All done" : HABITS.length - doneCount(ctx) + " to go", 34, { minScale: 0.8, ...LEFT });
+// Race day: 5 start lights, one for each habit still to do. All out means the day is done. A short engineer line a day (my own words).
+const LINES = ["Lights out. Go!", "Clean lap. Keep on.", "Smooth is fast.", "Stay calm. Push.", "No drama. Next one.", "Box, then push.", "Good pace.", "Purple sector.", "Tyres are fine.", "Gap is closing."];
+const lineOf = ctx => doneCount(ctx) === HABITS.length ? "Chequered flag!" : LINES[((dayN(ctx) % LINES.length) + LINES.length) % LINES.length];
+const lights = ctx => ZStack({ label: (HABITS.length - doneCount(ctx)) + " of " + HABITS.length + " habits to do" }, HStack({ spacing: 4 }, HABITS.map((h, i) => Circle({ width: 10, height: 10, fill: val(ctx, h.id) < h.goal ? "#E5221B" : { color: "#FFFFFF", opacity: 0.18 } }))));
+const heroOf = (ctx, label = "Habits today") => hero(label, doneCount(ctx) === HABITS.length ? "All done" : HABITS.length - doneCount(ctx) + " to go", 34, { minScale: 0.8, ...LEFT });
 const undoBtn = ctx => round("arrow-bend-up-left", "Undo", "undo", {}, { hidden: !canUndo(ctx) });
 
 // A tile counts one habit. Tall tiles show a glass under the words that fills from the bottom; a done tile is tinted and ticked.
@@ -122,10 +126,10 @@ widget = {
   extraWide: ctx => widget.render(ctx),
   render(ctx) {
     const f = ctx.family, n = doneCount(ctx), gap = Spacer({ minLength: 8 });
-    const head = HStack({ spacing: 8, align: "top" }, heroOf(ctx), undoBtn(ctx));
+    const head = HStack({ spacing: 8, align: "top" }, heroOf(ctx, lineOf(ctx)), lights(ctx), undoBtn(ctx));
     let body;
     if (f === "small") body = [heroOf(ctx), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, quick(ctx, HABITS[0]), quick(ctx, HABITS[1]))];
-    else if (f === "medium") body = [tiles(ctx, 55, 82), gap, HStack({ spacing: 8 }, t(n + " of " + HABITS.length + " done", 15, "semibold", LEFT), undoBtn(ctx))];
+    else if (f === "medium") body = [tiles(ctx, 55, 82), gap, HStack({ spacing: 8 }, lights(ctx), t(n + " of " + HABITS.length + " done", 15, "semibold", LEFT), undoBtn(ctx))];
     else if (f === "large") body = [head, gap, tiles(ctx, 55, 160), gap, week(ctx, 40)];
     else if (f === "extraLarge") body = [head, gap, tiles(ctx, 55, 210), gap, month(ctx, 172)];
     else body = [HStack({ spacing: 32 }, VStack({ align: "leading", spacing: 8, ...FULL }, head, gap, month(ctx, 190)), tiles(ctx, 60, 310, 0))];

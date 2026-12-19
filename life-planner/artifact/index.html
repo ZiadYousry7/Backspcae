@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life Planner</title>
-<meta name="claude:search" content="A playful, animated personal life planner with a bouncing blob mascot named Tiko who cracks jokes. You add tasks, tick habits, log moods, track money in several currencies, write a journal, remember birthdays and move product ideas through ten fixed stages, with confetti when you finish things. Sunny yellow header, grape-purple ink and bright tangerine buttons; like a to-do list, habit tracker and budget book with a sense of humour.">
+<meta name="claude:search" content="A race-day personal life planner with a Pit wall mascot that radios short race-engineer lines. Tasks split into personal and work, habits, goals, calendar, money in several currencies, journal and dates, with start lights in the header that show how many tasks are left today. Carbon dark with orange and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff8e7,#170c33);--panel:light-dark(#ffffff,#24164a);--ink:light-dark(#2a1660,#f3ecff);--mute:light-dark(#6d5f95,#b7a9db);--line:light-dark(#f0e3c4,#3a2a6b);--sun:#ffd23f;--grape:#5b2be0;--tang:#ff6b1a;--mint:#16c79a;--pink:#ff4f9a;--soft:light-dark(#fff1cc,#2f1f5e)}
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0b0c10);--panel:light-dark(#ffffff,#171a21);--ink:light-dark(#14161c,#f4f5f7);--mute:light-dark(#5a6070,#a3a9b8);--line:light-dark(#d9dce3,#2b303b);--sun:#14161c;--grape:#ff7a1a;--tang:#ff7a1a;--mint:#16c79a;--pink:#ff4f9a;--soft:light-dark(#e6e9ef,#232733);--red:#e5221b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.05}
-header{background:var(--sun);color:#2a1660;padding:14px 16px 0;position:relative;overflow:hidden}
+header{background:var(--sun);color:#fff;padding:14px 16px 0;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;inset:auto -10% -40px -10%;height:60px;background:var(--bg);border-radius:50% 50% 0 0}
 .wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
 .top{display:flex;align-items:center;gap:12px}
@@ -22,15 +22,15 @@ header::after{content:"";position:absolute;inset:auto -10% -40px -10%;height:60p
 #tiko{width:86px;height:86px;flex:none;cursor:pointer;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
 #tiko.jump{animation:jump .7s cubic-bezier(.3,1.6,.5,1)}
 #tiko .eye{animation:blink 4.5s infinite;transform-origin:center;transform-box:fill-box}
-.bubble{position:absolute;right:96px;top:14px;background:#fff;color:#2a1660;border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:14px;max-width:min(260px,60vw);box-shadow:0 6px 0 #2a166022;transform:scale(0);transform-origin:100% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1);z-index:3}
+.bubble{position:absolute;right:96px;top:14px;background:#fff;color:#14161c;border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:14px;max-width:min(260px,60vw);box-shadow:0 6px 0 #14161c22;transform:scale(0);transform-origin:100% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1);z-index:3}
 .bubble.on{transform:scale(1)}
-.pill{display:inline-flex;gap:6px;align-items:center;background:#2a1660;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;margin-top:6px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:#ffffff22;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;margin-top:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:#b7a9db}
 .pill.saving .dot{animation:pulse .8s infinite}
 nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding:4px 2px 30px;scrollbar-width:none}
-nav a{flex:none;color:#2a1660;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;white-space:nowrap;font-size:15px;background:#ffffff88;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+nav a{flex:none;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;white-space:nowrap;font-size:15px;background:#ffffff22;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
 nav a:hover{transform:translateY(-3px) rotate(-2deg)}
-nav a.on{background:var(--grape);color:#fff;transform:scale(1.08);box-shadow:0 4px 0 #2a1660}
+nav a.on{background:var(--grape);color:#14161c;transform:scale(1.08);box-shadow:0 4px 0 #ffffff33}
 main{padding:4px 16px 40px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--line)}
@@ -48,7 +48,7 @@ main{padding:4px 16px 40px}
 .grow{flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
 .tag{font-size:12px;border-radius:999px;padding:1px 9px;background:var(--soft);font-weight:800}
-.tag.pers{background:#1a9fd9;color:#fff}.tag.work{background:var(--grape);color:#fff}
+.tag.pers{background:#1a9fd9;color:#fff}.tag.work{background:var(--grape);color:#14161c}
 .row[data-ws=work]{box-shadow:inset 5px 0 0 var(--grape);padding-left:12px}.row[data-ws=pers]{box-shadow:inset 5px 0 0 #1a9fd9;padding-left:12px}
 .tag.acc{background:var(--pink);color:#fff}.tag.ok{background:var(--mint);color:#fff}.tag.warn{background:var(--tang);color:#fff}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
@@ -56,7 +56,7 @@ button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;cursor:poin
 button:hover:not(:disabled){transform:translateY(-2px)}
 button:active:not(:disabled){transform:translateY(3px) scale(.96);box-shadow:0 1px 0 var(--line)}
 button.p{background:var(--tang);color:#fff;box-shadow:0 4px 0 #b84500}
-button.b{background:var(--grape);color:#fff;box-shadow:0 4px 0 #2a1660}
+button.b{background:var(--grape);color:#fff;box-shadow:0 4px 0 #14161c}
 button.s{min-height:38px;padding:6px 12px;font-size:14px}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
@@ -69,7 +69,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .star.on{color:var(--sun);text-shadow:0 2px 0 #c99a00;animation:spin .6s cubic-bezier(.3,1.6,.5,1)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .seg button{min-height:38px;padding:6px 14px;font-size:14px}
-.seg button.on{background:var(--grape);color:#fff;box-shadow:0 4px 0 #2a1660}
+.seg button.on{background:var(--grape);color:#fff;box-shadow:0 4px 0 #14161c}
 .bar{height:16px;border-radius:999px;background:var(--soft);overflow:hidden;border:2px solid var(--line)}
 .bar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--tang) 0 12px,#ff8f4f 12px 24px);background-size:34px 34px;animation:stripes 1s linear infinite;transition:width .8s cubic-bezier(.3,1.4,.5,1)}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
@@ -99,7 +99,7 @@ dialog form{padding:20px;display:grid;gap:12px}
 .mood button svg{width:30px;height:30px;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .mood button:hover svg,.mood button.on svg{transform:scale(1.25) rotate(-8deg)}
 .mood button.on{outline:3px solid var(--grape)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--grape);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;font-weight:800;transition:transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:9;box-shadow:0 5px 0 #2a1660;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--grape);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;font-weight:800;transition:transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:9;box-shadow:0 5px 0 #14161c;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 @keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
@@ -114,26 +114,30 @@ dialog form{padding:20px;display:grid;gap:12px}
 @keyframes pulse{50%{opacity:.45}}
 @keyframes flick{to{transform:scale(1.08,.92) rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lights{display:flex;gap:7px;margin-top:10px}.lights i{width:15px;height:15px;border-radius:50%;background:#ffffff2e;transition:background .25s}.lights i.on{background:var(--red)}
+.lights.go i{animation:startlight .5s both}.lights.go i:nth-child(2){animation-delay:.45s}.lights.go i:nth-child(3){animation-delay:.9s}.lights.go i:nth-child(4){animation-delay:1.35s}.lights.go i:nth-child(5){animation-delay:1.8s}
+@keyframes startlight{from{background:#ffffff2e}to{background:var(--red)}}
+@media(prefers-reduced-motion:reduce){.lights.go i{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top">
-    <h1>Life Planner<small>Adulting, but make it fun</small><span class="pill" id="sync" role="status"><span class="dot"></span><span>Waking up…</span></span></h1>
+    <h1>Life Planner<small>Race day. Every day.</small><span class="pill" id="sync" role="status"><span class="dot"></span><span>Waking up…</span></span><span class="lights go" id="lights" role="img" aria-label="Start lights: one lit for each task left today"><i></i><i></i><i></i><i></i><i></i></span></h1>
     <div class="bubble" id="bubble" aria-live="polite"></div>
-    <svg id="tiko" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Tiko the planner blob. Tap for a joke">
-      <ellipse cx="50" cy="94" rx="30" ry="5" fill="#2a166033"/>
-      <path d="M50 10C74 10 90 30 90 56c0 24-16 36-40 36S10 80 10 56C10 30 26 10 50 10z" fill="#ff6b1a" stroke="#2a1660" stroke-width="4"/>
+    <svg id="tiko" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Pit wall the planner blob. Tap for a radio message">
+      <ellipse cx="50" cy="94" rx="30" ry="5" fill="#00000066"/>
+      <path d="M50 10C74 10 90 30 90 56c0 24-16 36-40 36S10 80 10 56C10 30 26 10 50 10z" fill="#ff6b1a" stroke="#fff" stroke-width="4"/>
       <path d="M28 30c6-8 14-11 22-11" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
-      <g class="eye"><ellipse cx="37" cy="50" rx="8" ry="10" fill="#fff" stroke="#2a1660" stroke-width="3"/><circle id="p1" cx="38" cy="52" r="4" fill="#2a1660"/></g>
-      <g class="eye"><ellipse cx="63" cy="50" rx="8" ry="10" fill="#fff" stroke="#2a1660" stroke-width="3"/><circle id="p2" cx="64" cy="52" r="4" fill="#2a1660"/></g>
+      <g class="eye"><ellipse cx="37" cy="50" rx="8" ry="10" fill="#fff" stroke="#fff" stroke-width="3"/><circle id="p1" cx="38" cy="52" r="4" fill="#14161c"/></g>
+      <g class="eye"><ellipse cx="63" cy="50" rx="8" ry="10" fill="#fff" stroke="#fff" stroke-width="3"/><circle id="p2" cx="64" cy="52" r="4" fill="#14161c"/></g>
       <circle cx="26" cy="64" r="5" fill="#ff4f9a" opacity=".7"/><circle cx="74" cy="64" r="5" fill="#ff4f9a" opacity=".7"/>
-      <path id="mouth" d="M40 68q10 10 20 0" stroke="#2a1660" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path id="mouth" d="M40 68q10 10 20 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
     </svg>
   </div>
   <nav id="nav" aria-label="Sections"></nav>
 </div></header>
-<main class="wrap" id="main"><p class="muted">Tiko is fetching your life…</p></main>
+<main class="wrap" id="main"><p class="muted">Pit wall is fetching your life…</p></main>
 <dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
 <div class="toast" id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -147,7 +151,7 @@ const EXP=['housing','food','transportation','family','health','education','shop
 const INC=['salary','bonus','business','other_income'];
 const MOODS=[['great','On fire','#16c79a','M10 19q10 10 20 0'],['good','Chill','#7cd3b0','M11 22q9 6 18 0'],['okay','Meh','#ffd23f','M12 24h16'],['low','Low battery','#ff8f4f','M11 26q9-6 18 0'],['bad','Send snacks','#ff4f9a','M10 28q10-10 20 0']];
 const CUR=['EGP','USD','EUR','SAR','AED','GBP','KWD','QAR'];
-const JOKES=['I tried to organize my life, but it kept asking for a password.','My to-do list and I are in a long-distance relationship. It is very long.','Fun fact: tasks finish faster when you actually start them. Science!','I am not lazy, I am in energy-saving mode. Like you, right now.','Procrastination tip: do it later. Wait, no. Do it now.','Deadlines are just suggestions with anxiety attached.','You look productive today. Did you change something?','I eat unfinished tasks for breakfast. I am always hungry.','Plot twist: the meeting could have been a task.','Drink water. Then crush something. In that order.'];
+const JOKES=['Lights out. Go get it.', 'Push now. The gap is closing.', 'Clean lap. Next task.', 'Tyres are fine. Keep going.', 'Stay calm. Hit your marks.', 'Box this one, then push.', 'Good pace. Stay focused.', 'Purple sector. Keep it up.', 'No drama. Just the next one.', 'Smooth is fast.', 'Win the morning first.', 'Undercut the to-do list.', 'DRS open. Take the list.', 'Chequered flag is close.'];
 const WINS=['Crushed it!','Task obliterated.','Productivity level: suspicious.','Your future self says thanks.','Look at you go!','Boom. Gone. Done.','Somewhere, a boss just smiled.','Another one bites the dust.'];
 const EMPTY={top:'No VIPs yet. Tap the star to crown up to three tasks.',myday:'Nothing due. Go touch some grass (legally).',habits:'No habits yet. Bad habits do not count.',goals:'No goals yet. Your dreams are on airplane mode.',money:'No accounts yet. Your wallet is a mystery novel.',month:'No money moves this month. Very zen. Or very broke.',tx:'No transactions yet. Your bank thanks you.',journal:'Dear diary… is suspiciously empty.',dates:'Add birthdays before you forget your mom’s again.',bills:'No fixed bills yet. Lucky you. Or suspicious you.',tasks:'No tasks here. Suspiciously peaceful.',day:'Nothing on this day. Nap opportunity detected.',soon:'No birthdays in the next 30 days. Your wallet relaxes.'};
 const S={tab:'today',scope:'all',view:'myday',q:'',calMonth:null,calSel:null,qws:'personal'};
@@ -169,12 +173,12 @@ const label=(arr,id)=>(arr.find(x=>x[0]===id)||[id,id])[1];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 
-/* ---------- fun layer: confetti + Tiko ---------- */
+/* ---------- fun layer: confetti + Pit wall ---------- */
 const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
 function confetti(x,y,n=40){
   if(still)return;
   fx.width=innerWidth;fx.height=innerHeight;
-  const cols=['#ffd23f','#ff6b1a','#5b2be0','#16c79a','#ff4f9a'];
+  const cols=['#ffd23f','#ff6b1a','#ff7a1a','#16c79a','#ff4f9a'];
   for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6,va:(Math.random()-.5)*.4,life:90});
   if(!raf)raf=requestAnimationFrame(tick);
 }
@@ -210,7 +214,7 @@ function status(){
   txt.textContent=t;dot.style.background=c;e.classList.toggle('saving',!!pending);
 }
 async function save(c,id,obj){
-  if(!db){toast('Not connected — Tiko could not save that');return false}
+  if(!db){toast('Not connected — Pit wall could not save that');return false}
   const body={...obj,id,updated_at:new Date().toISOString()};
   D[c].set(id,body);pending++;status();render();
   try{await db.doc(c+'/'+id).set(body);return true}
@@ -257,7 +261,7 @@ function nextOcc(d){const t=parse(today());const b=parse(d.date);let n=new Date(
 function balance(a){let b=+a.opening||0;for(const t of list('txns')){if(t.account!==a.id)continue;b+=t.kind==='income'?t.amount:-t.amount}return b}
 const moodOf=k=>D.moods.get(k.slice(0,4))?.days?.[k]||null;
 const flame='<svg class="flame" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 4 5 1-4 0-7 1-11z" fill="#ff6b1a"/><path d="M11 13c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-4 3-6 1 1 2 2 2 2z" fill="#ffd23f"/></svg>';
-const moodFace=m=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${m[2]}" stroke="#2a1660" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#2a1660"/><circle cx="26" cy="16" r="2.5" fill="#2a1660"/><path d="${m[3]}" stroke="#2a1660" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+const moodFace=m=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${m[2]}" stroke="#14161c" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#14161c"/><circle cx="26" cy="16" r="2.5" fill="#14161c"/><path d="${m[3]}" stroke="#14161c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
 const when=n=>n===0?'Today!':n===1?'Tomorrow':'In '+n+' days';
 const typeName=t=>label([['birthday','Birthday'],['anniversary','Anniversary'],['other','Big day']],t);
 
@@ -315,7 +319,7 @@ function vTasks(){
   <div class="seg">${views.map(([v,l])=>`<button data-act="view" data-id="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-bottom:14px"><input id="tsearch" placeholder="Find that thing you swore you'd do" aria-label="Search tasks" value="${esc(S.q)}"><button class="p" data-act="newtask">New task</button></div>${body}`;
 }
-const CC={pers:'#1a9fd9',work:'#5b2be0',event:'#ff6b1a',date:'#ff4f9a'};
+const CC={pers:'#1a9fd9',work:'#ff7a1a',event:'#ff6b1a',date:'#ff4f9a'};
 function calMap(from,to){
   const m={},add=(k,x)=>{(m[k]||(m[k]=[])).push(x)};
   for(const t of list('tasks')){if(t.due&&t.due>=from&&t.due<=to)add(t.due,{kind:'task',t});for(const k of projected(t,from,to))add(k,{kind:'proj',t})}
@@ -363,14 +367,14 @@ function vBills(byCur){
   const sum=Object.entries(cm).map(([c,v])=>{const inc=byCur[c]?.inc||0;return `<div class="row" style="flex-wrap:wrap"><b style="width:52px">${esc(c)}</b><div class="grow" style="flex:1 1 170px"><div>Fixed commitments ${esc(money(v.known,c))}${v.unk?` + ${v.unk} still without an amount`:''}</div><div class="muted">Still to pay: ${esc(money(v.left,c))} · Income so far: ${esc(money(inc,c))}</div></div><b style="color:${inc-v.known>=0?'var(--mint)':'var(--pink)'}" title="Income minus known commitments">${esc(money(inc-v.known,c))}</b></div>`}).join('');
   return `<div class="card" style="margin-top:16px"><h2><span>Monthly commitments · ${esc(new Date().toLocaleDateString(undefined,{month:'long'}))}</span><button class="p s" data-act="newbill">Add</button></h2>
   ${listOr(bills.map(b=>{const paid=!!paidId(b);return `<div class="row"><button class="chk ${paid?'on':''}" data-act="billpay" data-id="${esc(b.id)}" aria-label="${paid?'Mark unpaid':'Mark paid'}: ${esc(b.name)}">${paid?'✓':''}</button><div class="grow" data-act="editbill" data-id="${esc(b.id)}" style="cursor:pointer;${paid?'opacity:.55':''}">${esc(b.name)}<div class="muted">${b.variable?'Changes every month':'Fixed'}${b.day?' · due day '+b.day:''}</div></div>${b.amount==null?'<span class="tag acc">amount?</span>':`<b>${b.approx?'~':''}${esc(money(b.amount,b.cur))}</b>`}</div>`}),EMPTY.bills)}
-  ${bills.length?`<div style="margin-top:8px">${sum}</div><p class="note">Tick a bill when you pay it and Tiko logs the expense in your account. The green or pink number is income so far minus your known commitments.</p>`:''}</div>`;
+  ${bills.length?`<div style="margin-top:8px">${sum}</div><p class="note">Tick a bill when you pay it and Pit wall logs the expense in your account. The green or pink number is income so far minus your known commitments.</p>`:''}</div>`;
 }
 function vMoney(){
   const accs=list('accounts').filter(a=>!a.archived),mo=today().slice(0,7);
   const byCur={};for(const t of list('txns')){if(t.date?.slice(0,7)!==mo)continue;const c=byCur[t.cur]||(byCur[t.cur]={inc:0,exp:0});if(t.kind==='income')c.inc+=t.amount;else c.exp+=t.amount}
   const tx=list('txns').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,40);
   return `<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"><button class="p" data-act="newtx" ${accs.length?'':'disabled'}>New transaction</button><button data-act="newacc">New account</button></div>
-  <div class="grid"><div class="card"><h2><span>Balances</span></h2>${listOr(accs.map(a=>`<div class="row"><div class="grow">${esc(a.name)}<div class="muted">${esc(a.kind||'bank')} · ${esc(a.cur)}</div></div><b>${esc(money(balance(a),a.cur))}</b><button class="s" data-act="editacc" data-id="${esc(a.id)}">Edit</button></div>`),EMPTY.money)}<p class="note">Each account stays in its own currency. Tiko refuses to add pounds to dollars without a rate. Math has feelings too.</p></div>
+  <div class="grid"><div class="card"><h2><span>Balances</span></h2>${listOr(accs.map(a=>`<div class="row"><div class="grow">${esc(a.name)}<div class="muted">${esc(a.kind||'bank')} · ${esc(a.cur)}</div></div><b>${esc(money(balance(a),a.cur))}</b><button class="s" data-act="editacc" data-id="${esc(a.id)}">Edit</button></div>`),EMPTY.money)}<p class="note">Each account stays in its own currency. Pit wall refuses to add pounds to dollars without a rate. Math has feelings too.</p></div>
   <div class="card"><h2><span>This month</span></h2>${listOr(Object.entries(byCur).map(([c,v])=>`<div class="row"><b style="width:52px">${esc(c)}</b><div class="grow"><div>In ${esc(money(v.inc,c))}</div><div>Out ${esc(money(v.exp,c))}</div></div><b style="color:${v.inc-v.exp>=0?'var(--mint)':'var(--pink)'}">${esc(money(v.inc-v.exp,c))}</b></div>`),EMPTY.month)}</div></div>
   ${vBills(byCur)}
   <div class="card" style="margin-top:16px"><h2><span>Recent money moves</span></h2>${listOr(tx.map(t=>{const a=D.accounts.get(t.account);return `<div class="row"><div class="grow">${esc(t.category.replace(/_/g,' '))}${t.note?` · ${esc(t.note)}`:''}<div class="muted">${esc(fmtDay(t.date))} · ${esc(a?.name||'Deleted account')}</div></div><b style="color:${t.kind==='income'?'var(--mint)':'inherit'}">${t.kind==='income'?'+':'−'}${esc(money(t.amount,t.cur))}</b><button class="s" data-act="deltx" data-id="${esc(t.id)}" aria-label="Delete transaction">✕</button></div>`}),EMPTY.tx)}</div>`;
@@ -394,7 +398,9 @@ function vData(){
 }
 const VIEWS={today:vToday,tasks:vTasks,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
 
+function setLights(){const t=today();const n=[...D.tasks.values()].filter(x=>x.status!=='completed'&&x.status!=='cancelled'&&x.due&&x.due<=t).length;const l=$('lights');if(!l)return;[...l.children].forEach((e,k)=>e.classList.toggle('on',k<Math.min(5,n)))}
 function render(){
+  setLights();
   $('nav').innerHTML=TABS.map(([id,l])=>`<a href="#${id}" class="${S.tab===id?'on':''}" ${S.tab===id?'aria-current="page"':''}>${l}</a>`).join('');
   face();
   const a=document.activeElement,fid=a?.id,pos=a?.selectionStart;
@@ -432,7 +438,7 @@ function taskForm(t,preset){
       if(rest.recur!=='none'&&!rest.due)return'A repeating task needs a date';const id=t.id||uid();
       const was=t.status;if(rest.status==='completed'&&was!=='completed')celebrate(null,pick(WINS),50);
       await save('tasks',id,{...t,...rest,created_at:t.created_at||new Date().toISOString(),completed_at:rest.status==='completed'?(t.completed_at||new Date().toISOString()):null});
-      if(n)toast('Added. Tiko believes in you.');
+      if(n)toast('Added. Pit wall believes in you.');
       if(rest.status==='completed'&&was!=='completed'&&!n){const nx=nextDue({...t,...rest});if(nx){const id2=uid();await save('tasks',id2,{...t,...rest,id:id2,status:'todo',due:nx,top:null,completed_at:null,created_at:new Date().toISOString()})}}},
     n?null:()=>del('tasks',t.id));
 }
@@ -487,13 +493,13 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='tsearch'){S.q=e.target.value;render()}});
 document.addEventListener('submit',async e=>{
-  if(e.target.id==='quick'){e.preventDefault();const v=$('qtitle').value.trim();if(v.length<2){jump();say('Type a task first. I cannot read minds. Yet.');return}$('qtitle').value='';$('qtitle').blur();await save('tasks',uid(),{title:v,ws:$('qws')?.value==='work'?'work':'personal',status:'todo',priority:'medium',due:today(),recur:'none',created_at:new Date().toISOString()});toast('Added. Tiko believes in you.')}
-  if(e.target.id==='jform'){e.preventDefault();const b=$('jbody').value;$('jbody').blur();if(!b.trim())return toast('Write something first');await save('journal',today(),{body:b});toast('Saved. Your secrets are safe with Tiko.')}
+  if(e.target.id==='quick'){e.preventDefault();const v=$('qtitle').value.trim();if(v.length<2){jump();say('Type a task first. I cannot read minds. Yet.');return}$('qtitle').value='';$('qtitle').blur();await save('tasks',uid(),{title:v,ws:$('qws')?.value==='work'?'work':'personal',status:'todo',priority:'medium',due:today(),recur:'none',created_at:new Date().toISOString()});toast('Added. Pit wall believes in you.')}
+  if(e.target.id==='jform'){e.preventDefault();const b=$('jbody').value;$('jbody').blur();if(!b.trim())return toast('Write something first');await save('journal',today(),{body:b});toast('Saved. Your secrets are safe with Pit wall.')}
 });
 function route(){const h=location.hash.slice(1);S.tab=VIEWS[h]?h:'today';render();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 const hot=window.claude?.hot;
-const start=d=>{if(d?.S)Object.assign(S,d.S);hot?.snapshot?.(()=>({S}));route();boot();setTimeout(()=>say(pick(['Hi! I am Tiko. Tap me for jokes.','Ready to crush today?','Your life, but organised. Let us go.'])),900)};
+const start=d=>{setTimeout(()=>$('lights')?.classList.remove('go'),2600);if(d?.S)Object.assign(S,d.S);hot?.snapshot?.(()=>({S}));route();boot();setTimeout(()=>say(pick(['Pit wall here. Tap me for a radio message.','Ready to crush today?','Your life, but organised. Let us go.'])),900)};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
