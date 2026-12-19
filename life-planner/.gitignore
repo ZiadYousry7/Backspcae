@@ -1,0 +1,15 @@
+node_modules/
+.turbo/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.expo/
+ios/
+android/
