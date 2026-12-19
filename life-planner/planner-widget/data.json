@@ -1,0 +1,17 @@
+{"at":"2026-12-19T21:55:00Z","items":[
+{"id":"fit","title":"15 min fitness","ws":"p","kind":"task","date":"2026-12-20","every":"d:2"},
+{"id":"mom","title":"Visit Mom's home","ws":"p","kind":"task","date":"2026-12-25","every":"weekly"},
+{"id":"vitd","title":"Vitamin D","ws":"p","kind":"task","date":"2026-12-31","every":"d:15"},
+{"id":"book","title":"Finish one book","ws":"p","kind":"task","date":"2026-12-29","every":"d:10"},
+{"id":"hair","title":"Haircut","ws":"p","kind":"task","date":"2027-01-01","every":"monthly"},
+{"id":"b-me","title":"My birthday","ws":"p","kind":"date","date":"2000-01-25","every":"yearly"},
+{"id":"b-hager","title":"Hager's birthday","ws":"p","kind":"date","date":"2000-05-26","every":"yearly"},
+{"id":"b-tia","title":"Tia's birthday","ws":"p","kind":"date","date":"2026-09-29","every":"yearly"},
+{"id":"a-wed","title":"Wedding anniversary","ws":"p","kind":"date","date":"2025-12-12","every":"yearly"},
+{"id":"a-eng","title":"Engagement anniversary","ws":"p","kind":"date","date":"2025-04-03","every":"yearly"},
+{"id":"a-love","title":"Falling in love","ws":"p","kind":"date","date":"2024-07-06","every":"yearly"},
+{"id":"a-work","title":"Started at Mafaza","ws":"w","kind":"date","date":"2023-08-23","every":"yearly"},
+{"id":"b-mom","title":"Mom's birthday","ws":"p","kind":"date","date":"1975-10-06","every":"yearly"},
+{"id":"b-dad","title":"Dad's birthday","ws":"p","kind":"date","date":"1972-03-05","every":"yearly"},
+{"id":"b-youssef","title":"Youssef's birthday","ws":"p","kind":"date","date":"2005-10-15","every":"yearly"}
+]}
