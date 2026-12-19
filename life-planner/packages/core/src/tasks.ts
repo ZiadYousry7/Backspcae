@@ -1,6 +1,6 @@
 import { addDays } from 'date-fns';
 import { OPEN_TASK_STATUSES, PRIORITY_RANK, type Priority, type TaskStatus } from './constants';
-import { parseDateKey, timeToMinutes, toDateKey } from './dates';
+import { expandRecurrence, parseDateKey, timeToMinutes, toDateKey, type Recurrence } from './dates';
 
 /** Minimal task shape used by the rules (works for local rows and server rows). */
 export interface TaskLike {
@@ -172,3 +172,20 @@ export function suggestions(tasks: TaskLike[], on: string, opts: { userId?: stri
 /** Ordering key between two neighbours (for drag & drop without renumbering). */
 export const between = (prev?: number, next?: number) =>
   prev === undefined && next === undefined ? 0 : prev === undefined ? next! - 1 : next === undefined ? prev + 1 : (prev + next) / 2;
+
+/**
+ * Values for the next occurrence of a recurring task once it is completed (null if none).
+ * Start/due dates shift together; status, time tracking and Top-3 are reset. Never changes the completed task itself.
+ */
+export function nextOccurrence<T extends TaskLike & { recurrence?: unknown }>(t: T): { next: string; values: Record<string, unknown> } | null {
+  const rule = t.recurrence as Recurrence | null | undefined;
+  const anchor = t.due_date ?? t.start_date;
+  if (!rule || !anchor) return null;
+  const a = parseDateKey(anchor);
+  const next = expandRecurrence(anchor, rule, toDateKey(addDays(a, 1)), toDateKey(addDays(a, 800)), 2)[0];
+  if (!next) return null;
+  const shift = (d: string | null) => (d ? toDateKey(addDays(parseDateKey(next), Math.round((parseDateKey(d).getTime() - a.getTime()) / 864e5))) : null);
+  const { id: _i, created_at: _c, updated_at: _u, version: _v, server_seq: _s, owner_id: _o, completed_at: _ca, deleted_at: _d, ...copy } = t as unknown as Record<string, unknown>;
+  void _i; void _c; void _u; void _v; void _s; void _o; void _ca; void _d;
+  return { next, values: { ...copy, status: 'todo', actual_min: null, top_priority_on: null, start_date: shift(t.start_date), due_date: shift(t.due_date) } };
+}

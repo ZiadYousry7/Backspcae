@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Life Planner",
+    "slug": "life-planner",
+    "scheme": "lifeplanner",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": { "bundleIdentifier": "com.lifeplanner.app", "supportsTablet": true, "config": { "usesNonExemptEncryption": false } },
+    "android": { "package": "com.lifeplanner.app", "edgeToEdgeEnabled": true, "permissions": [] },
+    "web": { "output": "static" },
+    "plugins": ["expo-router", "expo-sqlite", "expo-secure-store"],
+    "experiments": { "typedRoutes": false }
+  }
+}

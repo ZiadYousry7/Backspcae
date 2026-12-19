@@ -2,10 +2,10 @@
 import { useMemo, useState } from 'react';
 import { CalendarDays, Check, Clock, Flag, Star, User as UserIcon } from 'lucide-react';
 import {
-  PRIORITIES, PRIORITY_LABEL, TASK_STATUSES, TASK_STATUS_LABEL, canManageTask, expandRecurrence, isOverdue, priorityColor,
+  PRIORITIES, PRIORITY_LABEL, TASK_STATUSES, TASK_STATUS_LABEL, canManageTask, isOverdue, priorityColor,
   statusColor, taskSchema, today, type Goal, type Project, type Recurrence, type Row, type Task,
+  nextOccurrence,
 } from '@lp/core';
-import { addDays, format } from 'date-fns';
 import { useMutate, useRows } from '@/lib/app-context';
 import { useMe } from '@/lib/me';
 import { fmtDate, hours } from '@/lib/format';
@@ -71,17 +71,10 @@ const fromFormValues = (v: Values) => {
 
 /** Completing a recurring task schedules the next occurrence (user-initiated, never automatic date changes). */
 async function spawnNext(t: Task, create: ReturnType<typeof useMutate>['create']) {
-  const rule = t.recurrence as Recurrence | null;
-  const anchor = t.due_date ?? t.start_date;
-  if (!rule || !anchor) return;
-  const from = format(addDays(new Date(anchor + 'T00:00:00'), 1), 'yyyy-MM-dd');
-  const next = expandRecurrence(anchor, rule, from, format(addDays(new Date(anchor + 'T00:00:00'), 800), 'yyyy-MM-dd'), 2)[0];
-  if (!next) return;
-  const shift = (d: string | null) => (d ? format(addDays(new Date(next + 'T00:00:00'), Math.round((new Date(d).getTime() - new Date(anchor).getTime()) / 864e5)), 'yyyy-MM-dd') : null);
-  const { id: _id, created_at: _c, updated_at: _u, version: _v, server_seq: _s, owner_id: _o, completed_at: _ca, deleted_at: _d, ...copy } = t;
-  void _id; void _c; void _u; void _v; void _s; void _o; void _ca; void _d;
-  await create('tasks', { ...copy, status: 'todo', actual_min: null, top_priority_on: null, start_date: shift(t.start_date), due_date: shift(t.due_date) });
-  toast.info(`Next occurrence scheduled for ${fmtDate(next)}`);
+  const n = nextOccurrence(t);
+  if (!n) return;
+  await create('tasks', n.values);
+  toast.info(`Next occurrence scheduled for ${fmtDate(n.next)}`);
 }
 
 export function useTaskActions() {

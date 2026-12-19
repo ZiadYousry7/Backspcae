@@ -18,3 +18,5 @@ export * from './sync/memory-store';
 export * from './sync/supabase-transport';
 export * from './search';
 export * from './analytics';
+export * from './sync/sqlite-store';
+export * from './calendar';

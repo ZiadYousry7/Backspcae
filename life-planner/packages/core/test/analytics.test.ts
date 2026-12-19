@@ -41,3 +41,17 @@ describe('analytics', () => {
     expect(p.byStage[2]!.count).toBe(2); expect(p.delayedIds).toEqual(['x']); expect(p.launched).toBe(1);
   });
 });
+
+import { nextOccurrence } from '../src';
+describe('recurring tasks', () => {
+  it('creates the next weekly occurrence with dates shifted together', () => {
+    const r = nextOccurrence(T({ id: 'r', status: 'completed', start_date: '2026-12-14', due_date: '2026-12-16', recurrence: { freq: 'weekly', interval: 1 }, actual_min: 30 } as never));
+    expect(r?.next).toBe('2026-12-23');
+    expect(r?.values).toMatchObject({ status: 'todo', start_date: '2026-12-21', due_date: '2026-12-23', actual_min: null });
+    expect(r?.values).not.toHaveProperty('id');
+  });
+  it('returns null without a rule or a date', () => {
+    expect(nextOccurrence(T({ id: 'x', due_date: '2026-12-16' }))).toBeNull();
+    expect(nextOccurrence(T({ id: 'y', recurrence: { freq: 'daily' } } as never))).toBeNull();
+  });
+});
