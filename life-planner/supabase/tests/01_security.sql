@@ -1,4 +1,4 @@
-select plan(30);
+select plan(34);
 
 -- ---------- Bootstrap ----------
 select tests.create_user('owner@test.local', 'Ziad Owner') as a \gset
@@ -123,5 +123,13 @@ select tests.login(:'d');
 select is((select count(*)::int from public.audit_logs where org_id = :'org'), 0, 'team member cannot read the org audit log');
 select tests.logout();
 select ok(not exists(select 1 from public.audit_logs where entity = 'journal_entries'), 'personal journal is never written to audit log');
+
+-- ---------- Regression: INSERT ... RETURNING must pass SELECT policies (PostgREST / sync_push) ----------
+select tests.login(:'a');
+select lives_ok($$ with x as (insert into public.tasks(workspace, title) values ('personal','ret') returning id) select * from x $$, 'insert task returning');
+select lives_ok(format($$ with x as (insert into public.projects(workspace, org_id, name) values ('work', %L, 'ret') returning id) select * from x $$, :'org'), 'insert project returning');
+select lives_ok(format($$ with x as (insert into public.meetings(workspace, org_id, title, starts_at) values ('work', %L, 'ret', now()) returning id) select * from x $$, :'org'), 'insert meeting returning');
+select lives_ok(format($$ with x as (insert into public.npd_projects(org_id, name) values (%L, 'ret') returning id) select * from x $$, :'org'), 'insert npd project returning');
+select tests.logout();
 
 select * from finish();

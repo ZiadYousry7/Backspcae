@@ -113,15 +113,21 @@ create table public.npd_project_departments (
 select public.attach_sync('public.npd_project_departments');
 
 -- --------------------------- ACCESS HELPERS ---------------------------
+create or replace function public.npd_visible(p_id uuid, p_org uuid, p_owner uuid, p_project_owner uuid,
+  p_direct_manager uuid, p_cc uuid[]) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_org_member(p_org) and (
+      public.is_org_admin(p_org) or p_owner = auth.uid() or p_project_owner = auth.uid()
+      or p_direct_manager = auth.uid() or auth.uid() = any(p_cc)
+      or exists (select 1 from public.npd_project_members m where m.project_id = p_id and m.user_id = auth.uid() and m.deleted_at is null)
+      or exists (select 1 from public.npd_project_departments d where d.project_id = p_id and d.deleted_at is null
+                  and d.department_id = any(public.my_department_ids(p_org))))
+$$;
+
 create or replace function public.can_read_npd(p_id uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.npd_projects p where p.id = p_id
-    and public.is_org_member(p.org_id) and (
-      public.is_org_admin(p.org_id) or p.owner_id = auth.uid() or p.project_owner_id = auth.uid()
-      or p.direct_manager_id = auth.uid() or auth.uid() = any(p.cc_user_ids)
-      or exists (select 1 from public.npd_project_members m where m.project_id = p.id and m.user_id = auth.uid() and m.deleted_at is null)
-      or exists (select 1 from public.npd_project_departments d where d.project_id = p.id and d.deleted_at is null
-                  and d.department_id = any(public.my_department_ids(p.org_id)))))
+  select coalesce((select public.npd_visible(p.id, p.org_id, p.owner_id, p.project_owner_id, p.direct_manager_id, p.cc_user_ids)
+                     from public.npd_projects p where p.id = p_id), false)
 $$;
 
 create or replace function public.can_write_npd(p_id uuid) returns boolean
@@ -145,7 +151,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 alter table public.npd_projects enable row level security;
-create policy npd_read on public.npd_projects for select using (public.can_read_npd(id));
+create policy npd_read on public.npd_projects for select using (public.npd_visible(id, org_id, owner_id, project_owner_id, direct_manager_id, cc_user_ids));
 create policy npd_ins on public.npd_projects for insert with check (
   public.is_org_member(org_id) and not public.has_org_role(org_id, array['viewer']::public.org_role[]) and stage = 1);
 create policy npd_upd on public.npd_projects for update using (public.can_write_npd(id));

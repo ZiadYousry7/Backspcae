@@ -46,16 +46,20 @@ create table public.project_members (
 select public.attach_sync('public.project_members');
 create index on public.project_members (user_id);
 
+create or replace function public.project_visible(p_id uuid, p_workspace public.workspace_kind, p_org uuid,
+  p_owner uuid, p_project_owner uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select (p_workspace = 'personal' and p_owner = auth.uid())
+      or (p_workspace = 'work' and public.is_org_member(p_org) and (
+           public.is_org_admin(p_org) or p_owner = auth.uid() or p_project_owner = auth.uid()
+           or exists (select 1 from public.project_members m
+                       where m.project_id = p_id and m.user_id = auth.uid() and m.deleted_at is null)))
+$$;
+
 create or replace function public.can_read_project(p_id uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from public.projects p
-     where p.id = p_id and (
-       (p.workspace = 'personal' and p.owner_id = auth.uid())
-       or (p.workspace = 'work' and public.is_org_member(p.org_id) and (
-            public.is_org_admin(p.org_id) or p.owner_id = auth.uid() or p.project_owner_id = auth.uid()
-            or exists (select 1 from public.project_members m
-                        where m.project_id = p.id and m.user_id = auth.uid() and m.deleted_at is null)))))
+  select coalesce((select public.project_visible(p.id, p.workspace, p.org_id, p.owner_id, p.project_owner_id)
+                     from public.projects p where p.id = p_id), false)
 $$;
 
 create or replace function public.can_write_project(p_id uuid) returns boolean
@@ -72,7 +76,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 alter table public.projects enable row level security;
-create policy proj_read on public.projects for select using (public.can_read_project(id));
+create policy proj_read on public.projects for select using (public.project_visible(id, workspace, org_id, owner_id, project_owner_id));
 create policy proj_ins on public.projects for insert with check (
   (workspace = 'personal' and owner_id = auth.uid())
   or (workspace = 'work' and public.has_org_role(org_id, array['owner','manager','project_manager']::public.org_role[])));
@@ -177,16 +181,21 @@ create index on public.tasks (due_date);
 create or replace function public.can_read_npd(p_id uuid) returns boolean
 language sql stable as $$ select false $$;
 
+create or replace function public.task_visible(p_id uuid, p_workspace public.workspace_kind, p_org uuid, p_owner uuid,
+  p_assignee uuid, p_project uuid, p_npd uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select (p_workspace = 'personal' and p_owner = auth.uid())
+      or (p_workspace = 'work' and public.is_org_member(p_org) and (
+           public.is_org_admin(p_org) or p_owner = auth.uid() or p_assignee = auth.uid()
+           or exists (select 1 from public.task_collaborators c where c.task_id = p_id and c.user_id = auth.uid() and c.deleted_at is null)
+           or (p_project is not null and public.can_read_project(p_project))
+           or (p_npd is not null and public.can_read_npd(p_npd))))
+$$;
+
 create or replace function public.can_read_task(p_id uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from public.tasks t where t.id = p_id and (
-      (t.workspace = 'personal' and t.owner_id = auth.uid())
-      or (t.workspace = 'work' and public.is_org_member(t.org_id) and (
-           public.is_org_admin(t.org_id) or t.owner_id = auth.uid() or t.assignee_id = auth.uid()
-           or exists (select 1 from public.task_collaborators c where c.task_id = t.id and c.user_id = auth.uid() and c.deleted_at is null)
-           or (t.project_id is not null and public.can_read_project(t.project_id))
-           or (t.npd_project_id is not null and public.can_read_npd(t.npd_project_id))))))
+  select coalesce((select public.task_visible(t.id, t.workspace, t.org_id, t.owner_id, t.assignee_id, t.project_id, t.npd_project_id)
+                     from public.tasks t where t.id = p_id), false)
 $$;
 
 create or replace function public.can_manage_task(p_id uuid) returns boolean
@@ -250,7 +259,7 @@ create table public.task_departments (
 select public.attach_sync('public.task_departments');
 
 alter table public.tasks enable row level security;
-create policy task_read on public.tasks for select using (public.can_read_task(id));
+create policy task_read on public.tasks for select using (public.task_visible(id, workspace, org_id, owner_id, assignee_id, project_id, npd_project_id));
 create policy task_ins on public.tasks for insert with check (
   (workspace = 'personal' and owner_id = auth.uid() and (assignee_id is null or assignee_id = auth.uid()))
   or (workspace = 'work' and public.is_org_member(org_id)
@@ -373,15 +382,21 @@ create table public.meeting_participants (
 select public.attach_sync('public.meeting_participants');
 create index on public.meeting_participants (meeting_id);
 
+create or replace function public.meeting_visible(p_id uuid, p_workspace public.workspace_kind, p_org uuid, p_owner uuid,
+  p_project uuid, p_npd uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select (p_workspace = 'personal' and p_owner = auth.uid())
+      or (p_workspace = 'work' and public.is_org_member(p_org) and (
+           public.is_org_admin(p_org) or p_owner = auth.uid()
+           or exists (select 1 from public.meeting_participants x where x.meeting_id = p_id and x.user_id = auth.uid() and x.deleted_at is null)
+           or (p_project is not null and public.can_read_project(p_project))
+           or (p_npd is not null and public.can_read_npd(p_npd))))
+$$;
+
 create or replace function public.can_read_meeting(p_id uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.meetings m where m.id = p_id and (
-    (m.workspace = 'personal' and m.owner_id = auth.uid())
-    or (m.workspace = 'work' and public.is_org_member(m.org_id) and (
-         public.is_org_admin(m.org_id) or m.owner_id = auth.uid()
-         or exists (select 1 from public.meeting_participants p where p.meeting_id = m.id and p.user_id = auth.uid() and p.deleted_at is null)
-         or (m.project_id is not null and public.can_read_project(m.project_id))
-         or (m.npd_project_id is not null and public.can_read_npd(m.npd_project_id))))))
+  select coalesce((select public.meeting_visible(m.id, m.workspace, m.org_id, m.owner_id, m.project_id, m.npd_project_id)
+                     from public.meetings m where m.id = p_id), false)
 $$;
 
 create table public.meeting_action_items (
@@ -400,7 +415,7 @@ select public.attach_sync('public.meeting_action_items');
 create index on public.meeting_action_items (meeting_id);
 
 alter table public.meetings enable row level security;
-create policy mt_read on public.meetings for select using (public.can_read_meeting(id));
+create policy mt_read on public.meetings for select using (public.meeting_visible(id, workspace, org_id, owner_id, project_id, npd_project_id));
 create policy mt_ins on public.meetings for insert with check (
   (workspace='personal' and owner_id = auth.uid())
   or (workspace='work' and public.is_org_member(org_id) and not public.has_org_role(org_id, array['viewer']::public.org_role[])));

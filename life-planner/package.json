@@ -1,15 +1,25 @@
 {
   "name": "life-planner",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "turbo run dev --filter=@lp/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:db": "bash supabase/tests/run.sh",
+    "test:integration": "npm run test:integration -w @lp/core",
+    "db:start": "supabase start -x imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,realtime",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local --schema public > packages/core/src/db.types.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "supabase": "^3.7.0"
-  }
+    "supabase": "^3.7.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
+  },
+  "packageManager": "npm@10.9.9",
+  "engines": { "node": ">=20" }
 }
