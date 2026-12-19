@@ -24,8 +24,9 @@ test('sign up with email confirmation, then sign in and out', async ({ page, req
     link = (String(msg.HTML || msg.Text).match(/href="([^"]+)"/)?.[1] ?? String(msg.Text).match(/https?:\/\/\S+/)?.[0] ?? '').replace(/&amp;/g, '&');
     return link;
   }, { timeout: 30_000 }).not.toBe('');
-  await page.goto(link);
-  await page.waitForURL((u) => !u.pathname.startsWith('/auth'));
+  await page.goto(link).catch(() => undefined); // the callback redirects; the first navigation may be aborted
+  await expect.poll(() => new URL(page.url()).pathname, { timeout: 15_000 }).not.toMatch(/^\/auth/);
+  await page.waitForLoadState();
   if (page.url().includes('/login')) {
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password').fill(PASSWORD);

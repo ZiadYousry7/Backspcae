@@ -1,5 +1,8 @@
-select plan(10);
+select plan(11);
 
+-- isolate from rows other suites/E2E runs left behind (rolled back with the test transaction)
+update public.important_dates set deleted_at = now() where deleted_at is null;
+update public.tasks set deleted_at = now() where deleted_at is null and due_date = current_date;
 select tests.create_user('jobs@test.local', 'Jana Jobs') as a \gset
 select tests.create_user('other@test.local', 'Omar Other') as b \gset
 
@@ -18,6 +21,7 @@ select is(public.run_date_reminders(), 0, 'reminders are de-duplicated per day')
 select is(public.run_date_reminders(current_date + 6), 1, 'day-before reminder fires on the right day');
 
 select is(public.run_due_today_reminders(), 1, 'due-today reminder for own personal task');
+select is(public.run_due_today_reminders(), 0, 'due-today reminder de-duplicated');
 select is((select owner_id from public.notifications where entity_id = '44444444-0000-0000-0000-000000000003'), :'a'::uuid, 'reminder goes to task owner only');
 
 select tests.login(:'b');
