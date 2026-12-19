@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens mirror @lp/core/tokens (shared with mobile). */
+:root {
+  --bg: #FBF7EF; --surface: #FFFFFF; --surface-2: #F4EEE1; --text: #1F2A44; --muted: #6B7280;
+  --border: #E9E2D3; --primary: #1F2A44; --on-primary: #FFFFFF; --accent: #F6D365;
+  --yellow: #F6D365; --yellow-soft: #FCEFC2; --green: #7FC8A9; --green-soft: #DDF2E8;
+  --blue: #6B8AFD; --blue-soft: #E1E8FF; --lavender: #B79CED; --lavender-soft: #EEE6FC;
+  --coral: #E76F6F; --coral-soft: #FBE2E2; --amber: #F4A261;
+  color-scheme: light;
+}
+.dark {
+  --bg: #121726; --surface: #1B2236; --surface-2: #232B42; --text: #EEF1F8; --muted: #9AA3B8;
+  --border: #2C3550; --primary: #F6D365; --on-primary: #1F2A44; --accent: #F6D365;
+  --yellow-soft: #4A4127; --green-soft: #1F3B31; --blue-soft: #232F57; --lavender-soft: #33294D; --coral-soft: #4A2626;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-yellow: var(--yellow);
+  --color-yellow-soft: var(--yellow-soft);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-amber: var(--amber);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+  --radius-card: 1rem;
+}
+
+html, body { background: var(--bg); color: var(--text); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@utility card { @apply rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(31,42,68,0.04)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue; }
+@utility btn-primary { @apply btn bg-primary text-on-primary hover:opacity-90; }
+@utility btn-ghost { @apply btn text-text hover:bg-surface-2; }
+@utility btn-outline { @apply btn border border-border bg-surface text-text hover:bg-surface-2; }
+@utility btn-danger { @apply btn bg-coral text-white hover:opacity-90; }
+@utility input { @apply w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/25 disabled:opacity-60; }
+@utility label { @apply mb-1 block text-xs font-medium text-muted; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium; }
+@utility h1 { @apply text-2xl font-semibold tracking-tight; }
+@utility h2 { @apply text-lg font-semibold; }
+@utility muted { @apply text-sm text-muted; }
+
+@media print {
+  aside, header, nav, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+}

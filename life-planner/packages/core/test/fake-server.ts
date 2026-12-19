@@ -37,7 +37,7 @@ export class FakeServer {
               res = { op_id: op.op_id, status: 'applied', row: strip(next) };
             }
           }
-          if (res.status !== 'rejected') this.processed.set(op.op_id, res);
+          if ((res as PushResult).status !== 'rejected') this.processed.set(op.op_id, res);
           return res;
         });
       },
