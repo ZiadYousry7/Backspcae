@@ -2,7 +2,7 @@
 // item: { id, title, ws: "p" personal | "w" work, kind: "task" | "event" | "date", date: "YYYY-MM-DD", time?: "HH:MM", every: none | d:N | weekly | monthly | yearly }
 const FIRST = 6;   // the week starts on Saturday (0 = Sunday, 1 = Monday)
 const P = (light, dark) => ({ light, dark });
-const A = P("#5B2BE0", "#B9A4FF"), BLUE = P("#0B6FA4", "#7CCBF2"), RED = P("#C4281C", "#FF9C8A");
+const A = P("#FF7A1A", "#FF7A1A"), BLUE = P("#5BC8F5", "#5BC8F5"), RED = P("#FF8A7A", "#FF8A7A"), LIGHT = "#E5221B";   // race day: carbon ground, orange accent, red start lights
 const WORD = { p: "Personal", w: "Work" }, COLOR = { p: BLUE, w: A };
 
 // from start.js, as it is
@@ -38,7 +38,7 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
     box: (o, ...kids) => VStack({ align: "leading", spacing: 6, padding: 12, background: well, cornerRadius: 16, ...o }, kids),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, ...FULL } }; };
 
-const { t, second, hero, round, quiet, root, ground, gray, ink, muted } = system({ accent: A });
+const { t, second, hero, round, quiet, root, ground, gray, ink, muted } = system({ ground: P("#14161C", "#0B0C10"), well: P("#1E2128", "#15171C"), ink: P("#FFFFFF", "#FFFFFF"), gray: P("#FFFFFFC7", "#FFFFFFB8"), muted: P("#FFFFFFA6", "#FFFFFF8C"), accent: A });
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 
 // What is next for each item: its next open date (a repeat moves on). Late tasks come first, tasks that are weeks late go last. Ticked tasks stay today, checked.
@@ -74,6 +74,15 @@ const gridOf = ctx => { const p = partsOf(today(ctx)); return monthGrid(p.year, 
 const monthView = (ctx, rowsH) => { const now = today(ctx), grid = gridOf(ctx), ch = Math.floor(rowsH / grid.length);
   return VStack({ spacing: 0 }, weekdays(ctx, now), grid.map(row => HStack({ spacing: 0 }, row.map(c => cell(ctx, c.day, now, 26, !c.inMonth, ch))))); };
 
+// A line of the race engineer for each day (the first page of every list). My own words, not anyone's quotes.
+const LINES = ["Lights out. Go get it.", "Push now. Gap is closing.", "Clean lap. Next task.", "Tyres are fine. Keep going.", "Stay calm. Hit your marks.", "Box this one, then push.", "Good pace. Stay focused.", "Purple sector. Keep it up.", "No drama. Just the next one.", "Smooth is fast.", "Win the morning first.", "Undercut the to-do list.", "DRS open. Take the list.", "Chequered flag is close."];
+const lineOf = ctx => left(ctx) ? LINES[((today(ctx) % LINES.length) + LINES.length) % LINES.length] : "Chequered flag!";
+const lineRow = (ctx, f, h) => f === "small"
+  ? VStack({ align: "leading", spacing: 4, height: h, ...LEFT }, Icon("flag", { font: 17, style: "fill", color: A }), t(lineOf(ctx), 15, "semibold", { lineLimit: 4, ...LEFT }), Spacer({ minLength: 0 }), second("Pit wall", 15, LEFT))
+  : HStack({ spacing: 12, align: "center", height: h }, Icon("flag", { font: 17, style: "fill", color: A }), t(lineOf(ctx), 13, "semibold", { lineLimit: 2, minScale: 0.85, ...LEFT }));
+// 5 start lights: one lit for each task left today (up to 5). All out means clear.
+const lights = ctx => HStack({ spacing: 4 }, [0, 1, 2, 3, 4].map(i => Circle({ width: 10, height: 10, fill: i < Math.min(5, left(ctx)) ? LIGHT : { color: "#FFFFFF", opacity: 0.18 } })));
+
 // One row of 2 lines: title over time and list, then Done at the right (tasks of today and late ones), else the days to go.
 const tick = (e, narrow) => Toggle({ isOn: !!e.done, style: "check", action: "done", args: { id: e.x.id, d: e.d }, font: 17, width: narrow ? 76 : 96, height: 44, frameAlign: "trailing", padding: { trailing: 4 } }, t("Done", 13, "semibold"));
 const color = (ctx, e) => e.done ? muted : e.d < today(ctx) ? RED : gray;
@@ -84,7 +93,7 @@ const rowOf = (ctx, e, f, h) => f === "small"
   : HStack({ spacing: 12, align: "center", height: h }, VStack({ align: "leading", spacing: 6, ...LEFT }, t(e.x.title, 13, "semibold", { privacy: true, minScale: 0.75, color: e.done ? muted : ink, ...LEFT }), when(ctx, e, 13, f !== "medium")),
     canTick(ctx, e) ? tick(e, f === "medium") : f === "medium" ? null : second(inDays(ctx, e), 13, { fixedSize: true, padding: { trailing: 4 } }));
 const status = ctx => left(ctx) ? count(left(ctx), "task") + " left" : "All clear";
-const listOf = (ctx, f, h) => List({ id: "agenda", spacing: 0 }, f === "medium" ? null : Header({ height: 32 }, t(f === "small" ? (left(ctx) ? left(ctx) + " left" : "All clear") : status(ctx), f === "small" ? 15 : 17, "semibold", { contentTransition: "numericText", ...LEFT })), agenda(ctx).map(e => rowOf(ctx, e, f, h)));
+const listOf = (ctx, f, h) => List({ id: "agenda", spacing: 0 }, f === "medium" ? null : Header({ height: 32 }, HStack({ spacing: 8 }, f === "small" || f === "medium" ? null : lights(ctx), t(f === "small" ? (left(ctx) ? left(ctx) + " left" : "All clear") : status(ctx), f === "small" ? 15 : 17, "semibold", { contentTransition: "numericText", ...LEFT }))), [lineRow(ctx, f, h), ...agenda(ctx).map(e => rowOf(ctx, e, f, h))]);
 
 widget = {
   layout: 2,
@@ -115,7 +124,7 @@ widget = {
     if (f === "small") return VStack(base, listOf(ctx, f, ctx.height - 72));
     if (f === "medium") return HStack({ ...base, spacing: 12 }, VStack({ align: "leading", spacing: 0, width: 96 }, hero(sayDay(now, ctx.locale, { weekday: "long" }), partsOf(now).n, 34, LEFT), Spacer({ minLength: 0 }), second(left(ctx) + " left", 13, LEFT)), VStack({ spacing: 0, ...FULL }, listOf(ctx, f, 48)));
     if (f === "large") return VStack({ ...base, spacing: 8 }, strip(ctx), listOf(ctx, f, 54));
-    if (f === "extraLarge") { const n = gridOf(ctx).length, room = 504 - 20 - 34 * n - 8 - 32, k = Math.floor(room / 54);   // rows of 34 for the month, then whole rows of about 54
+    if (f === "extraLarge") { const n = gridOf(ctx).length, room = 494 - 20 - 34 * n - 8 - 32, k = Math.floor(room / 52);   // rows of 34 for the month, then whole rows of about 54
       return VStack({ ...base, spacing: 8 }, monthView(ctx, 34 * n), listOf(ctx, f, Math.floor(room / k))); }
     return HStack({ ...base, spacing: 32 }, monthView(ctx, 290), VStack({ spacing: 0, ...FULL }, listOf(ctx, f, 55)));
   },
