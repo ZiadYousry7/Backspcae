@@ -52,10 +52,10 @@ const nextOf = (ctx, x) => { const d0 = today(ctx);
   if (x.every === "none") return x.d0 < d0 && x.kind !== "task" || isDone(ctx, x, x.d0) ? null : { x, d: x.d0 };
   for (let d = d0; d <= d0 + 400; d++) if (occ(x, d) && !isDone(ctx, x, d)) return { x, d };
   return null; };
-const rank = (ctx, e) => (e.done ? 5e6 : 0) + (e.d < today(ctx) - 7 ? 1e6 : 0) + e.d;
+const rank = (ctx, e) => (e.d < today(ctx) - 7 ? 1e6 : 0) + e.d;
 const agenda = ctx => { const byId = new Map(ctx.state.items.map(x => [x.id, x]));
   const ticked = Object.keys(ctx.state.done).filter(k => ctx.state.done[k] === today(ctx)).map(k => ({ x: byId.get(k.split(":")[0]), d: +k.split(":")[1], done: true })).filter(e => e.x);
-  return [...ctx.state.items.map(x => nextOf(ctx, x)).filter(Boolean), ...ticked].sort((a, b) => rank(ctx, a) - rank(ctx, b) || sortKey(a).localeCompare(sortKey(b))).slice(0, 40); };
+  return [...ctx.state.items.map(x => nextOf(ctx, x)).filter(Boolean), ...ticked].sort((a, b) => rank(ctx, a) - rank(ctx, b) || sortKey(a).localeCompare(sortKey(b))).slice(0, 26); };
 const left = ctx => agenda(ctx).filter(e => !e.done && e.x.kind === "task" && e.d <= today(ctx)).length;
 const todayTasks = ctx => entries(ctx, today(ctx)).filter(e => e.x.kind === "task");
 const whenOf = (ctx, e) => { const n = e.d - today(ctx);
@@ -86,7 +86,7 @@ const lights = ctx => HStack({ spacing: 4 }, [0, 1, 2, 3, 4].map(i => Circle({ w
 // One row of 2 lines: title over time and list, then Done at the right (tasks of today and late ones), else the days to go.
 const tick = (e, narrow) => Toggle({ isOn: !!e.done, style: "check", action: "done", args: { id: e.x.id, d: e.d }, font: 17, width: narrow ? 76 : 96, height: 44, frameAlign: "trailing", padding: { trailing: 4 } }, t("Done", 13, "semibold"));
 const color = (ctx, e) => e.done ? muted : e.d < today(ctx) ? RED : gray;
-const when = (ctx, e, size, word) => HStack({ spacing: 4, ...LEFT }, mark(e.x.ws), second(whenOf(ctx, e), size, { color: color(ctx, e), lineLimit: 1 }), word ? second("·", size, { fixedSize: true }) : null, word ? second(WORD[e.x.ws], size, { color: COLOR[e.x.ws] }) : null);
+const when = (ctx, e, size, word) => HStack({ spacing: 4, ...LEFT }, mark(e.x.ws), second(whenOf(ctx, e), size, { color: color(ctx, e), lineLimit: 1 }), word ? second("· " + WORD[e.x.ws], size, { color: COLOR[e.x.ws] }) : null);
 const rowOf = (ctx, e, f, h) => f === "small"
   ? VStack({ align: "leading", spacing: 4, height: h, ...LEFT }, t(e.x.title, 15, "semibold", { privacy: true, lineLimit: 2, color: e.done ? muted : ink, ...LEFT }), when(ctx, e, 15), Spacer({ minLength: 0 }),
     canTick(ctx, e) && !e.done ? quiet("Done", "done", { id: e.x.id, d: e.d, value: true }, { maxWidth: "infinity", height: 32, padding: 0, font: 15 }) : second(inDays(ctx, e), 15, LEFT))
@@ -113,7 +113,7 @@ widget = {
     circular: ctx => { const all = todayTasks(ctx), open = all.filter(e => !isDone(ctx, e.x, e.d)).length; return Gauge({ value: all.length - open, max: Math.max(1, all.length), valueLabel: String(left(ctx)), label: "Left", style: "circularCapacity" }); },
     rectangular: ctx => { const next = agenda(ctx).find(e => !e.done); return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
       Text(left(ctx) ? count(left(ctx), "task") + " left" : "All clear", { font: 15, weight: "semibold", lineLimit: 1 }),
-      Text(next ? next.x.title : "Nothing planned", { font: 15, lineLimit: 1, privacy: true }), Text(next ? whenOf(ctx, next) : "Enjoy the day", { font: 15, lineLimit: 1, color: "secondary" })); },
+      Text(next ? next.x.title : "Nothing planned", { font: 15, lineLimit: 1, minScale: 0.6, privacy: true }), Text(next ? whenOf(ctx, next) : "Enjoy the day", { font: 15, lineLimit: 1, color: "secondary" })); },
     inline: ctx => Text(left(ctx) ? count(left(ctx), "task") + " left today" : "Nothing left today", { lineLimit: 1 }),
   },
   leftOut: { small: ["done"] },
