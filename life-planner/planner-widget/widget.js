@@ -55,7 +55,7 @@ const nextOf = (ctx, x) => { const d0 = today(ctx);
 const rank = (ctx, e) => (e.d < today(ctx) - 7 ? 1e6 : 0) + e.d;
 const agenda = ctx => { const byId = new Map(ctx.state.items.map(x => [x.id, x]));
   const ticked = Object.keys(ctx.state.done).filter(k => ctx.state.done[k] === today(ctx)).map(k => ({ x: byId.get(k.split(":")[0]), d: +k.split(":")[1], done: true })).filter(e => e.x);
-  return [...ctx.state.items.map(x => nextOf(ctx, x)).filter(Boolean), ...ticked].sort((a, b) => rank(ctx, a) - rank(ctx, b) || sortKey(a).localeCompare(sortKey(b))).slice(0, 26); };
+  return [...ctx.state.items.map(x => nextOf(ctx, x)).filter(Boolean), ...ticked].sort((a, b) => rank(ctx, a) - rank(ctx, b) || sortKey(a).localeCompare(sortKey(b))).slice(0, 22); };
 const left = ctx => agenda(ctx).filter(e => !e.done && e.x.kind === "task" && e.d <= today(ctx)).length;
 const todayTasks = ctx => entries(ctx, today(ctx)).filter(e => e.x.kind === "task");
 const whenOf = (ctx, e) => { const n = e.d - today(ctx);
