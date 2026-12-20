@@ -6,18 +6,19 @@
 <title>Life Planner</title>
 <meta name="claude:search" content="A race-day personal life planner with a Pit wall mascot that radios short race-engineer lines. Tasks split into personal and work, habits, goals, calendar, money in several currencies, journal and dates, with start lights in the header that show how many tasks are left today. Carbon dark with orange and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0b0c10);--panel:light-dark(#ffffff,#171a21);--ink:light-dark(#14161c,#f4f5f7);--mute:light-dark(#5a6070,#a3a9b8);--line:light-dark(#d9dce3,#2b303b);--sun:#14161c;--grape:#ff7a1a;--tang:#ff7a1a;--mint:#16c79a;--pink:#ff4f9a;--soft:light-dark(#e6e9ef,#232733);--red:#e5221b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.05}
-header{background:var(--sun);color:#fff;padding:14px 16px 0;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;inset:auto -10% -40px -10%;height:60px;background:var(--bg);border-radius:50% 50% 0 0}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin:0;line-height:1}
+header{background:repeating-linear-gradient(45deg,#14161c 0 2px,#1b1e27 2px 4px);color:#fff;padding:14px 16px 0;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 58%,#ff7a1a33 58% 62%,transparent 62% 66%,#ff7a1a22 66% 68%,transparent 68%);pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:conic-gradient(#fff 25%,#14161c 0 50%,#fff 0 75%,#14161c 0) 0 0/16px 16px}
 .wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
 .top{display:flex;align-items:center;gap:12px}
-.top h1{font-size:clamp(32px,6vw,48px);flex:1}
+.top h1{font-size:clamp(40px,8vw,62px);flex:1}
 .top h1 small{display:block;font:700 14px Nunito,sans-serif;opacity:.75}
 #tiko{width:86px;height:86px;flex:none;cursor:pointer;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
 #tiko.jump{animation:jump .7s cubic-bezier(.3,1.6,.5,1)}
@@ -27,18 +28,19 @@ header::after{content:"";position:absolute;inset:auto -10% -40px -10%;height:60p
 .pill{display:inline-flex;gap:6px;align-items:center;background:#ffffff22;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;margin-top:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:#b7a9db}
 .pill.saving .dot{animation:pulse .8s infinite}
-nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding:4px 2px 30px;scrollbar-width:none}
-nav a{flex:none;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;white-space:nowrap;font-size:15px;background:#ffffff22;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
-nav a:hover{transform:translateY(-3px) rotate(-2deg)}
-nav a.on{background:var(--grape);color:#14161c;transform:scale(1.08);box-shadow:0 4px 0 #ffffff33}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding:4px 6px 30px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:8px 16px;border-radius:4px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.04em;transform:skewX(-12deg);white-space:nowrap;font-size:15px;background:#ffffff22;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+nav a:hover{transform:skewX(-12deg) translateY(-3px)}
+nav a.on{background:var(--grape);color:#14161c;transform:skewX(-12deg) scale(1.06);box-shadow:0 4px 0 #ffffff33}
 main{padding:4px 16px 40px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--line)}
+.card{position:relative;overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:26px 18px 18px;box-shadow:0 5px 0 var(--line)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#fff 8px 16px)}
 .enter .card{animation:pop .55s cubic-bezier(.3,1.5,.5,1) backwards}
 .enter .card:nth-child(2){animation-delay:.06s}.enter .card:nth-child(3){animation-delay:.12s}.enter .card:nth-child(4){animation-delay:.18s}.enter .card:nth-child(5){animation-delay:.24s}.enter .card:nth-child(n+6){animation-delay:.3s}
 .card h2{font-size:22px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
 .card h2 span{flex:1}.card h2 span.tag{flex:none}
-.big{font:800 clamp(44px,9vw,68px)/1 "Baloo 2",sans-serif;color:var(--grape)}
+.big{font:italic 800 clamp(56px,11vw,92px)/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--grape)}
 @media(prefers-color-scheme:dark){.big{color:var(--sun)}}:root[data-theme=dark] .big{color:var(--sun)}:root[data-theme=light] .big{color:var(--grape)}
 .muted{color:var(--mute);font-size:14px}
 .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
@@ -47,12 +49,12 @@ main{padding:4px 16px 40px}
 .row.done-anim{animation:squish .45s}
 .grow{flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
-.tag{font-size:12px;border-radius:999px;padding:1px 9px;background:var(--soft);font-weight:800}
+.tag{font-size:12px;border-radius:4px;padding:1px 9px;background:var(--soft);font-weight:800}
 .tag.pers{background:#1a9fd9;color:#fff}.tag.work{background:var(--grape);color:#14161c}
 .row[data-ws=work]{box-shadow:inset 5px 0 0 var(--grape);padding-left:12px}.row[data-ws=pers]{box-shadow:inset 5px 0 0 #1a9fd9;padding-left:12px}
 .tag.acc{background:var(--pink);color:#fff}.tag.ok{background:var(--mint);color:#fff}.tag.warn{background:var(--tang);color:#fff}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--soft);font-weight:800;transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .15s;box-shadow:0 4px 0 var(--line)}
+button{border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--soft);font-weight:800;transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .15s;box-shadow:0 4px 0 var(--line)}
 button:hover:not(:disabled){transform:translateY(-2px)}
 button:active:not(:disabled){transform:translateY(3px) scale(.96);box-shadow:0 1px 0 var(--line)}
 button.p{background:var(--tang);color:#fff;box-shadow:0 4px 0 #b84500}
@@ -118,6 +120,8 @@ dialog form{padding:20px;display:grid;gap:12px}
 .lights.go i{animation:startlight .5s both}.lights.go i:nth-child(2){animation-delay:.45s}.lights.go i:nth-child(3){animation-delay:.9s}.lights.go i:nth-child(4){animation-delay:1.35s}.lights.go i:nth-child(5){animation-delay:1.8s}
 @keyframes startlight{from{background:#ffffff2e}to{background:var(--red)}}
 @media(prefers-reduced-motion:reduce){.lights.go i{animation:none}}
+.revs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-top:14px}.revs i{height:14px;border-radius:50%;background:var(--soft);border:2px solid var(--line);transition:background .3s,box-shadow .3s}
+.revs i.on.g{background:var(--mint);box-shadow:0 0 8px var(--mint)}.revs i.on.r{background:var(--red);box-shadow:0 0 8px var(--red)}.revs i.on.u{background:#3b82f6;box-shadow:0 0 8px #3b82f6}
 </style>
 </head>
 <body>
@@ -125,14 +129,17 @@ dialog form{padding:20px;display:grid;gap:12px}
   <div class="top">
     <h1>Life Planner<small>Race day. Every day.</small><span class="pill" id="sync" role="status"><span class="dot"></span><span>Waking up…</span></span><span class="lights go" id="lights" role="img" aria-label="Start lights: one lit for each task left today"><i></i><i></i><i></i><i></i><i></i></span></h1>
     <div class="bubble" id="bubble" aria-live="polite"></div>
-    <svg id="tiko" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Pit wall the planner blob. Tap for a radio message">
-      <ellipse cx="50" cy="94" rx="30" ry="5" fill="#00000066"/>
-      <path d="M50 10C74 10 90 30 90 56c0 24-16 36-40 36S10 80 10 56C10 30 26 10 50 10z" fill="#ff6b1a" stroke="#fff" stroke-width="4"/>
-      <path d="M28 30c6-8 14-11 22-11" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
-      <g class="eye"><ellipse cx="37" cy="50" rx="8" ry="10" fill="#fff" stroke="#fff" stroke-width="3"/><circle id="p1" cx="38" cy="52" r="4" fill="#14161c"/></g>
-      <g class="eye"><ellipse cx="63" cy="50" rx="8" ry="10" fill="#fff" stroke="#fff" stroke-width="3"/><circle id="p2" cx="64" cy="52" r="4" fill="#14161c"/></g>
-      <circle cx="26" cy="64" r="5" fill="#ff4f9a" opacity=".7"/><circle cx="74" cy="64" r="5" fill="#ff4f9a" opacity=".7"/>
-      <path id="mouth" d="M40 68q10 10 20 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <svg id="tiko" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Pit wall, the racing helmet mascot. Tap for a radio message">
+      <defs><clipPath id="hs"><path d="M12 62C12 28 30 8 52 8s38 20 38 54v8c0 9-6 15-15 15H27c-9 0-15-6-15-15z"/></clipPath></defs>
+      <ellipse cx="50" cy="95" rx="32" ry="4" fill="#00000066"/>
+      <path d="M12 62C12 28 30 8 52 8s38 20 38 54v8c0 9-6 15-15 15H27c-9 0-15-6-15-15z" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
+      <g clip-path="url(#hs)"><rect x="44" y="0" width="12" height="40" fill="#14161c"/><rect x="58" y="0" width="4" height="40" fill="#fff"/><rect x="0" y="70" width="100" height="5" fill="#14161c" opacity=".3"/></g>
+      <path d="M24 26c6-8 14-12 24-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/>
+      <path d="M17 38h70c3 0 4 3 4 6v12c0 5-3 8-8 8H21c-5 0-8-3-8-8V44c0-3 1-6 4-6z" fill="#0b0c10" stroke="#fff" stroke-width="2.5"/>
+      <path d="M20 43h26" stroke="#ffffff66" stroke-width="3" stroke-linecap="round"/>
+      <g class="eye"><ellipse cx="37" cy="50" rx="8" ry="9" fill="#fff"/><circle id="p1" cx="38" cy="52" r="4" fill="#14161c"/></g>
+      <g class="eye"><ellipse cx="63" cy="50" rx="8" ry="9" fill="#fff"/><circle id="p2" cx="64" cy="52" r="4" fill="#14161c"/></g>
+      <path id="mouth" d="M38 67q12 14 24 0" stroke="#14161c" stroke-width="4" stroke-linecap="round" fill="none"/>
     </svg>
   </div>
   <nav id="nav" aria-label="Sections"></nav>
@@ -152,7 +159,7 @@ const INC=['salary','bonus','business','other_income'];
 const MOODS=[['great','On fire','#16c79a','M10 19q10 10 20 0'],['good','Chill','#7cd3b0','M11 22q9 6 18 0'],['okay','Meh','#ffd23f','M12 24h16'],['low','Low battery','#ff8f4f','M11 26q9-6 18 0'],['bad','Send snacks','#ff4f9a','M10 28q10-10 20 0']];
 const CUR=['EGP','USD','EUR','SAR','AED','GBP','KWD','QAR'];
 const JOKES=['Lights out. Go get it.', 'Push now. The gap is closing.', 'Clean lap. Next task.', 'Tyres are fine. Keep going.', 'Stay calm. Hit your marks.', 'Box this one, then push.', 'Good pace. Stay focused.', 'Purple sector. Keep it up.', 'No drama. Just the next one.', 'Smooth is fast.', 'Win the morning first.', 'Undercut the to-do list.', 'DRS open. Take the list.', 'Chequered flag is close.'];
-const WINS=['Crushed it!','Task obliterated.','Productivity level: suspicious.','Your future self says thanks.','Look at you go!','Boom. Gone. Done.','Somewhere, a boss just smiled.','Another one bites the dust.'];
+const WINS=['Purple sector!','Fastest lap!','Clean pass. Next.','Box, box. Done.','Gap extended.','Perfect exit. Go again.','P1 on that one.','Chequered flag.'];
 const EMPTY={top:'No VIPs yet. Tap the star to crown up to three tasks.',myday:'Nothing due. Go touch some grass (legally).',habits:'No habits yet. Bad habits do not count.',goals:'No goals yet. Your dreams are on airplane mode.',money:'No accounts yet. Your wallet is a mystery novel.',month:'No money moves this month. Very zen. Or very broke.',tx:'No transactions yet. Your bank thanks you.',journal:'Dear diary… is suspiciously empty.',dates:'Add birthdays before you forget your mom’s again.',bills:'No fixed bills yet. Lucky you. Or suspicious you.',tasks:'No tasks here. Suspiciously peaceful.',day:'Nothing on this day. Nap opportunity detected.',soon:'No birthdays in the next 30 days. Your wallet relaxes.'};
 const S={tab:'today',scope:'all',view:'myday',q:'',calMonth:null,calSel:null,qws:'personal'};
 const D=Object.fromEntries(COLS.map(c=>[c,new Map()]));
@@ -252,6 +259,16 @@ async function setStatus(t,st,el){
   if(st==='completed'&&was!=='completed')celebrate(el,pick(WINS),46);
   await save('tasks',t.id,{...t,status:st,completed_at:st==='completed'?new Date().toISOString():null});
   if(st==='completed'&&was!=='completed'){const n=nextDue(t);if(n){const id=uid();await save('tasks',id,{...t,id,status:'todo',due:n,top:null,completed_at:null,created_at:new Date().toISOString()});toast('It is back! Next one on '+fmtDay(n))}}
+  if(st==='completed'&&was!=='completed'&&t.ws==='work')await pullForward();
+}
+/* When today's work is clear, flexible work tasks (flex:true) each move to the slot before them. Dated tasks never move. */
+async function pullForward(){
+  const td=today(),open=[...D.tasks.values()].filter(x=>x.ws==='work'&&!isDone(x));
+  if(open.some(x=>x.due&&x.due<=td))return;
+  const flex=open.filter(x=>x.flex&&x.due>td).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
+  if(!flex.length)return;
+  let prev=td;for(const x of flex){const old=x.due;await save('tasks',x.id,{...x,due:prev});prev=old}
+  toast('Work is clear. Pulled '+flex.length+' flexible task'+(flex.length===1?'':'s')+' forward.');
 }
 function scoped(){return list('tasks').filter(t=>S.scope==='all'||t.ws===S.scope).filter(t=>!S.q||(t.title+' '+(t.notes||'')).toLowerCase().includes(S.q.toLowerCase()))}
 const priRank=p=>PRI.findIndex(x=>x[0]===p);
@@ -285,14 +302,14 @@ function vToday(){
   const top=all.filter(t=>t.top===td),habits=list('habits').filter(h=>!h.archived);
   const dates=list('dates').map(d=>({d,n:nextOcc(d)})).filter(x=>x.n.days<=30).sort((a,b)=>a.n.days-b.n.days);
   const m=moodOf(td),h=new Date().getHours();
-  const hi=h<5?'Still up, night owl?':h<12?'Good morning, legend':h<17?'Afternoon, champ':h<21?'Evening, superstar':'Late shift, hero';
-  const line=!tot?'Empty plate. Add something, or enjoy the rare peace.':pct===0?'The day is young. So is your to-do list.':pct<50?'Warming up. Like a laptop on your lap.':pct<100?'Almost there. Do not look back.':'Everything done. Suspicious. Very suspicious.';
+  const hi=h<5?'Night session':h<12?'Race morning':h<17?'Mid-race push':h<21?'Final stint':'Cool-down lap';
+  const line=!tot?'Clear track. Add a task or enjoy the gap.':pct===0?'Lights out. Time to go.':pct<50?'Tyres are in the window. Keep pushing.':pct<100?'Last sector. Do not lift.':'Chequered flag. P1.';
   return `<div class="grid">
   <div class="card" style="grid-column:1/-1"><div class="muted">${esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</div>
    <h2 style="font-size:32px;margin:2px 0 10px">${hi}</h2>
    <div style="display:flex;gap:20px;align-items:end;flex-wrap:wrap"><div><div class="big">${pct}%</div><div class="muted">${esc(line)}</div></div>
    <form id="quick" class="grow" style="display:flex;gap:8px;min-width:240px;flex-wrap:wrap"><input id="qtitle" placeholder="What are we crushing today?" aria-label="New task title" style="flex:2 1 160px"><select id="qws" aria-label="Personal or work" style="flex:1 1 100px"><option value="personal" ${S.qws!=='work'?'selected':''}>Personal</option><option value="work" ${S.qws==='work'?'selected':''}>Work</option></select><button class="p">Add</button></form></div>
-   <div class="bar" style="margin-top:14px"><i style="width:${pct}%"></i></div></div>
+   <div class="revs" role="img" aria-label="Day progress ${pct} percent">${Array.from({length:15},(_,k)=>`<i class="${k<5?'g':k<10?'r':'u'} ${k<Math.round(pct/100*15)?'on':''}"></i>`).join('')}</div></div>
   <div class="card"><h2><span>Top 3 today</span></h2>${listOr(top.map(taskRow),EMPTY.top)}</div>
   <div class="card"><h2><span>Personal today</span><span class="tag pers">${mineP.length} left</span></h2>${listOr(mineP.map(taskRow),EMPTY.myday)}</div>
   <div class="card"><h2><span>Work today</span><span class="tag work">${mineW.length} left</span></h2>${listOr(mineW.map(taskRow),'No work fires today. Suspiciously calm.')}</div>
@@ -499,7 +516,7 @@ document.addEventListener('submit',async e=>{
 function route(){const h=location.hash.slice(1);S.tab=VIEWS[h]?h:'today';render();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 const hot=window.claude?.hot;
-const start=d=>{setTimeout(()=>$('lights')?.classList.remove('go'),2600);if(d?.S)Object.assign(S,d.S);hot?.snapshot?.(()=>({S}));route();boot();setTimeout(()=>say(pick(['Pit wall here. Tap me for a radio message.','Ready to crush today?','Your life, but organised. Let us go.'])),900)};
+const start=d=>{setTimeout(()=>$('lights')?.classList.remove('go'),2600);if(d?.S)Object.assign(S,d.S);hot?.snapshot?.(()=>({S}));route();boot();setTimeout(()=>say(pick(['Pit wall here. Tap me for a radio message.','Radio check. Lights out when you are.','Your life, but organised. Let us go.'])),900)};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
