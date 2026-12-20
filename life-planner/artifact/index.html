@@ -261,14 +261,16 @@ async function setStatus(t,st,el){
   if(st==='completed'&&was!=='completed'){const n=nextDue(t);if(n){const id=uid();await save('tasks',id,{...t,id,status:'todo',due:n,top:null,completed_at:null,created_at:new Date().toISOString()});toast('It is back! Next one on '+fmtDay(n))}}
   if(st==='completed'&&was!=='completed'&&t.ws==='work')await pullForward();
 }
-/* When today's work is clear, flexible work tasks (flex:true) each move to the slot before them. Dated tasks never move. */
+/* When today's work is clear, flexible work tasks (flex:true) each move to the slot before them; the oldest undated flexible task takes the last freed slot. Fixed-date tasks never move. */
 async function pullForward(){
   const td=today(),open=[...D.tasks.values()].filter(x=>x.ws==='work'&&!isDone(x));
   if(open.some(x=>x.due&&x.due<=td))return;
-  const flex=open.filter(x=>x.flex&&x.due>td).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
-  if(!flex.length)return;
-  let prev=td;for(const x of flex){const old=x.due;await save('tasks',x.id,{...x,due:prev});prev=old}
-  toast('Work is clear. Pulled '+flex.length+' flexible task'+(flex.length===1?'':'s')+' forward.');
+  const flex=open.filter(x=>x.flex&&x.due&&x.due>td).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
+  const und=open.filter(x=>x.flex&&!x.due).sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||'')||a.id.localeCompare(b.id));
+  if(!flex.length&&!und.length)return;
+  let prev=td,n=flex.length;for(const x of flex){const old=x.due;await save('tasks',x.id,{...x,due:prev});prev=old}
+  if(und.length){await save('tasks',und[0].id,{...und[0],due:prev});n++}   // the undated queue feeds the slot that just opened
+  toast('Work is clear. Pulled '+n+' flexible task'+(n===1?'':'s')+' forward.');
 }
 function scoped(){return list('tasks').filter(t=>S.scope==='all'||t.ws===S.scope).filter(t=>!S.q||(t.title+' '+(t.notes||'')).toLowerCase().includes(S.q.toLowerCase()))}
 const priRank=p=>PRI.findIndex(x=>x[0]===p);
