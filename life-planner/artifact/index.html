@@ -122,6 +122,69 @@ dialog form{padding:20px;display:grid;gap:12px}
 @media(prefers-reduced-motion:reduce){.lights.go i{animation:none}}
 .revs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-top:14px}.revs i{height:14px;border-radius:50%;background:var(--soft);border:2px solid var(--line);transition:background .3s,box-shadow .3s}
 .revs i.on.g{background:var(--mint);box-shadow:0 0 8px var(--mint)}.revs i.on.r{background:var(--red);box-shadow:0 0 8px var(--red)}.revs i.on.u{background:#3b82f6;box-shadow:0 0 8px #3b82f6}
+/* race-day delights */
+#theme{flex:none;background:#ffffff22;color:#fff;box-shadow:none;border-radius:999px;width:44px;padding:0;margin-right:6px}
+.sky{position:relative;grid-column:1/-1;border-radius:10px;overflow:hidden;color:#fff;min-height:210px;border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.sky .stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 18%,#fff,transparent),radial-gradient(2px 2px at 82% 42%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 50%,#fff,transparent);opacity:var(--stars,0);animation:twinkle 3s ease-in-out infinite alternate}
+.sky .orb{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--orb);box-shadow:0 0 44px var(--orb);transform:translate(-50%,0)}
+.sky .txt{position:relative;z-index:1;padding:14px 16px}
+.sky .txt small{font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.sky .txt b{display:block;font:italic 800 clamp(34px,8vw,52px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.sky svg.circuit{position:absolute;left:0;right:0;bottom:0;width:100%;height:112px}
+svg.circuit .trk{fill:none;stroke:#0b0c10;stroke-width:15;stroke-linecap:round}
+svg.circuit .trk2{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 9;stroke-linecap:round;opacity:.8}
+svg.circuit .kerb{fill:none;stroke:var(--red);stroke-width:19;stroke-linecap:round;opacity:.55;stroke-dasharray:6 6}
+svg.circuit .car{fill:#ff7a1a;stroke:#fff;stroke-width:2.5}
+svg.circuit .fin{fill:#fff;stroke:#14161c;stroke-width:2}
+.goalc svg.circuit .trk{stroke:var(--ink);opacity:.9}
+.goalc svg.circuit .trk2{stroke:var(--panel)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lane{background:var(--soft);border:2px dashed var(--line);border-radius:10px;padding:8px;min-height:92px;transition:background .2s,border-color .2s}
+.lane h3{font-size:15px;margin-bottom:6px}
+.lane.hot{background:#ff7a1a22;border-color:var(--grape)}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--panel);border:2px solid var(--line);border-left:6px solid #1a9fd9;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.chip.w{border-left-color:var(--grape)}
+.chip.lift{opacity:.35}
+.chip.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 14px 24px #0006;cursor:grabbing;opacity:.96}
+body.dragging{cursor:grabbing}
+.tank{flex:none;width:66px;height:116px;border:3px solid var(--ink);border-radius:12px 12px 18px 18px;position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
+.tank .liq{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(var(--tang),var(--red));animation:fillup 1s cubic-bezier(.3,1.3,.5,1) both}
+.tank .liq i{position:absolute;top:-9px;left:-50%;width:200%;height:18px;border-radius:42%;background:var(--tang);animation:wave 2.2s linear infinite}
+.tank span{position:absolute;inset:0;display:grid;place-items:center;font:italic 800 22px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 3px #0009;z-index:1}
+.tank.full{border-color:var(--mint)}
+@keyframes fillup{from{height:0}}
+@keyframes wave{to{transform:translateX(25%)}}
+@keyframes twinkle{to{opacity:calc(var(--stars,0)*.45)}}
+.flip{perspective:900px;height:150px;cursor:pointer}
+.flip .fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;padding:12px 14px 12px 26px;display:grid;align-content:space-between;overflow:hidden}
+.flip .ff{background:#14161c;color:#fff;border:2px solid var(--grape)}
+.flip .ff::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:conic-gradient(#fff 25%,#14161c 0 50%,#fff 0 75%,#14161c 0) 0 0/12px 12px}
+.flip .fb{background:var(--grape);color:#14161c;transform:rotateY(180deg)}
+.flip small{font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.flip .n{font:italic 800 54px/.9 "Barlow Condensed",sans-serif;color:var(--grape)}
+.flip .fb .n{color:#14161c;font-size:30px}
+.flips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:16px}
+.dnut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dnut svg{width:170px;height:170px;flex:none}
+.dnut .slice{fill:none;stroke-width:22;cursor:pointer;transition:stroke-width .2s,opacity .2s}
+.dnut .slice:hover,.dnut .slice.sel{stroke-width:28}
+.dnut text{pointer-events:none;fill:var(--ink);text-anchor:middle;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800}
+.leg{flex:1;min-width:150px;display:grid;gap:4px;font-size:14px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.wheelbox{display:grid;justify-items:center;gap:10px}
+.wheelbox svg{width:min(100%,250px);height:auto;overflow:visible}
+#wheel{transform-origin:0 0;transform-box:view-box}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.heat span{aspect-ratio:1;border-radius:4px;background:var(--soft);transition:transform .15s}.heat span:hover{transform:scale(1.5);z-index:1;position:relative}
+.focus{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fring{width:128px;height:128px;flex:none;transform:rotate(-90deg)}
+.fring .fbg{fill:none;stroke:var(--soft);stroke-width:10}.fring .fp{fill:none;stroke:var(--grape);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.fring text{transform:rotate(90deg);transform-origin:60px 60px;fill:var(--ink);font:italic 800 26px "Barlow Condensed",sans-serif;text-anchor:middle}
+.stacks{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;align-items:end}
+.stacks div{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;min-height:60px}
+.stacks i{width:18px;height:9px;border-radius:2px;background:conic-gradient(#fff 25%,#14161c 0 50%,#fff 0 75%,#14161c 0) 0 0/9px 9px;border:1px solid var(--line);animation:pop .4s backwards}
+.stacks span{font-size:11px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -129,6 +192,7 @@ dialog form{padding:20px;display:grid;gap:12px}
   <div class="top">
     <h1>Life Planner<small>Race day. Every day.</small><span class="pill" id="sync" role="status"><span class="dot"></span><span>Waking up…</span></span><span class="lights go" id="lights" role="img" aria-label="Start lights: one lit for each task left today"><i></i><i></i><i></i><i></i><i></i></span></h1>
     <div class="bubble" id="bubble" aria-live="polite"></div>
+    <button id="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
     <svg id="tiko" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Pit wall, the racing helmet mascot. Tap for a radio message">
       <defs><clipPath id="hs"><path d="M12 62C12 28 30 8 52 8s38 20 38 54v8c0 9-6 15-15 15H27c-9 0-15-6-15-15z"/></clipPath></defs>
       <ellipse cx="50" cy="95" rx="32" ry="4" fill="#00000066"/>
@@ -151,7 +215,7 @@ dialog form{padding:20px;display:grid;gap:12px}
 <script>
 {
 const TABS=[['today','Today'],['tasks','Tasks'],['calendar','Calendar'],['habits','Habits'],['goals','Goals'],['money','Money'],['journal','Journal'],['dates','Dates'],['data','My data']];
-const COLS=['tasks','habits','goals','events','dates','accounts','txns','journal','moods','bills'];
+const COLS=['tasks','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps'];
 const STATUSES=[['backlog','Someday'],['todo','To do'],['in_progress','On it'],['waiting','Waiting on others'],['under_review','Under review'],['completed','Done!'],['cancelled','Nope']];
 const PRI=[['urgent','Hair on fire','acc'],['high','Important-ish','warn'],['medium','Normal',''],['low','Whenever','']];
 const EXP=['housing','food','transportation','family','health','education','shopping','bills','entertainment','travel','charity','other'];
@@ -307,6 +371,7 @@ function vToday(){
   const hi=h<5?'Night session':h<12?'Race morning':h<17?'Mid-race push':h<21?'Final stint':'Cool-down lap';
   const line=!tot?'Clear track. Add a task or enjoy the gap.':pct===0?'Lights out. Time to go.':pct<50?'Tyres are in the window. Keep pushing.':pct<100?'Last sector. Do not lift.':'Chequered flag. P1.';
   return `<div class="grid">
+  ${skyCard(tot,doneToday)}
   <div class="card" style="grid-column:1/-1"><div class="muted">${esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</div>
    <h2 style="font-size:32px;margin:2px 0 10px">${hi}</h2>
    <div style="display:flex;gap:20px;align-items:end;flex-wrap:wrap"><div><div class="big">${pct}%</div><div class="muted">${esc(line)}</div></div>
@@ -318,6 +383,7 @@ function vToday(){
   <div class="card"><h2><span>Habits</span></h2>${listOr(habits.map(hb=>{const c=hb.log?.[td]||0,ok=c>=(hb.target||1),s=streak(hb);return `<div class="row"><button class="chk ${ok?'on':''}" data-act="hab" data-id="${esc(hb.id)}" aria-label="Log ${esc(hb.name)}">${ok?'✓':''}</button><div class="grow">${esc(hb.name)}<div class="muted">${c}/${hb.target||1} today</div></div>${s?`<b>${flame} ${s}</b>`:''}</div>`}),EMPTY.habits)}</div>
   <div class="card"><h2><span>Vibe check</span></h2><div class="mood">${MOODS.map(x=>`<button data-act="mood" data-id="${x[0]}" class="${m===x[0]?'on':''}" aria-pressed="${m===x[0]}">${moodFace(x)}${x[1]}</button>`).join('')}</div>
    <h2 style="margin-top:14px"><span>Cake alert</span></h2>${listOr(dates.slice(0,5).map(({d,n})=>`<div class="row"><div class="grow">${esc(d.name)}<div class="muted">${typeName(d.type)}${n.age!==null?(d.type==='birthday'?` · turns ${n.age}`:` · ${n.age} year${n.age===1?'':'s'}`):''}</div></div><span class="tag ${n.days<=1?'acc':''}">${when(n.days)}</span></div>`),EMPTY.soon)}</div>
+  ${stratBoard()}${focusCard()}${wheelCard()}${heatCard()}
   </div>`;
 }
 function vTasks(){
@@ -369,14 +435,14 @@ function vCalendar(){
 function vHabits(){
   const td=today(),days=[...Array(7)].map((_,i)=>addDays(td,i-6));
   return `<div style="margin-bottom:14px"><button class="p" data-act="newhabit">New habit</button></div><div class="grid">${listOr(list('habits').filter(h=>!h.archived).map(h=>{const c=h.log?.[td]||0,s=streak(h);return `<div class="card"><h2><span>${esc(h.name)}</span><button class="s" data-act="edithabit" data-id="${esc(h.id)}">Edit</button></h2>
-  <div style="display:flex;gap:16px;align-items:end"><div><div class="big">${s?flame:''}${s}</div><div class="muted">${s>=7?'Unstoppable streak':s?'day streak':'No streak. Yet.'}</div></div><div class="grow"><div class="muted">Today ${c}/${h.target||1}</div><div class="bar"><i style="width:${Math.min(100,c/(h.target||1)*100)}%"></i></div></div></div>
+  <div style="display:flex;gap:16px;align-items:end"><div><div class="big">${s?flame:''}${s}</div><div class="muted">${s>=7?'Unstoppable streak':s?'day streak':'No streak. Yet.'}</div></div><div class="grow muted">Today ${c}/${h.target||1}<br>Tap the tank to fuel up.</div><div class="tank ${c>=(h.target||1)?'full':''}" data-act="hab" data-id="${esc(h.id)}" role="button" tabindex="0" aria-label="Log ${esc(h.name)}"><div class="liq" style="height:${Math.min(100,c/(h.target||1)*100)}%"><i></i></div><span>${c}/${h.target||1}</span></div></div>
   <div style="display:flex;gap:6px;margin:14px 0">${days.map(d=>{const ok=(h.log?.[d]||0)>=(h.target||1);return `<div style="flex:1;text-align:center"><div style="height:30px;border-radius:10px;background:${ok?'var(--mint)':'var(--soft)'};${ok&&d===td?'animation:boing .5s':''}"></div><span class="muted" style="font-size:12px">${parse(d).toLocaleDateString(undefined,{weekday:'narrow'})}</span></div>`}).join('')}</div>
   <div style="display:flex;gap:8px"><button class="p grow" data-act="hab" data-id="${esc(h.id)}">${(h.target||1)>1?'+1':c?'Undo today':'Did it!'}</button>${(h.target||1)>1?`<button data-act="habminus" data-id="${esc(h.id)}" ${c?'':'disabled'}>Undo</button>`:''}</div></div>`}),`<div class="card empty">${EMPTY.habits}</div>`)}</div>`;
 }
 function vGoals(){
   return `<div style="margin-bottom:14px"><button class="p" data-act="newgoal">New goal</button></div><div class="grid">${listOr(list('goals').sort((a,b)=>(a.target||'9').localeCompare(b.target||'9')).map(g=>`<div class="card"><h2><span>${esc(g.title)}</span><button class="s" data-act="editgoal" data-id="${esc(g.id)}">Edit</button></h2>
   <div class="tags"><span class="tag">${esc(g.category||'personal')}</span>${g.target?`<span class="tag ${g.target<today()&&(g.progress||0)<100?'acc':''}">Target ${esc(fmtDay(g.target))}</span>`:''}${(g.progress||0)>=100?'<span class="tag ok">Achieved!</span>':''}</div>
-  <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div class="big" style="font-size:40px">${g.progress||0}%</div><div class="grow bar"><i style="width:${g.progress||0}%"></i></div></div>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div class="big" style="font-size:40px">${g.progress||0}%</div><div class="grow goalc">${circuitSvg(g.progress||0)}</div></div>
   ${g.notes?`<p class="muted">${esc(g.notes)}</p>`:''}<input type="range" min="0" max="100" step="5" value="${g.progress||0}" data-act="gprog" data-id="${esc(g.id)}" aria-label="Progress for ${esc(g.title)}" style="padding:0;border:0;min-height:30px;accent-color:var(--tang)"></div>`),`<div class="card empty">${EMPTY.goals}</div>`)}</div>`;
 }
 function vBills(byCur){
@@ -395,6 +461,7 @@ function vMoney(){
   return `<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"><button class="p" data-act="newtx" ${accs.length?'':'disabled'}>New transaction</button><button data-act="newacc">New account</button></div>
   <div class="grid"><div class="card"><h2><span>Balances</span></h2>${listOr(accs.map(a=>`<div class="row"><div class="grow">${esc(a.name)}<div class="muted">${esc(a.kind||'bank')} · ${esc(a.cur)}</div></div><b>${esc(money(balance(a),a.cur))}</b><button class="s" data-act="editacc" data-id="${esc(a.id)}">Edit</button></div>`),EMPTY.money)}<p class="note">Each account stays in its own currency. Pit wall refuses to add pounds to dollars without a rate. Math has feelings too.</p></div>
   <div class="card"><h2><span>This month</span></h2>${listOr(Object.entries(byCur).map(([c,v])=>`<div class="row"><b style="width:52px">${esc(c)}</b><div class="grow"><div>In ${esc(money(v.inc,c))}</div><div>Out ${esc(money(v.exp,c))}</div></div><b style="color:${v.inc-v.exp>=0?'var(--mint)':'var(--pink)'}">${esc(money(v.inc-v.exp,c))}</b></div>`),EMPTY.month)}</div></div>
+  ${donuts(mo)}
   ${vBills(byCur)}
   <div class="card" style="margin-top:16px"><h2><span>Recent money moves</span></h2>${listOr(tx.map(t=>{const a=D.accounts.get(t.account);return `<div class="row"><div class="grow">${esc(t.category.replace(/_/g,' '))}${t.note?` · ${esc(t.note)}`:''}<div class="muted">${esc(fmtDay(t.date))} · ${esc(a?.name||'Deleted account')}</div></div><b style="color:${t.kind==='income'?'var(--mint)':'inherit'}">${t.kind==='income'?'+':'−'}${esc(money(t.amount,t.cur))}</b><button class="s" data-act="deltx" data-id="${esc(t.id)}" aria-label="Delete transaction">✕</button></div>`}),EMPTY.tx)}</div>`;
 }
@@ -408,13 +475,127 @@ function vJournal(){
 }
 function vDates(){
   const rows=list('dates').map(d=>({d,n:nextOcc(d)})).sort((a,b)=>a.n.days-b.n.days);
-  return `<div style="margin-bottom:14px"><button class="p" data-act="newdate">New date</button></div><div class="card">${listOr(rows.map(({d,n})=>`<div class="row"><div class="grow"><b>${esc(d.name)}</b><div class="muted">${typeName(d.type)} · ${esc(fmtDay(n.key))}${n.age!==null?(d.type==='birthday'?` · turns ${n.age}`:` · ${n.age} year${n.age===1?'':'s'}`):''}</div></div><span class="tag ${n.days<=7?'acc':''}">${when(n.days)}</span><button class="s" data-act="editdate" data-id="${esc(d.id)}">Edit</button></div>`),EMPTY.dates)}</div>`;
+  return `<div style="margin-bottom:14px"><button class="p" data-act="newdate">New date</button></div>${flipCards()}<div class="card">${listOr(rows.map(({d,n})=>`<div class="row"><div class="grow"><b>${esc(d.name)}</b><div class="muted">${typeName(d.type)} · ${esc(fmtDay(n.key))}${n.age!==null?(d.type==='birthday'?` · turns ${n.age}`:` · ${n.age} year${n.age===1?'':'s'}`):''}</div></div><span class="tag ${n.days<=7?'acc':''}">${when(n.days)}</span><button class="s" data-act="editdate" data-id="${esc(d.id)}">Edit</button></div>`),EMPTY.dates)}</div>`;
 }
 function vData(){
   const counts=COLS.map(c=>`<div class="row"><div class="grow">${c}</div><b>${D[c].size}</b></div>`).join('');
   return `<div class="grid"><div class="card"><h2><span>Where your stuff lives</span></h2><p style="font-weight:500">Everything you enter is saved in this artifact's private database on your Claude account. Same data on Claude web and the Claude phone app, and Claude can read it when you ask in chat.</p><p class="note">Only you, the owner, can read your entries. If you share this page, others see the page, not your life.</p></div>
   <div class="card"><h2><span>Your life, in numbers</span></h2>${counts}<div style="display:flex;gap:8px;margin-top:12px"><button class="p" data-act="copyall">Copy all data (JSON)</button></div></div></div>`;
 }
+/* ---------- race-day delights ---------- */
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const TRACK='M14 92C52 92 52 38 106 44S172 94 216 64 288 14 308 48';
+const circuitSvg=(p,cls='')=>`<svg class="circuit ${cls}" data-p="${clamp(Math.round(p),0,100)}" viewBox="0 0 322 110" role="img" aria-label="Car at ${clamp(Math.round(p),0,100)} percent of the lap"><path class="kerb" d="${TRACK}"/><path class="trk" d="${TRACK}"/><path class="trk2" d="${TRACK}"/><rect class="fin" x="304" y="34" width="8" height="26" rx="2"/><circle class="car" r="8" cx="14" cy="92"/></svg>`;
+function placeCars(anim){
+  document.querySelectorAll('svg.circuit').forEach(sv=>{
+    const pa=sv.querySelector('.trk'),c=sv.querySelector('.car');if(!pa||!c)return;
+    const L=pa.getTotalLength(),to=clamp(+sv.dataset.p||0,0,100)/100;
+    const set=f=>{const pt=pa.getPointAtLength(L*f);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)};
+    if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){set(to);return}
+    const t0=performance.now();const step=t=>{const k=clamp((t-t0)/1100,0,1);set(to*(1-Math.pow(1-k,3)));if(k<1&&sv.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step);
+  });
+}
+function skyPhase(h){
+  if(h>=5&&h<8)return{n:'Dawn lap',bg:'linear-gradient(#2a2f6b,#c4607a 55%,#ffc27a)',orb:'#ffd9a0',stars:.25};
+  if(h>=8&&h<16)return{n:'Race pace',bg:'linear-gradient(#2f7fd8,#8fd0ff)',orb:'#fff3b0',stars:0};
+  if(h>=16&&h<20)return{n:'Golden hour',bg:'linear-gradient(#2b2a68,#ff6a3d 60%,#ffb36b)',orb:'#ffe0a0',stars:.15};
+  return{n:'Night race',bg:'linear-gradient(#070a1f,#1b2150 65%,#3a2a5c)',orb:'#e8eaff',stars:1};
+}
+function skyCard(tot,done){
+  const now=new Date(),h=now.getHours()+now.getMinutes()/60,ph=skyPhase(h),hh=h<5?h+24:h;
+  const fx=hh<20?clamp((hh-5)/15,0,1):clamp((hh-20)/9,0,1),ox=8+fx*84,oy=104-Math.sin(Math.PI*fx)*76;
+  const f=clamp((h-6)/18,0,1),left=Math.max(0,24-h),lh=Math.floor(left),lm=Math.round((left-lh)*60)%60;
+  return `<div class="sky" style="background:${ph.bg};--stars:${ph.stars};--orb:${ph.orb}"><div class="stars"></div><div class="orb" style="left:${ox}%;top:${oy}px"></div>
+   <div class="txt"><small>${ph.n} · ${lh}h ${lm}m left in the lap</small><b>Lap ${Math.round(f*100)}%</b><small>${Math.max(0,tot-done)} task${tot-done===1?'':'s'} to the flag</small></div>${circuitSvg(f*100)}</div>`;
+}
+function stratBoard(){
+  const td=today(),open=list('tasks').filter(t=>!isDone(t));
+  const lanes=[[td,'Today',t=>t.due&&t.due<=td],[addDays(td,1),'Tomorrow',t=>t.due===addDays(td,1)],[addDays(td,2),'Day after',t=>t.due===addDays(td,2)],[addDays(td,3),'In 3 days',t=>t.due===addDays(td,3)]];
+  return `<div class="card" style="grid-column:1/-1"><h2><span>Strategy board</span></h2><p class="muted" style="margin:0 0 10px">Drag a task into another lane to change its date. Tap one to edit it. Box, box.</p><div class="lanes">${lanes.map(([d,n,f])=>{const c=sortT(open.filter(f));return `<div class="lane" data-date="${d}"><h3>${n} · ${c.length}</h3>${c.slice(0,8).map(t=>`<div class="chip ${t.ws==='work'?'w':'p'}" data-id="${esc(t.id)}" title="${esc(t.title)}">${esc(t.title)}</div>`).join('')}${c.length>8?`<div class="muted">+${c.length-8} more</div>`:''}</div>`}).join('')}</div></div>`;
+}
+let drag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('.chip[data-id]');if(!c||e.button>0)return;drag={id:c.dataset.id,el:c,sx:e.clientX,sy:e.clientY,on:false}});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;drag.on=true;const g=drag.el.cloneNode(true);g.classList.add('ghost');g.style.width=drag.el.offsetWidth+'px';document.body.appendChild(g);drag.g=g;drag.el.classList.add('lift');document.body.classList.add('dragging')}
+  drag.g.style.transform=`translate(${e.clientX-24}px,${e.clientY-18}px) rotate(-3deg)`;
+  const ln=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('lane'));
+  document.querySelectorAll('.lane.hot').forEach(x=>{if(x!==ln)x.classList.remove('hot')});ln?.classList.add('hot');drag.lane=ln||null;
+});
+const endDrag=async e=>{
+  if(!drag)return;const d=drag;drag=null;document.body.classList.remove('dragging');d.g?.remove();d.el.classList.remove('lift');document.querySelectorAll('.lane.hot').forEach(x=>x.classList.remove('hot'));
+  const t=D.tasks.get(d.id);if(!t)return;
+  if(!d.on){if(e.type==='pointerup')taskForm(t);return}
+  const date=d.lane?.dataset.date,td=today();if(!date||date===t.due||(date===td&&t.due&&t.due<=td))return;
+  await save('tasks',t.id,{...t,due:date});toast('Moved to '+(date===td?'today':fmtDay(date))+'. New strategy locked in.');
+};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+
+const FOCUS={on:false,end:0,len:25,left:25*60};
+function focusCard(){
+  const td=today(),laps=list('laps'),mine=laps.filter(l=>l.date===td).length;
+  const week=[...Array(7)].map((_,i)=>addDays(td,i-6)).map(d=>[d,laps.filter(l=>l.date===d).length]);
+  return `<div class="card"><h2><span>Focus stints</span><span class="tag work">${mine} today</span></h2>
+  <div class="focus"><svg class="fring" viewBox="0 0 120 120" role="img" aria-label="Focus timer"><circle class="fbg" cx="60" cy="60" r="48"/><circle id="fprog" class="fp" cx="60" cy="60" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/><text id="ftime" x="60" y="69">25:00</text></svg>
+  <div class="grow" style="display:grid;gap:8px;min-width:150px"><button class="p" data-act="fstart" id="fbtn">Start stint</button><div style="display:flex;gap:8px"><button class="grow" data-act="freset">Reset</button><select id="flen" aria-label="Stint length" style="flex:1">${[15,25,45].map(m=>`<option value="${m}" ${m===FOCUS.len?'selected':''}>${m} min</option>`).join('')}</select></div><div class="muted">Finish a stint to add a flag to your stack.</div></div></div>
+  <div class="stacks">${week.map(([d,n])=>`<div title="${esc(fmtDay(d))}: ${n} stint${n===1?'':'s'}">${'<i></i>'.repeat(Math.min(n,8))}<span>${esc(parse(d).toLocaleDateString(undefined,{weekday:'narrow'}))}</span></div>`).join('')}</div></div>`;
+}
+function focusDraw(){
+  const t=$('ftime');if(!t)return;
+  const left=FOCUS.on?Math.max(0,Math.round((FOCUS.end-Date.now())/1000)):FOCUS.left,tot=FOCUS.len*60;
+  t.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
+  $('fprog')?.setAttribute('stroke-dashoffset',String(301.6*(left/tot)));
+  const b=$('fbtn');if(b)b.textContent=FOCUS.on?'Pause':left<tot?'Resume':'Start stint';
+}
+setInterval(async()=>{
+  if(!FOCUS.on)return;
+  if(Date.now()>=FOCUS.end){FOCUS.on=false;FOCUS.left=FOCUS.len*60;const mins=FOCUS.len;focusDraw();await save('laps',uid(),{date:today(),mins,at:new Date().toISOString()});celebrate(null,'Fastest lap! Stint logged.',70);say('Purple sector. Take two minutes, then go again.');return}
+  focusDraw();
+},1000);
+
+const WCOL=['#ff7a1a','#1b1e27','#e5221b','#8a90a0'];
+function wheelCard(){
+  const td=today(),open=list('tasks').filter(t=>!isDone(t));let pool=sortT(open.filter(t=>t.due&&t.due<=td));if(pool.length<3)pool=sortT(open.slice());pool=pool.slice(0,8);
+  if(!pool.length)return `<div class="card"><h2><span>Spin the grid</span></h2><div class="empty">No open tasks to spin for.</div></div>`;
+  const n=pool.length,a=360/n,R=100,P=t=>[(R*Math.sin(t*Math.PI/180)).toFixed(2),(-R*Math.cos(t*Math.PI/180)).toFixed(2)];
+  const segs=pool.map((t,i)=>{const[x1,y1]=P(i*a),[x2,y2]=P((i+1)*a),mid=(i+.5)*a,tt=t.title.length>15?t.title.slice(0,14)+'…':t.title;
+    return `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 ${a>180?1:0} 1 ${x2} ${y2}Z" fill="${WCOL[i%4]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${mid-90}) translate(${R-8} 0)" text-anchor="end" dominant-baseline="middle" font-size="11" font-weight="800" fill="${i%4===3?'#14161c':'#fff'}">${esc(tt)}</text>`}).join('');
+  const w=D.tasks.get(S.pick);
+  return `<div class="card"><h2><span>Spin the grid</span></h2><div class="wheelbox"><svg viewBox="-112 -118 224 230" role="img" aria-label="Wheel of your open tasks"><g id="wheel" data-n="${n}" data-ids="${esc(JSON.stringify(pool.map(t=>t.id)))}" style="transform:rotate(${S.wrot||0}deg)">${segs}<circle r="14" fill="#14161c" stroke="#fff" stroke-width="3"/></g><path d="M-10 -116h20l-10 22z" fill="var(--red)" stroke="#fff" stroke-width="2"/></svg>
+  <button class="p" data-act="spin">Spin for my next task</button>
+  <div id="wpick" class="note" style="width:100%;text-align:center">${w&&!isDone(w)?`Race control says: <b>${esc(w.title)}</b>`:'Cannot decide? Let race control pick.'}</div></div></div>`;
+}
+function heatCard(){
+  const td=today(),dow=(parse(td).getDay()+1)%7,start=addDays(td,-dow-77),cnt={};
+  for(const t of list('tasks'))if(t.completed_at){const k=key(new Date(t.completed_at));cnt[k]=(cnt[k]||0)+1}
+  let total=0;const cells=[];
+  for(let i=0;i<84;i++){const d=addDays(start,i);if(d>td){cells.push('<span style="visibility:hidden"></span>');continue}const n=cnt[d]||0;total+=n;
+    const c=n>=4?'#a855f7':n>=2?'#16c79a':n>=1?'#ffd23f':'';cells.push(`<span title="${esc(fmtDay(d))}: ${n} done" style="${c?'background:'+c:''}"></span>`)}
+  return `<div class="card" style="grid-column:1/-1"><h2><span>Season · last 12 weeks</span><span class="tag">${total} done</span></h2><div class="heat">${cells.join('')}</div>
+  <p class="muted" style="margin-bottom:0">Yellow 1 · Green 2–3 · Purple 4 or more. Purple is a purple sector. Weeks start Saturday.</p></div>`;
+}
+const DCOL=['#ff7a1a','#e5221b','#16c79a','#a855f7','#3b82f6','#ffd23f','#ff4f9a','#9aa1b0'];
+function donuts(mo){
+  const by={};for(const t of list('txns')){if(t.kind==='income'||t.date?.slice(0,7)!==mo)continue;const c=(by[t.cur]||(by[t.cur]={}));c[t.category]=(c[t.category]||0)+t.amount}
+  const cards=Object.entries(by).map(([cur,cats])=>{
+    const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((s,r)=>s+r[1],0),C=2*Math.PI*44;let acc=0;
+    const sl=rows.map(([c,v],i)=>{const len=v/tot*C,el=`<circle class="slice" cx="85" cy="85" r="44" stroke="${DCOL[i%8]}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 85 85)" data-name="${esc(c.replace(/_/g,' '))}" data-amt="${esc(money(v,cur))}" data-pct="${Math.round(v/tot*100)}%"/>`;acc+=len;return el}).join('');
+    return `<div class="card"><h2><span>Where the fuel went · ${esc(cur)}</span></h2><div class="dnut" data-tot="${esc(money(tot,cur))}"><svg viewBox="0 0 170 170" role="img" aria-label="Spending by category"><circle cx="85" cy="85" r="44" fill="none" stroke="var(--soft)" stroke-width="22"/>${sl}<text class="dn-a" x="85" y="82" font-size="15">THIS MONTH</text><text class="dn-b" x="85" y="104" font-size="20">${esc(money(tot,cur))}</text></svg>
+    <div class="leg">${rows.map(([c,v],i)=>`<div><i style="background:${DCOL[i%8]}"></i>${esc(c.replace(/_/g,' '))} · ${Math.round(v/tot*100)}%</div>`).join('')}</div></div><p class="muted" style="margin-bottom:0">Tap a slice. Each currency stays on its own tyre.</p></div>`}).join('');
+  return cards?`<div class="grid" style="margin-top:16px">${cards}</div>`:'';
+}
+document.addEventListener('pointerover',e=>{const sl=e.target.closest?.('.dnut .slice');if(!sl)return;const sv=sl.closest('svg');sv.querySelector('.dn-a').textContent=(sl.dataset.name||'').toUpperCase().slice(0,14);sv.querySelector('.dn-b').textContent=sl.dataset.amt+' · '+sl.dataset.pct});
+document.addEventListener('pointerout',e=>{const sl=e.target.closest?.('.dnut .slice');if(!sl)return;const sv=sl.closest('svg');sv.querySelector('.dn-a').textContent='THIS MONTH';sv.querySelector('.dn-b').textContent=sl.closest('.dnut').dataset.tot});
+function flipCards(){
+  const td=today();
+  const items=[...list('dates').map(d=>{const n=nextOcc(d);return{title:d.name,days:n.days,sub:typeName(d.type)+(n.age!==null?(d.type==='birthday'?' · turns '+n.age:' · '+n.age+' year'+(n.age===1?'':'s')):''),key:n.key}}),
+    ...list('events').filter(e=>e.date>=td).map(e=>({title:e.title,days:Math.round((parse(e.date)-parse(td))/864e5),sub:'Event'+(e.time?' · '+e.time:''),key:e.date}))].sort((a,b)=>a.days-b.days).slice(0,6);
+  if(!items.length)return '';
+  return `<div class="flips">${items.map(x=>`<div class="flip" tabindex="0" role="button" aria-label="Flip ${esc(x.title)}"><div class="fi"><div class="ff"><small>Race weekend</small><div><div class="n">${x.days===0?'TODAY':x.days}</div><small>${x.days===0?'lights out':x.days===1?'day to go':'days to go'}</small></div><b>${esc(x.title)}</b></div><div class="fb"><small>Grand Prix ticket</small><div class="n">${esc(fmtDay(x.key))}</div><b>${esc(x.sub)}</b></div></div></div>`).join('')}</div>`;
+}
+document.addEventListener('click',e=>{const f=e.target.closest?.('.flip');if(f)f.classList.toggle('on')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('flip')){e.preventDefault();e.target.classList.toggle('on')}});
+{const modes=['auto','light','dark'],icons={auto:'◐',light:'☀',dark:'☾'};let m=0;$('theme')?.addEventListener('click',()=>{m=(m+1)%3;const r=document.documentElement;if(modes[m]==='auto')r.removeAttribute('data-theme');else r.dataset.theme=modes[m];$('theme').textContent=icons[modes[m]];toast(['Auto theme','Day race','Night race'][m])})}
 const VIEWS={today:vToday,tasks:vTasks,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
 
 function setLights(){const t=today();const n=[...D.tasks.values()].filter(x=>x.status!=='completed'&&x.status!=='cancelled'&&x.due&&x.due<=t).length;const l=$('lights');if(!l)return;[...l.children].forEach((e,k)=>e.classList.toggle('on',k<Math.min(5,n)))}
@@ -427,6 +608,7 @@ function render(){
   const main=$('main');
   main.classList.toggle('enter',lastTab!==S.tab);lastTab=S.tab;
   main.innerHTML=VIEWS[S.tab]();
+  placeCars(S.carTab!==S.tab);S.carTab=S.tab;focusDraw();
   if(loaded.size===COLS.length||seen)seen=new Set(D.tasks.keys());
   if(fid==='tsearch'){const e=$('tsearch');e?.focus();try{e.setSelectionRange(pos,pos)}catch{}}
 }
@@ -474,6 +656,11 @@ document.addEventListener('click',async e=>{
     case 'scope':S.scope=id;return render();
     case 'view':S.view=id;return render();
     case 'hab':case 'habminus':{const h=D.habits.get(id);if(!h)return;const log={...(h.log||{})},tg=h.target||1,before=log[td]||0;log[td]=Math.max(0,before+(a==='hab'?1:-1));if(a==='hab'&&tg===1&&before>=1)log[td]=0;if(before<tg&&log[td]>=tg){const s=streak({...h,log});celebrate(el,s>1?`${s}-day streak! You are on fire.`:'Habit done. Tiny step, big flex.',40)}return save('habits',id,{...h,log})}
+    case 'fstart':{if(FOCUS.on){FOCUS.left=Math.max(1,Math.round((FOCUS.end-Date.now())/1000));FOCUS.on=false}else{FOCUS.end=Date.now()+FOCUS.left*1000;FOCUS.on=true;say('Out lap done. Push for '+FOCUS.len+' minutes.')}return focusDraw()}
+    case 'freset':FOCUS.on=false;FOCUS.left=FOCUS.len*60;return focusDraw();
+    case 'spin':{const w=$('wheel');if(!w||S.spinning)return;const n=+w.dataset.n,ids=JSON.parse(w.dataset.ids),idx=Math.floor(Math.random()*n),a=360/n;S.spinning=true;S.pick=null;
+      S.wrot=Math.ceil((S.wrot||0)/360)*360+1440+(360-(idx+.5)*a);w.style.transition='transform 3.6s cubic-bezier(.12,.7,.1,1)';w.style.transform=`rotate(${S.wrot}deg)`;jump();
+      return setTimeout(()=>{S.spinning=false;S.pick=ids[idx];render();confetti(...at($('wpick')),36);say('Race control has spoken.')},3700)}
     case 'mood':{const y=td.slice(0,4),doc=D.moods.get(y)||{days:{}};const days={...doc.days,[td]:doc.days?.[td]===id?null:id};if(!days[td])delete days[td];else{jump();say({great:'Love that energy! Let us ride it.',good:'Chill mode activated. Nice.',okay:'Meh is valid. One small win changes that.',low:'Low battery? Pick one easy task. I will cheer.',bad:'Sending virtual snacks. Be kind to yourself today.'}[id])}return save('moods',y,{days})}
     case 'newhabit':case 'edithabit':{const h=D.habits.get(id)||{target:1};return openForm(h.id?'Edit habit':'New habit',[{k:'name',label:'Habit',v:h.name,req:true,ph:'e.g. Drink water like a plant'},{k:'target',label:'Times per day',type:'number',v:h.target,min:1,step:1}],async v=>{if(!v.name)return'Name the habit';const n=Math.max(1,Math.round(+v.target||1));await save('habits',h.id||uid(),{...h,name:v.name,target:n,log:h.log||{}})},h.id?()=>del('habits',h.id):null)}
     case 'newgoal':case 'editgoal':{const g=D.goals.get(id)||{progress:0,category:'personal'};return openForm(g.id?'Edit goal':'New goal',[{k:'title',label:'Goal',v:g.title,req:true,ph:'e.g. Run 5 km without dramatic collapse'},{html:'<div class="two">'},{k:'category',label:'Area',type:'select',v:g.category,opts:['career','financial','family','health','fitness','education','religion','personal'].map(x=>[x,x[0].toUpperCase()+x.slice(1)])},{k:'target',label:'Target date',type:'date',v:g.target},{html:'</div>'},{k:'notes',label:'Why it matters / milestones',type:'area',v:g.notes}],async v=>{if(!v.title)return'Name the goal';await save('goals',g.id||uid(),{...g,...v})},g.id?()=>del('goals',g.id):null)}
@@ -507,6 +694,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='qws')S.qws=el.value;
+  if(el.id==='flen'){FOCUS.len=+el.value;if(!FOCUS.on)FOCUS.left=FOCUS.len*60;focusDraw()}
   if(el.dataset.act==='move'){const t=D.tasks.get(el.dataset.id);if(t)setStatus(t,el.value,el)}
   if(el.dataset.act==='gprog'){const g=D.goals.get(el.dataset.id);if(!g)return;const v=+el.value;if(v>=100&&(g.progress||0)<100)celebrate(el,'GOAL ACHIEVED! Legend status confirmed.',90);save('goals',g.id,{...g,progress:v})}
 });
