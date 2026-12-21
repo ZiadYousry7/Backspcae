@@ -249,6 +249,12 @@ body.dragging{cursor:grabbing}
 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .g6{grid-template-columns:repeat(12,minmax(0,1fr))}
 }
+
+.khatma{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.khatma>div:first-child{display:grid;gap:0}.khatma b{font-size:18px}
+.qline{height:84px;width:100%;margin-top:6px}
+.sky svg.circuit{height:130px}
+.qline .trk{stroke:var(--ink);opacity:.9}.qline .trk2{stroke:var(--panel)}
 </style>
 </head>
 <body>
@@ -279,7 +285,7 @@ body.dragging{cursor:grabbing}
 <script>
 {
 const TABS=[['today','Today'],['tasks','Tasks'],['calendar','Calendar'],['habits','Habits'],['goals','Goals'],['money','Money'],['journal','Journal'],['dates','Dates'],['data','My data']];
-const COLS=['tasks','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps','sleep','reads','care'];
+const COLS=['tasks','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps','sleep','quran','care'];
 const STATUSES=[['backlog','Someday'],['todo','To do'],['in_progress','On it'],['waiting','Waiting on others'],['under_review','Under review'],['completed','Done!'],['cancelled','Nope']];
 const PRI=[['urgent','Hair on fire','acc'],['high','Important-ish','warn'],['medium','Normal',''],['low','Whenever','']];
 const EXP=['housing','food','transportation','family','health','education','shopping','bills','entertainment','travel','charity','other'];
@@ -550,7 +556,15 @@ function vData(){
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const TRACK='M14 92C52 92 52 38 106 44S172 94 216 64 288 14 308 48';
 const circuitSvg=(p,cls='')=>`<svg class="circuit ${cls}" data-p="${clamp(Math.round(p),0,100)}" viewBox="0 0 322 110" role="img" aria-label="Car at ${clamp(Math.round(p),0,100)} percent of the lap"><path class="kerb" d="${TRACK}"/><path class="trk" d="${TRACK}"/><path class="trk2" d="${TRACK}"/><rect class="fin" x="304" y="34" width="8" height="26" rx="2"/><circle class="car" r="8" cx="14" cy="92"/></svg>`;
+function fitTrack(sv){
+  const w=sv.clientWidth,h=sv.clientHeight;if(!w||!h)return;const vw=Math.max(322,Math.round(w*110/h)),n=Math.max(3,Math.round(vw/130)),x0=14,x1=vw-22,dx=(x1-x0)/n;
+  const ys=[92,...Array.from({length:n},(_,i)=>i%2?88:40)];ys[n]=48;let d='M'+x0+' '+ys[0];
+  for(let i=1;i<=n;i++){const xa=x0+dx*(i-1),xb=x0+dx*i;d+='C'+(xa+dx/2).toFixed(1)+' '+ys[i-1]+' '+(xb-dx/2).toFixed(1)+' '+ys[i]+' '+xb.toFixed(1)+' '+ys[i]}
+  sv.setAttribute('viewBox','0 0 '+vw+' 110');sv.querySelectorAll('.kerb,.trk,.trk2').forEach(e=>e.setAttribute('d',d));
+  const f=sv.querySelector('.fin');if(f){f.setAttribute('x',x1-4);f.setAttribute('y',ys[n]-13)}
+}
 function placeCars(anim){
+  document.querySelectorAll('svg.circuit.wide').forEach(fitTrack);
   document.querySelectorAll('svg.circuit').forEach(sv=>{
     const pa=sv.querySelector('.trk'),c=sv.querySelector('.car');if(!pa||!c)return;
     const L=pa.getTotalLength(),to=clamp(+sv.dataset.p||0,0,100)/100;
@@ -570,7 +584,7 @@ function skyCard(tot,done){
   const fx=hh<20?clamp((hh-5)/15,0,1):clamp((hh-20)/9,0,1),ox=8+fx*84,oy=104-Math.sin(Math.PI*fx)*76;
   const f=clamp((h-6)/18,0,1),left=Math.max(0,24-h),lh=Math.floor(left),lm=Math.round((left-lh)*60)%60;
   return `<div class="sky" style="background:${ph.bg};--stars:${ph.stars};--orb:${ph.orb}"><div class="stars"></div><div class="orb" style="left:${ox}%;top:${oy}px"></div>
-   <div class="txt"><small>${ph.n} · ${lh}h ${lm}m left in the lap</small><b>Lap ${Math.round(f*100)}%</b><small>${Math.max(0,tot-done)} task${tot-done===1?'':'s'} to the flag</small></div>${circuitSvg(f*100)}</div>`;
+   <div class="txt"><small>${ph.n} · ${lh}h ${lm}m left in the lap</small><b>Lap ${Math.round(f*100)}%</b><small>${Math.max(0,tot-done)} task${tot-done===1?'':'s'} to the flag</small></div>${circuitSvg(f*100,'wide')}</div>`;
 }
 function stratBoard(){
   const td=today(),open=list('tasks').filter(t=>!isDone(t));
@@ -662,7 +676,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 {const modes=['auto','light','dark'],icons={auto:'◐',light:'☀',dark:'☾'};let m=0;$('theme')?.addEventListener('click',()=>{m=(m+1)%3;const r=document.documentElement;if(modes[m]==='auto')r.removeAttribute('data-theme');else r.dataset.theme=modes[m];$('theme').textContent=icons[modes[m]];toast(['Auto theme','Day race','Night race'][m])})}
 
 /* ---------- sleep dial, reading laps, tyre wear, pit-stop jar ---------- */
-const SLEEP_GOAL=480,READ_GOAL=10,SC=2*Math.PI*47;
+const SLEEP_GOAL=480,SC=2*Math.PI*47;
 const tmin=x=>{const[a,b]=(x||'00:00').split(':').map(Number);return(a||0)*60+(b||0)};
 const sleepMin=(bed,wake)=>{let d=tmin(wake)-tmin(bed);if(d<=0)d+=1440;return d};
 const fmtHM=m=>Math.floor(m/60)+'h'+(m%60?' '+pad(m%60)+'m':'');
@@ -683,12 +697,18 @@ function sleepDraw(){
   const dur=sleepMin(b.value,w.value);
   a.setAttribute('stroke-dasharray',(dur/1440*SC).toFixed(1)+' '+SC.toFixed(1));a.setAttribute('transform','rotate('+(-90+tmin(b.value)/4).toFixed(1)+' 60 63)');$('stxt').textContent=fmtHM(dur);
 }
+const QP=604,QGOAL=2;
+const arTimes=k=>k===1?'مرة':k===2?'مرتين':k>=3&&k<=10?k+' مرات':k+' مرة';
+function quranStats(){let tot=0;for(const d of list('quran'))tot+=d.pages||0;return{tot,k:Math.floor(tot/QP),pg:tot%QP}}
 function readCard(){
-  const td=today(),n=D.reads.get(td)?.pages||0,C=2*Math.PI*40,week=[...Array(7)].map((_,i)=>addDays(td,i-6)).map(d=>[d,D.reads.get(d)?.pages||0]),tot=week.reduce((s,x)=>s+x[1],0),mx=Math.max(READ_GOAL,...week.map(x=>x[1]));
-  return `<div class="card"><h2><span>Reading laps</span><span class="tag ${n>=READ_GOAL?'ok':''}">${tot} pages / 7 days</span></h2>
-  <div class="rd"><svg viewBox="0 0 100 100" role="img" aria-label="Pages read today"><circle class="rbg" cx="50" cy="50" r="40"/><circle class="rfg" cx="50" cy="50" r="40" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,n/READ_GOAL))).toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="58">${n}/${READ_GOAL}</text></svg>
-  <div class="grow" style="display:grid;gap:8px;min-width:150px"><div class="muted">${n>=READ_GOAL?'Chequered flag. Daily target done.':'Pages today. Log a lap at a time.'}</div><div class="btnrow"><button class="p grow" data-act="read" data-n="1">+1</button><button class="p grow" data-act="read" data-n="2">+2</button><button class="p grow" data-act="read" data-n="5">+5</button><button class="grow" data-act="read" data-n="-1" ${n?'':'disabled'}>−1</button></div></div></div>
-  <div class="bars">${week.map(([d,x])=>`<div title="${esc(fmtDay(d))}: ${x} pages"><i style="height:${x/mx*100}%;${x?'background:'+(x>=READ_GOAL?'var(--mint)':'var(--tang)'):''}"></i><span>${esc(wkd(d))}</span></div>`).join('')}</div></div>`;
+  const td=today(),n=D.quran.get(td)?.pages||0,{tot,k,pg}=quranStats(),C=2*Math.PI*40,week=[...Array(7)].map((_,i)=>addDays(td,i-6)).map(d=>[d,D.quran.get(d)?.pages||0]),wt=week.reduce((s,x)=>s+x[1],0),mx=Math.max(QGOAL,...week.map(x=>x[1])),pct=Math.round(pg/QP*100);
+  return `<div class="card"><h2><span>Quran laps · <bdi>ورد القرآن</bdi></span><span class="tag ${k?'ok':''}">${k?'ختمت '+arTimes(k):'ختمة جارية'}</span></h2>
+  <div class="rd"><svg viewBox="0 0 100 100" role="img" aria-label="Quran pages today"><circle class="rbg" cx="50" cy="50" r="40"/><circle class="rfg" cx="50" cy="50" r="40" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,n/QGOAL))).toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="58">${n}/${QGOAL}</text></svg>
+  <div class="grow" style="display:grid;gap:8px;min-width:0"><div class="muted">${n>=QGOAL?'Daily target done.':'Pages today. Add what you read.'}</div><div class="btnrow"><button class="p grow" data-act="quran" data-n="1">+1</button><button class="p grow" data-act="quran" data-n="2">+2</button><button class="p grow" data-act="quran" data-n="5">+5</button><button class="grow" data-act="quran" data-n="-1" ${n?'':'disabled'}>−1</button></div></div></div>
+  <div class="khatma"><div><b>${k?'ختمت القرآن '+arTimes(k):'أول ختمة جارية'}</b><span class="muted">${k?'Finished the Quran '+k+(k===1?' time':' times'):'First khatma in progress'}</span></div><div class="muted"><bdi>صفحة ${pg} من ${QP}</bdi> · ${pct}% · ${tot} pages in total</div></div>
+  ${circuitSvg(pct,'wide qline')}
+  <div class="bars">${week.map(([d,x])=>`<div title="${esc(fmtDay(d))}: ${x} pages"><i style="height:${x/mx*100}%;${x?'background:'+(x>=QGOAL?'var(--mint)':'var(--tang)'):''}"></i><span>${esc(wkd(d))}</span></div>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><span class="muted">${wt} pages this week</span><button class="s" data-act="quranset">Set my starting point</button></div></div>`;
 }
 function careCard(){
   const td=today(),items=list('care').map(c=>{const days=c.last?Math.max(0,Math.round((parse(td)-parse(c.last))/864e5)):c.every;return{c,days,w:Math.min(1,days/c.every)}}).sort((a,b)=>b.w-a.w),C=2*Math.PI*22;
@@ -701,6 +721,7 @@ function jarCard(){
   return `<div class="card"><h2><span>Pit-stop jars</span></h2>${gs.length?`<div class="jars">${gs.map((g,i)=>{const p=g.progress||0;return `<div class="jar"><svg viewBox="0 0 80 100" role="img" aria-label="${esc(g.title)} ${p} percent"><defs><clipPath id="jc${i}"><path d="M14 24h52v58a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z"/></clipPath></defs><g clip-path="url(#jc${i})"><rect x="0" y="24" width="80" height="70" fill="var(--soft)"/><g class="jl"><rect x="0" y="${(92-68*p/100).toFixed(1)}" width="80" height="80" fill="var(--tang)"/></g></g><path d="M14 24h52v58a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="10" y="10" width="60" height="12" rx="4" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><text x="40" y="66" text-anchor="middle" font-size="17" font-weight="800" font-style="italic" fill="${p>=45?'#fff':'var(--ink)'}" font-family="Barlow Condensed,sans-serif">${p}%</text></svg>
   <b>${esc(g.title)}</b><div style="display:flex;gap:6px"><button class="s" data-act="jar" data-id="${esc(g.id)}" data-n="-5" ${p?'':'disabled'}>−5%</button><button class="p s" data-act="jar" data-id="${esc(g.id)}" data-n="5" ${p>=100?'disabled':''}>+5%</button></div></div>`}).join('')}</div><p class="muted" style="margin-bottom:0">Jars follow your financial goals in percent, so currencies never get mixed.</p>`:'<div class="empty">No financial goals yet. Add one in Goals with the area Financial and a jar appears here.</div>'}</div>`;
 }
+let _rz;window.addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>placeCars(false),150)});
 document.addEventListener('input',e=>{if(e.target.id==='sbed'||e.target.id==='swake')sleepDraw()});
 const VIEWS={today:vToday,tasks:vTasks,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
 
@@ -791,7 +812,11 @@ document.addEventListener('click',async e=>{
       return openForm('Pay: '+b.name,[{k:'amount',label:`Amount this month (${b.cur})`,type:'number',step:'0.01',min:0,req:true,v:b.amount!=null?(b.amount/100).toFixed(2):''},{k:'account',label:'Pay from',type:'select',v:ac.id,opts:accs.map(x=>[x.id,x.name])}],async v=>{const amt=Math.round((+v.amount)*100);if(!(amt>0))return'Enter an amount above zero';const acc=D.accounts.get(v.account);if(!acc)return'Pick an account';await pay(amt,acc)})}
     case 'newdate':case 'editdate':{const d=D.dates.get(id)||{type:'birthday',yearKnown:true};return openForm(d.id?'Edit date':'New big day',[{k:'name',label:'Name',v:d.name,req:true,ph:'e.g. Mom'},{html:'<div class="two">'},{k:'type',label:'Type',type:'select',v:d.type,opts:[['birthday','Birthday'],['anniversary','Anniversary'],['other','Other']]},{k:'date',label:'Date',type:'date',v:d.date,req:true},{html:'</div>'},{k:'yearKnown',label:'Year is known (show age)',type:'check',v:d.yearKnown}],async v=>{if(!v.name||!v.date)return'Name and date are required';await save('dates',d.id||uid(),{...d,...v})},d.id?()=>del('dates',d.id):null)}
     case 'sleepsave':{const bed=$('sbed')?.value,wake=$('swake')?.value;if(!bed||!wake)return toast('Set both times first');const m=sleepMin(bed,wake);await save('sleep',td,{date:td,bed,wake,mins:m});if(m>=SLEEP_GOAL)celebrate(el,'Fully charged. Pole position tomorrow.',40);else say('Short stint: '+fmtHM(m)+'. Early lights out tonight.');return}
-    case 'read':{const cur=D.reads.get(td)?.pages||0,n=Math.max(0,cur+Number(el.dataset.n));if(n===cur)return;if(cur<READ_GOAL&&n>=READ_GOAL)celebrate(el,'Chequered flag. '+READ_GOAL+' pages done.',60);return save('reads',td,{date:td,pages:n})}
+    case 'quran':{const nn=Number(el.dataset.n),cur=D.quran.get(td)?.pages||0,v=Math.max(0,cur+nn);if(v===cur)return;const before=quranStats().tot,after=before+(v-cur);
+      const ok=await save('quran',td,{date:td,pages:v});if(!ok)return;
+      if(Math.floor(after/QP)>Math.floor(before/QP)){celebrate(el,'ختمت القرآن! Khatma '+Math.floor(after/QP)+' done. Chequered flag.',150);say('Khatma complete. ما شاء الله. Pole position.')}
+      else if(cur<QGOAL&&v>=QGOAL)celebrate(el,'Daily target done. اتممت وردك.',40);return}
+    case 'quranset':{const st=quranStats();return openForm('Quran starting point',[{k:'k',label:'Times you already finished the Quran',type:'number',min:0,step:1,v:st.k},{k:'p',label:'Current page in this khatma (0 to 603)',type:'number',min:0,max:603,step:1,v:st.pg}],async v=>{const k=Math.round(+v.k),p=Math.round(+v.p);if(!(k>=0&&k<=999))return'Times must be 0 or more';if(!(p>=0&&p<QP))return'Page must be 0 to 603';let logged=0;for(const d of list('quran'))if(d.id!=='base')logged+=d.pages||0;const base=k*QP+p-logged;if(base<0)return'You already logged '+logged+' pages here. Pick a higher number';await save('quran','base',{pages:base});toast('Starting point saved.')})}
     case 'newcare':case 'editcare':{const c=D.care.get(id)||{every:7};return openForm(c.id?'Edit check':'New garage check',[{k:'title',label:'What wears out?',v:c.title,req:true,ph:'e.g. Water the plants'},{k:'every',label:'Check every N days',type:'number',min:1,step:1,v:c.every}],async v=>{const k=Math.round(+v.every);if(!v.title)return'Name it';if(!(k>=1&&k<=365))return'Every 1 to 365 days';await save('care',c.id||uid(),{...c,title:v.title,every:k,last:c.last||td})},c.id?()=>del('care',c.id):null)}
     case 'pit':{const c=D.care.get(id);if(!c)return;celebrate(el,'Pit stop done. Fresh tyres.',30);return save('care',c.id,{...c,last:td})}
     case 'jar':{const g=D.goals.get(id);if(!g)return;const p=Math.max(0,Math.min(100,(g.progress||0)+Number(el.dataset.n)));if(p>=100&&(g.progress||0)<100)celebrate(el,'Jar full! Goal achieved.',90);return save('goals',g.id,{...g,progress:p})}
