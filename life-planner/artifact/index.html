@@ -41,7 +41,7 @@ main{padding:4px 16px 40px}
 .card h2{font-size:22px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
 .card h2 span{flex:1}.card h2 span.tag{flex:none}
 .big{font:italic 800 clamp(56px,11vw,92px)/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--grape)}
-@media(prefers-color-scheme:dark){.big{color:var(--sun)}}:root[data-theme=dark] .big{color:var(--sun)}:root[data-theme=light] .big{color:var(--grape)}
+
 .muted{color:var(--mute);font-size:14px}
 .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
 .row:last-child{border-bottom:0}
@@ -68,7 +68,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .chk{width:30px;height:30px;border-radius:50%;border:3px solid var(--grape);background:transparent;min-height:0;padding:0;flex:none;display:grid;place-items:center;color:#fff;box-shadow:none}
 .chk.on{background:var(--mint);border-color:var(--mint);animation:boing .5s cubic-bezier(.3,1.8,.5,1)}
 .star{box-shadow:none;background:none;font-size:22px;color:var(--mute);padding:4px 8px}
-.star.on{color:var(--sun);text-shadow:0 2px 0 #c99a00;animation:spin .6s cubic-bezier(.3,1.6,.5,1)}
+.star.on{color:#ffd23f;text-shadow:0 2px 0 #c99a00;animation:spin .6s cubic-bezier(.3,1.6,.5,1)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .seg button{min-height:38px;padding:6px 14px;font-size:14px}
 .seg button.on{background:var(--grape);color:#fff;box-shadow:0 4px 0 #14161c}
@@ -120,7 +120,7 @@ dialog form{padding:20px;display:grid;gap:12px}
 .lights.go i{animation:startlight .5s both}.lights.go i:nth-child(2){animation-delay:.45s}.lights.go i:nth-child(3){animation-delay:.9s}.lights.go i:nth-child(4){animation-delay:1.35s}.lights.go i:nth-child(5){animation-delay:1.8s}
 @keyframes startlight{from{background:#ffffff2e}to{background:var(--red)}}
 @media(prefers-reduced-motion:reduce){.lights.go i{animation:none}}
-.revs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-top:14px}.revs i{height:14px;border-radius:50%;background:var(--soft);border:2px solid var(--line);transition:background .3s,box-shadow .3s}
+.revs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.revs i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);border:2px solid var(--line);transition:background .3s,box-shadow .3s}
 .revs i.on.g{background:var(--mint);box-shadow:0 0 8px var(--mint)}.revs i.on.r{background:var(--red);box-shadow:0 0 8px var(--red)}.revs i.on.u{background:#3b82f6;box-shadow:0 0 8px #3b82f6}
 /* race-day delights */
 #theme{flex:none;background:#ffffff22;color:#fff;box-shadow:none;border-radius:999px;width:44px;padding:0;margin-right:6px}
@@ -240,6 +240,15 @@ body.dragging{cursor:grabbing}
 .btnrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}.btnrow2>*{min-width:0;width:100%}
 .goalc{max-width:440px}.goalc svg{width:100%;height:auto;max-height:130px}
 .jars{justify-items:center}
+
+@media(min-width:1280px){
+.wrap{max-width:min(1560px,94vw)}
+.g6{grid-template-columns:repeat(12,minmax(0,1fr))}
+.g6>.card{grid-column:span 4}.g6>.card.s3{grid-column:span 6}
+.g6>.card[style*="1/-1"]{grid-column:1/-1}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.g6{grid-template-columns:repeat(12,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
