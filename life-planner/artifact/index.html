@@ -184,8 +184,8 @@ body.dragging{cursor:grabbing}
 
 .sl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .sl svg{width:132px;height:132px;flex:none}
-.sl .sbg{fill:none;stroke:var(--soft);stroke-width:12}
-.sl .sarc{fill:none;stroke:#a855f7;stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .25s}
+.sl .sbg{fill:none;stroke:var(--soft);stroke-width:11}
+.sl .sarc{fill:none;stroke:#a855f7;stroke-width:11;stroke-linecap:round;transition:stroke-dasharray .25s}
 .sl .tk{font:700 9px Nunito,sans-serif;fill:var(--mute);text-anchor:middle}
 .sl #stxt{font:italic 800 24px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
 .sl input[type=time]{min-width:0}
@@ -213,6 +213,21 @@ body.dragging{cursor:grabbing}
 .stacks div{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;min-height:60px}
 .stacks i{width:18px;height:9px;border-radius:2px;background:conic-gradient(#fff 25%,#14161c 0 50%,#fff 0 75%,#14161c 0) 0 0/9px 9px;border:1px solid var(--line);animation:pop .4s backwards}
 .stacks span{font-size:11px;color:var(--mute)}
+
+/* one size system for the dial / ring / timer cards */
+:root{--vis:116px}
+.focus,.sl,.rd{display:grid;grid-template-columns:var(--vis) minmax(0,1fr);gap:16px;align-items:center}
+.focus>.grow,.sl>.grow,.rd>.grow{min-width:0!important}
+.fring,.sl svg,.rd svg{width:var(--vis);height:auto;aspect-ratio:1}
+.sl svg{aspect-ratio:128/126}
+.bars div,.stacks div{height:56px;min-height:0}
+.bars{margin-top:14px;gap:6px}
+.stacks{margin-top:14px}
+.tyre svg{width:56px;height:56px}.tyre text{font-size:14px}
+.wheelbox svg{width:min(100%,230px)}
+.jars{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.card>.muted:last-child,.card>.note:last-child{margin-bottom:0}
+@media(min-width:700px){:root{--vis:132px}}
 </style>
 </head>
 <body>
@@ -627,7 +642,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 {const modes=['auto','light','dark'],icons={auto:'◐',light:'☀',dark:'☾'};let m=0;$('theme')?.addEventListener('click',()=>{m=(m+1)%3;const r=document.documentElement;if(modes[m]==='auto')r.removeAttribute('data-theme');else r.dataset.theme=modes[m];$('theme').textContent=icons[modes[m]];toast(['Auto theme','Day race','Night race'][m])})}
 
 /* ---------- sleep dial, reading laps, tyre wear, pit-stop jar ---------- */
-const SLEEP_GOAL=480,READ_GOAL=10,SC=2*Math.PI*44;
+const SLEEP_GOAL=480,READ_GOAL=10,SC=2*Math.PI*47;
 const tmin=x=>{const[a,b]=(x||'00:00').split(':').map(Number);return(a||0)*60+(b||0)};
 const sleepMin=(bed,wake)=>{let d=tmin(wake)-tmin(bed);if(d<=0)d+=1440;return d};
 const fmtHM=m=>Math.floor(m/60)+'h'+(m%60?' '+pad(m%60)+'m':'');
@@ -638,7 +653,7 @@ function sleepCard(){
   const week=[...Array(7)].map((_,i)=>addDays(td,i-6)).map(d=>[d,D.sleep.get(d)]);
   const tk=[[0,'00'],[6,'06'],[12,'12'],[18,'18']].map(([h,l])=>{const a=h/24*2*Math.PI;return `<text class="tk" x="${(60+57*Math.sin(a)).toFixed(1)}" y="${(66-57*Math.cos(a)).toFixed(1)}">${l}</text>`}).join('');
   return `<div class="card"><h2><span>Pit-lane sleep</span><span class="tag ${cur?'ok':''}">${cur?fmtHM(cur.mins)+' logged':'not logged'}</span></h2>
-  <div class="sl"><svg viewBox="0 0 120 126" role="img" aria-label="24 hour sleep dial"><circle class="sbg" cx="60" cy="63" r="44"/><circle id="sarc" class="sarc" cx="60" cy="63" r="44" stroke-dasharray="${(dur/1440*SC).toFixed(1)} ${SC.toFixed(1)}" transform="rotate(${(-90+tmin(bed)/4).toFixed(1)} 60 63)"/>${tk}<text id="stxt" x="60" y="71">${fmtHM(dur)}</text></svg>
+  <div class="sl"><svg viewBox="-4 0 128 126" role="img" aria-label="24 hour sleep dial"><circle class="sbg" cx="60" cy="63" r="47"/><circle id="sarc" class="sarc" cx="60" cy="63" r="47" stroke-dasharray="${(dur/1440*SC).toFixed(1)} ${SC.toFixed(1)}" transform="rotate(${(-90+tmin(bed)/4).toFixed(1)} 60 63)"/>${tk}<text id="stxt" x="60" y="71">${fmtHM(dur)}</text></svg>
   <div class="grow" style="display:grid;gap:8px;min-width:150px"><label>Lights out<input type="time" id="sbed" value="${esc(bed)}"></label><label>Wake up<input type="time" id="swake" value="${esc(wake)}"></label><button class="p" data-act="sleepsave">Log last night</button></div></div>
   <div class="bars">${week.map(([d,x])=>`<div title="${esc(fmtDay(d))}: ${x?fmtHM(x.mins):'no data'}"><i style="height:${x?Math.min(100,x.mins/600*100):0}%;${x?'background:'+(x.mins>=SLEEP_GOAL?'var(--mint)':'var(--tang)'):''}"></i><span>${esc(wkd(d))}</span></div>`).join('')}</div>
   <p class="muted" style="margin-bottom:0">Green = 8 hours or more. Even a race car needs a pit stop.</p></div>`;
