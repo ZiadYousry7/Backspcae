@@ -228,6 +228,18 @@ body.dragging{cursor:grabbing}
 .jars{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .card>.muted:last-child,.card>.note:last-child{margin-bottom:0}
 @media(min-width:700px){:root{--vis:132px}}
+
+.btnrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.btnrow button{padding-inline:0;min-width:0}
+.heat{grid-template-columns:repeat(12,minmax(0,34px));justify-content:center;gap:5px}
+@media(min-width:900px){
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.g6>.card{grid-column:span 2}.g6>.card.s3{grid-column:span 3}
+.g6>.card[style*="1/-1"]{grid-column:1/-1}
+.wheelbox svg{width:min(100%,260px)}
+}
+.btnrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}.btnrow2>*{min-width:0;width:100%}
+.goalc{max-width:440px}.goalc svg{width:100%;height:auto;max-height:130px}
+.jars{justify-items:center}
 </style>
 </head>
 <body>
@@ -413,7 +425,7 @@ function vToday(){
   const m=moodOf(td),h=new Date().getHours();
   const hi=h<5?'Night session':h<12?'Race morning':h<17?'Mid-race push':h<21?'Final stint':'Cool-down lap';
   const line=!tot?'Clear track. Add a task or enjoy the gap.':pct===0?'Lights out. Time to go.':pct<50?'Tyres are in the window. Keep pushing.':pct<100?'Last sector. Do not lift.':'Chequered flag. P1.';
-  return `<div class="grid">
+  return `<div class="grid g6">
   ${skyCard(tot,doneToday)}
   <div class="card" style="grid-column:1/-1"><div class="muted">${esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</div>
    <h2 style="font-size:32px;margin:2px 0 10px">${hi}</h2>
@@ -423,8 +435,8 @@ function vToday(){
   <div class="card"><h2><span>Top 3 today</span></h2>${listOr(top.map(taskRow),EMPTY.top)}</div>
   <div class="card"><h2><span>Personal today</span><span class="tag pers">${mineP.length} left</span></h2>${listOr(mineP.map(taskRow),EMPTY.myday)}</div>
   <div class="card"><h2><span>Work today</span><span class="tag work">${mineW.length} left</span></h2>${listOr(mineW.map(taskRow),'No work fires today. Suspiciously calm.')}</div>
-  <div class="card"><h2><span>Habits</span></h2>${listOr(habits.map(hb=>{const c=hb.log?.[td]||0,ok=c>=(hb.target||1),s=streak(hb);return `<div class="row"><button class="chk ${ok?'on':''}" data-act="hab" data-id="${esc(hb.id)}" aria-label="Log ${esc(hb.name)}">${ok?'✓':''}</button><div class="grow">${esc(hb.name)}<div class="muted">${c}/${hb.target||1} today</div></div>${s?`<b>${flame} ${s}</b>`:''}</div>`}),EMPTY.habits)}</div>
-  <div class="card"><h2><span>Vibe check</span></h2><div class="mood">${MOODS.map(x=>`<button data-act="mood" data-id="${x[0]}" class="${m===x[0]?'on':''}" aria-pressed="${m===x[0]}">${moodFace(x)}${x[1]}</button>`).join('')}</div>
+  <div class="card s3"><h2><span>Habits</span></h2>${listOr(habits.map(hb=>{const c=hb.log?.[td]||0,ok=c>=(hb.target||1),s=streak(hb);return `<div class="row"><button class="chk ${ok?'on':''}" data-act="hab" data-id="${esc(hb.id)}" aria-label="Log ${esc(hb.name)}">${ok?'✓':''}</button><div class="grow">${esc(hb.name)}<div class="muted">${c}/${hb.target||1} today</div></div>${s?`<b>${flame} ${s}</b>`:''}</div>`}),EMPTY.habits)}</div>
+  <div class="card s3"><h2><span>Vibe check</span></h2><div class="mood">${MOODS.map(x=>`<button data-act="mood" data-id="${x[0]}" class="${m===x[0]?'on':''}" aria-pressed="${m===x[0]}">${moodFace(x)}${x[1]}</button>`).join('')}</div>
    <h2 style="margin-top:14px"><span>Cake alert</span></h2>${listOr(dates.slice(0,5).map(({d,n})=>`<div class="row"><div class="grow">${esc(d.name)}<div class="muted">${typeName(d.type)}${n.age!==null?(d.type==='birthday'?` · turns ${n.age}`:` · ${n.age} year${n.age===1?'':'s'}`):''}</div></div><span class="tag ${n.days<=1?'acc':''}">${when(n.days)}</span></div>`),EMPTY.soon)}</div>
   ${stratBoard()}${focusCard()}${sleepCard()}${readCard()}${careCard()}${wheelCard()}${heatCard()}
   </div>`;
@@ -504,8 +516,7 @@ function vMoney(){
   return `<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"><button class="p" data-act="newtx" ${accs.length?'':'disabled'}>New transaction</button><button data-act="newacc">New account</button></div>
   <div class="grid"><div class="card"><h2><span>Balances</span></h2>${listOr(accs.map(a=>`<div class="row"><div class="grow">${esc(a.name)}<div class="muted">${esc(a.kind||'bank')} · ${esc(a.cur)}</div></div><b>${esc(money(balance(a),a.cur))}</b><button class="s" data-act="editacc" data-id="${esc(a.id)}">Edit</button></div>`),EMPTY.money)}<p class="note">Each account stays in its own currency. Pit wall refuses to add pounds to dollars without a rate. Math has feelings too.</p></div>
   <div class="card"><h2><span>This month</span></h2>${listOr(Object.entries(byCur).map(([c,v])=>`<div class="row"><b style="width:52px">${esc(c)}</b><div class="grow"><div>In ${esc(money(v.inc,c))}</div><div>Out ${esc(money(v.exp,c))}</div></div><b style="color:${v.inc-v.exp>=0?'var(--mint)':'var(--pink)'}">${esc(money(v.inc-v.exp,c))}</b></div>`),EMPTY.month)}</div></div>
-  ${donuts(mo)}
-  ${jarCard()}
+  <div class="grid" style="margin-top:16px">${donuts(mo)}${jarCard()}</div>
   ${vBills(byCur)}
   <div class="card" style="margin-top:16px"><h2><span>Recent money moves</span></h2>${listOr(tx.map(t=>{const a=D.accounts.get(t.account);return `<div class="row"><div class="grow">${esc(t.category.replace(/_/g,' '))}${t.note?` · ${esc(t.note)}`:''}<div class="muted">${esc(fmtDay(t.date))} · ${esc(a?.name||'Deleted account')}</div></div><b style="color:${t.kind==='income'?'var(--mint)':'inherit'}">${t.kind==='income'?'+':'−'}${esc(money(t.amount,t.cur))}</b><button class="s" data-act="deltx" data-id="${esc(t.id)}" aria-label="Delete transaction">✕</button></div>`}),EMPTY.tx)}</div>`;
 }
@@ -581,7 +592,7 @@ function focusCard(){
   const week=[...Array(7)].map((_,i)=>addDays(td,i-6)).map(d=>[d,laps.filter(l=>l.date===d).length]);
   return `<div class="card"><h2><span>Focus stints</span><span class="tag work">${mine} today</span></h2>
   <div class="focus"><svg class="fring" viewBox="0 0 120 120" role="img" aria-label="Focus timer"><circle class="fbg" cx="60" cy="60" r="48"/><circle id="fprog" class="fp" cx="60" cy="60" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/><text id="ftime" x="60" y="69">25:00</text></svg>
-  <div class="grow" style="display:grid;gap:8px;min-width:150px"><button class="p" data-act="fstart" id="fbtn">Start stint</button><div style="display:flex;gap:8px"><button class="grow" data-act="freset">Reset</button><select id="flen" aria-label="Stint length" style="flex:1;min-width:96px">${[15,25,45].map(m=>`<option value="${m}" ${m===FOCUS.len?'selected':''}>${m} min</option>`).join('')}</select></div><div class="muted">Finish a stint to add a flag to your stack.</div></div></div>
+  <div class="grow" style="display:grid;gap:8px;min-width:150px"><button class="p" data-act="fstart" id="fbtn">Start stint</button><div class="btnrow2"><button data-act="freset">Reset</button><select id="flen" aria-label="Stint length">${[15,25,45].map(m=>`<option value="${m}" ${m===FOCUS.len?'selected':''}>${m} min</option>`).join('')}</select></div><div class="muted">Finish a stint to add a flag to your stack.</div></div></div>
   <div class="stacks">${week.map(([d,n])=>`<div title="${esc(fmtDay(d))}: ${n} stint${n===1?'':'s'}">${'<i></i>'.repeat(Math.min(n,8))}<span>${esc(parse(d).toLocaleDateString(undefined,{weekday:'narrow'}))}</span></div>`).join('')}</div></div>`;
 }
 function focusDraw(){
@@ -600,12 +611,12 @@ setInterval(async()=>{
 const WCOL=['#ff7a1a','#1b1e27','#e5221b','#8a90a0'];
 function wheelCard(){
   const td=today(),open=list('tasks').filter(t=>!isDone(t));let pool=sortT(open.filter(t=>t.due&&t.due<=td));if(pool.length<3)pool=sortT(open.slice());pool=pool.slice(0,8);
-  if(!pool.length)return `<div class="card"><h2><span>Spin the grid</span></h2><div class="empty">No open tasks to spin for.</div></div>`;
+  if(!pool.length)return `<div class="card s3"><h2><span>Spin the grid</span></h2><div class="empty">No open tasks to spin for.</div></div>`;
   const n=pool.length,a=360/n,R=100,P=t=>[(R*Math.sin(t*Math.PI/180)).toFixed(2),(-R*Math.cos(t*Math.PI/180)).toFixed(2)];
   const segs=pool.map((t,i)=>{const[x1,y1]=P(i*a),[x2,y2]=P((i+1)*a),mid=(i+.5)*a,tt=t.title.length>15?t.title.slice(0,14)+'…':t.title;
     return `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 ${a>180?1:0} 1 ${x2} ${y2}Z" fill="${WCOL[i%4]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${mid-90}) translate(${R-8} 0)" text-anchor="end" dominant-baseline="middle" font-size="11" font-weight="800" fill="${i%4===3?'#14161c':'#fff'}">${esc(tt)}</text>`}).join('');
   const w=D.tasks.get(S.pick);
-  return `<div class="card"><h2><span>Spin the grid</span></h2><div class="wheelbox"><svg viewBox="-112 -118 224 230" role="img" aria-label="Wheel of your open tasks"><g id="wheel" data-n="${n}" data-ids="${esc(JSON.stringify(pool.map(t=>t.id)))}" style="transform:rotate(${S.wrot||0}deg)">${segs}<circle r="14" fill="#14161c" stroke="#fff" stroke-width="3"/></g><path d="M-10 -116h20l-10 22z" fill="var(--red)" stroke="#fff" stroke-width="2"/></svg>
+  return `<div class="card s3"><h2><span>Spin the grid</span></h2><div class="wheelbox"><svg viewBox="-112 -118 224 230" role="img" aria-label="Wheel of your open tasks"><g id="wheel" data-n="${n}" data-ids="${esc(JSON.stringify(pool.map(t=>t.id)))}" style="transform:rotate(${S.wrot||0}deg)">${segs}<circle r="14" fill="#14161c" stroke="#fff" stroke-width="3"/></g><path d="M-10 -116h20l-10 22z" fill="var(--red)" stroke="#fff" stroke-width="2"/></svg>
   <button class="p" data-act="spin">Spin for my next task</button>
   <div id="wpick" class="note" style="width:100%;text-align:center">${w&&!isDone(w)?`Race control says: <b>${esc(w.title)}</b>`:'Cannot decide? Let race control pick.'}</div></div></div>`;
 }
@@ -626,7 +637,7 @@ function donuts(mo){
     const sl=rows.map(([c,v],i)=>{const len=v/tot*C,el=`<circle class="slice" cx="85" cy="85" r="44" stroke="${DCOL[i%8]}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 85 85)" data-name="${esc(c.replace(/_/g,' '))}" data-amt="${esc(money(v,cur))}" data-pct="${Math.round(v/tot*100)}%"/>`;acc+=len;return el}).join('');
     return `<div class="card"><h2><span>Where the fuel went · ${esc(cur)}</span></h2><div class="dnut" data-tot="${esc(money(tot,cur))}"><svg viewBox="0 0 170 170" role="img" aria-label="Spending by category"><circle cx="85" cy="85" r="44" fill="none" stroke="var(--soft)" stroke-width="22"/>${sl}<text class="dn-a" x="85" y="82" font-size="15">THIS MONTH</text><text class="dn-b" x="85" y="104" font-size="20">${esc(money(tot,cur))}</text></svg>
     <div class="leg">${rows.map(([c,v],i)=>`<div><i style="background:${DCOL[i%8]}"></i>${esc(c.replace(/_/g,' '))} · ${Math.round(v/tot*100)}%</div>`).join('')}</div></div><p class="muted" style="margin-bottom:0">Tap a slice. Each currency stays on its own tyre.</p></div>`}).join('');
-  return cards?`<div class="grid" style="margin-top:16px">${cards}</div>`:'';
+  return cards;
 }
 document.addEventListener('pointerover',e=>{const sl=e.target.closest?.('.dnut .slice');if(!sl)return;const sv=sl.closest('svg');sv.querySelector('.dn-a').textContent=(sl.dataset.name||'').toUpperCase().slice(0,14);sv.querySelector('.dn-b').textContent=sl.dataset.amt+' · '+sl.dataset.pct});
 document.addEventListener('pointerout',e=>{const sl=e.target.closest?.('.dnut .slice');if(!sl)return;const sv=sl.closest('svg');sv.querySelector('.dn-a').textContent='THIS MONTH';sv.querySelector('.dn-b').textContent=sl.closest('.dnut').dataset.tot});
@@ -667,18 +678,18 @@ function readCard(){
   const td=today(),n=D.reads.get(td)?.pages||0,C=2*Math.PI*40,week=[...Array(7)].map((_,i)=>addDays(td,i-6)).map(d=>[d,D.reads.get(d)?.pages||0]),tot=week.reduce((s,x)=>s+x[1],0),mx=Math.max(READ_GOAL,...week.map(x=>x[1]));
   return `<div class="card"><h2><span>Reading laps</span><span class="tag ${n>=READ_GOAL?'ok':''}">${tot} pages / 7 days</span></h2>
   <div class="rd"><svg viewBox="0 0 100 100" role="img" aria-label="Pages read today"><circle class="rbg" cx="50" cy="50" r="40"/><circle class="rfg" cx="50" cy="50" r="40" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,n/READ_GOAL))).toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="58">${n}/${READ_GOAL}</text></svg>
-  <div class="grow" style="display:grid;gap:8px;min-width:150px"><div class="muted">${n>=READ_GOAL?'Chequered flag. Daily target done.':'Pages today. Log a lap at a time.'}</div><div style="display:flex;gap:8px"><button class="p grow" data-act="read" data-n="1">+1</button><button class="p grow" data-act="read" data-n="2">+2</button><button class="p grow" data-act="read" data-n="5">+5</button><button class="grow" data-act="read" data-n="-1" ${n?'':'disabled'}>−1</button></div></div></div>
+  <div class="grow" style="display:grid;gap:8px;min-width:150px"><div class="muted">${n>=READ_GOAL?'Chequered flag. Daily target done.':'Pages today. Log a lap at a time.'}</div><div class="btnrow"><button class="p grow" data-act="read" data-n="1">+1</button><button class="p grow" data-act="read" data-n="2">+2</button><button class="p grow" data-act="read" data-n="5">+5</button><button class="grow" data-act="read" data-n="-1" ${n?'':'disabled'}>−1</button></div></div></div>
   <div class="bars">${week.map(([d,x])=>`<div title="${esc(fmtDay(d))}: ${x} pages"><i style="height:${x/mx*100}%;${x?'background:'+(x>=READ_GOAL?'var(--mint)':'var(--tang)'):''}"></i><span>${esc(wkd(d))}</span></div>`).join('')}</div></div>`;
 }
 function careCard(){
   const td=today(),items=list('care').map(c=>{const days=c.last?Math.max(0,Math.round((parse(td)-parse(c.last))/864e5)):c.every;return{c,days,w:Math.min(1,days/c.every)}}).sort((a,b)=>b.w-a.w),C=2*Math.PI*22;
-  return `<div class="card"><h2><span>Tyre wear · garage checks</span><button class="p s" data-act="newcare">Add</button></h2>
+  return `<div class="card s3"><h2><span>Tyre wear · garage checks</span><button class="p s" data-act="newcare">Add</button></h2>
   <div class="tyres">${listOr(items.map(({c,days,w})=>{const col=w>=1?'var(--red)':w>=.6?'#ffd23f':'var(--mint)';return `<div class="tyre"><svg viewBox="0 0 64 64" role="img" aria-label="${esc(c.title)} wear ${Math.round(w*100)} percent"><circle class="tbg" cx="32" cy="32" r="22"/><circle class="twr" cx="32" cy="32" r="22" stroke="${col}" stroke-dasharray="${(C*w).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38">${Math.round(w*100)}%</text></svg>
   <div class="grow" data-act="editcare" data-id="${esc(c.id)}" style="cursor:pointer">${esc(c.title)}<div class="muted">${w>=1?'Box, box! Overdue':'Every '+c.every+' day'+(c.every===1?'':'s')+' · '+(c.last?days+' day'+(days===1?'':'s')+' ago':'never done')}</div></div><button class="p s" data-act="pit" data-id="${esc(c.id)}">Pit stop</button></div>`}),'No checks yet. Add Water the plants, Car oil, anything that wears out.')}</div></div>`;
 }
 function jarCard(){
   const gs=list('goals').filter(g=>g.category==='financial');
-  return `<div class="card" style="margin-top:16px"><h2><span>Pit-stop jars</span></h2>${gs.length?`<div class="jars">${gs.map((g,i)=>{const p=g.progress||0;return `<div class="jar"><svg viewBox="0 0 80 100" role="img" aria-label="${esc(g.title)} ${p} percent"><defs><clipPath id="jc${i}"><path d="M14 24h52v58a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z"/></clipPath></defs><g clip-path="url(#jc${i})"><rect x="0" y="24" width="80" height="70" fill="var(--soft)"/><g class="jl"><rect x="0" y="${(92-68*p/100).toFixed(1)}" width="80" height="80" fill="var(--tang)"/></g></g><path d="M14 24h52v58a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="10" y="10" width="60" height="12" rx="4" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><text x="40" y="66" text-anchor="middle" font-size="17" font-weight="800" font-style="italic" fill="${p>=45?'#fff':'var(--ink)'}" font-family="Barlow Condensed,sans-serif">${p}%</text></svg>
+  return `<div class="card"><h2><span>Pit-stop jars</span></h2>${gs.length?`<div class="jars">${gs.map((g,i)=>{const p=g.progress||0;return `<div class="jar"><svg viewBox="0 0 80 100" role="img" aria-label="${esc(g.title)} ${p} percent"><defs><clipPath id="jc${i}"><path d="M14 24h52v58a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z"/></clipPath></defs><g clip-path="url(#jc${i})"><rect x="0" y="24" width="80" height="70" fill="var(--soft)"/><g class="jl"><rect x="0" y="${(92-68*p/100).toFixed(1)}" width="80" height="80" fill="var(--tang)"/></g></g><path d="M14 24h52v58a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="10" y="10" width="60" height="12" rx="4" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><text x="40" y="66" text-anchor="middle" font-size="17" font-weight="800" font-style="italic" fill="${p>=45?'#fff':'var(--ink)'}" font-family="Barlow Condensed,sans-serif">${p}%</text></svg>
   <b>${esc(g.title)}</b><div style="display:flex;gap:6px"><button class="s" data-act="jar" data-id="${esc(g.id)}" data-n="-5" ${p?'':'disabled'}>−5%</button><button class="p s" data-act="jar" data-id="${esc(g.id)}" data-n="5" ${p>=100?'disabled':''}>+5%</button></div></div>`}).join('')}</div><p class="muted" style="margin-bottom:0">Jars follow your financial goals in percent, so currencies never get mixed.</p>`:'<div class="empty">No financial goals yet. Add one in Goals with the area Financial and a jar appears here.</div>'}</div>`;
 }
 document.addEventListener('input',e=>{if(e.target.id==='sbed'||e.target.id==='swake')sleepDraw()});
