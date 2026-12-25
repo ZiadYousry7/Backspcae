@@ -90,7 +90,9 @@ nav a.on{transform:skewX(-8deg)}
 .tt{unicode-bidi:plaintext;text-align:left}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
 .tag{font-size:12px;border-radius:4px;padding:1px 9px;background:var(--soft);font-weight:800}
-.tag.pers{background:#1a9fd9;color:#fff}.tag.work{background:var(--grape);color:#14161c}
+.tag.pers{background:#1a9fd9;color:#fff}.tag.work{background:var(--grape);color:#14161c}.tag.pm{background:#7c3aed;color:#fff}.tag.bd{background:#0f766e;color:#fff}
+.row[data-st=pm]{box-shadow:inset 5px 0 0 #7c3aed}.row[data-st=bd]{box-shadow:inset 5px 0 0 #0f766e}
+.stg{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:15px;font-weight:800}.stg:first-of-type{margin-top:6px}
 .row[data-ws=work]{box-shadow:inset 5px 0 0 var(--grape);padding-left:12px}.row[data-ws=pers]{box-shadow:inset 5px 0 0 #1a9fd9;padding-left:12px}
 .tag.acc{background:var(--pink);color:#fff}.tag.ok{background:var(--mint);color:#fff}.tag.warn{background:var(--tang);color:#fff}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
@@ -542,6 +544,9 @@ async function pullForward(){
   toast('Work is clear. Pulled '+n+' flexible task'+(n===1?'':'s')+' forward.');
 }
 function scoped(){return list('tasks').filter(t=>S.scope==='all'||t.ws===S.scope).filter(t=>!S.q||(t.title+' '+(t.notes||'')).toLowerCase().includes(S.q.toLowerCase()))}
+/* Work is split in three streams. t.stream: 'pm' | 'bd'; anything else is a regular work task. */
+const STREAMS=[['work','Work tasks','Work'],['pm','Product Management','Product'],['bd','Business Development','Business']];
+const streamOf=t=>t.ws!=='work'?'':(t.stream==='pm'||t.stream==='bd')?t.stream:'work';
 const priRank=p=>PRI.findIndex(x=>x[0]===p);
 const sortT=a=>a.sort((x,y)=>(x.due||'9999').localeCompare(y.due||'9999')||priRank(x.priority)-priRank(y.priority));
 function streak(h){let n=0,k=today();const ok=d=>(h.log?.[d]||0)>=(h.target||1);if(!ok(k))k=addDays(k,-1);while(ok(k)){n++;k=addDays(k,-1)}return n}
@@ -559,10 +564,10 @@ function taskRow(t,c){ // c: 1 = inside a Personal or Work list, 2 = mixed list 
   const tags=[t.time?`<span class="tag">${esc(t.time)}</span>`:'',
     !c||p[0]==='urgent'||p[0]==='high'?`<span class="tag ${p[2]}">${p[1]}</span>`:'',
     t.due&&(!c||late)?`<span class="tag ${late?'acc':''}">${late?'Late · ':''}${esc(fmtDay(t.due))}</span>`:'',
-    c===1?'':`<span class="tag ${t.ws==='work'?'work':'pers'}">${t.ws==='work'?'Work':'Personal'}</span>`,
+    c===1?'':`<span class="tag ${streamOf(t)||'pers'}">${t.ws==='work'?STREAMS.find(x=>x[0]===streamOf(t))[2]:'Personal'}</span>`,
     t.status!=='todo'&&t.status!=='completed'?`<span class="tag">${label(STATUSES,t.status)}</span>`:'',
     rl?`<span class="tag">${c?rl[0].toUpperCase()+rl.slice(1):'Repeats '+rl}</span>`:''].join('');
-  return `<div class="row ${fresh?'new':''}" data-ws="${t.ws==='work'?'work':'pers'}" data-row="${esc(t.id)}"><button class="chk ${t.status==='completed'?'on':''}" data-act="toggle" data-id="${esc(t.id)}" aria-label="${t.status==='completed'?'Mark as to do':'Mark as done'}">${t.status==='completed'?'✓':''}</button>
+  return `<div class="row ${fresh?'new':''}" data-ws="${t.ws==='work'?'work':'pers'}" data-st="${streamOf(t)}" data-row="${esc(t.id)}"><button class="chk ${t.status==='completed'?'on':''}" data-act="toggle" data-id="${esc(t.id)}" aria-label="${t.status==='completed'?'Mark as to do':'Mark as done'}">${t.status==='completed'?'✓':''}</button>
   <div class="grow" data-act="edit" data-id="${esc(t.id)}" style="cursor:pointer"><div class="tt" style="${isDone(t)?'text-decoration:line-through;opacity:.55':''}">${esc(t.title)}</div>${tags?`<div class="tags">${tags}</div>`:''}</div>
   <button class="star s ${t.top===today()?'on':''}" data-act="top" data-id="${esc(t.id)}" aria-label="Top priority today">★</button></div>`;
 }
@@ -586,18 +591,23 @@ function listCard(title,rows,ws,msg){
   const k='more_'+ws,late=rows.filter(overdue).length,cap=innerWidth<640?6:innerWidth<1700?10:14,n=S[k]?rows.length:cap;
   return `<div class="card"><h2><span>${title}</span>${late?`<span class="tag acc">${late} late</span>`:''}<span class="tag ${ws}">${rows.length} left</span></h2>${listOr(rows.slice(0,n).map(t=>taskRow(t,1)),msg)}${rows.length>cap?`<button class="s more" data-act="more" data-id="${k}">${S[k]?'Show less':'Show '+(rows.length-cap)+' more'}</button>`:''}</div>`;
 }
+function workCard(rows){
+  const late=rows.filter(overdue).length,k='more_work',cap=innerWidth<640?4:8,big=STREAMS.some(([s])=>rows.filter(t=>streamOf(t)===s).length>cap);
+  return `<div class="card"><h2><span>Work today</span>${late?`<span class="tag acc">${late} late</span>`:''}<span class="tag work">${rows.length} left</span></h2>${rows.length?STREAMS.map(([s,l])=>{const r=rows.filter(t=>streamOf(t)===s);return r.length?`<h3 class="stg">${l} <span class="tag ${s}">${r.length}</span></h3>${r.slice(0,S[k]?r.length:cap).map(t=>taskRow(t,1)).join('')}`:''}).join(''):'<div class="empty">No work fires today. Suspiciously calm.</div>'}${big?`<button class="s more" data-act="more" data-id="${k}">${S[k]?'Show less':'Show all'}</button>`:''}</div>`;
+}
 function vToday(){
   const st=dayStats(),{td,all,mine}=st,top=all.filter(t=>t.top===td),m=moodOf(td);
   const habits=list('habits').filter(h=>!h.archived),fuel=habits.find(h=>/water|مي[اة]|ماء/i.test(h.name))||habits.find(h=>(h.target||1)>1);
   return `<div class="td">${heroCard()}${fuel?fuelCard(fuel):''}${quranCard(!fuel)}${ringsCard(habits,st)}${weekCard()}${nextCard()}
   <div class="cl"><div class="card"><h2><span>Top 3 today</span></h2>${listOr(top.map(t=>taskRow(t,2)),EMPTY.top)}</div>
-   <div class="pair">${listCard('Personal today',mine.filter(t=>t.ws!=='work'),'pers',EMPTY.myday)}${listCard('Work today',mine.filter(t=>t.ws==='work'),'work','No work fires today. Suspiciously calm.')}</div></div>
+   <div class="pair">${listCard('Personal today',mine.filter(t=>t.ws!=='work'),'pers',EMPTY.myday)}${workCard(mine.filter(t=>t.ws==='work'))}</div></div>
   <div class="cr">${billsCard()}${careCard()}
    <div class="card"><h2><span>Vibe check</span></h2><div class="mood">${MOODS.map(x=>`<button data-act="mood" data-id="${x[0]}" class="${m===x[0]?'on':''}" aria-pressed="${m===x[0]}">${moodFace(x)}${x[1]}</button>`).join('')}</div></div>${heatCard()}</div></div>`;
 }
 const vGarage=()=>`<div class="grid">${focusCard()}${sleepCard()}${wheelCard()}${careCard()}</div>`;
 function vTasks(){
-  const td=today(),wk=addDays(td,7);let rows=scoped();
+  const td=today(),wk=addDays(td,7),inWork=S.scope==='work';let rows=scoped();
+  if(inWork&&S.stream&&S.stream!=='all')rows=rows.filter(t=>streamOf(t)===S.stream);
   const views=[['myday','My Day'],['upcoming','Upcoming'],['overdue','Oops (late)'],['all','All'],['board','Board'],['done','Victories']];
   let body;
   if(S.view==='board'){
@@ -608,9 +618,11 @@ function vTasks(){
     if(S.view==='overdue')rows=rows.filter(overdue);
     if(S.view==='all')rows=rows.filter(t=>!isDone(t));
     if(S.view==='done')rows=rows.filter(isDone).sort((a,b)=>(b.completed_at||'').localeCompare(a.completed_at||''));else sortT(rows);
-    body=`<div class="card">${listOr(rows.map(t=>taskRow(t)),S.view==='overdue'?'Nothing late. Who are you, and what did you do with the old you?':EMPTY.tasks)}</div>`;
+    if(inWork&&rows.length)body=STREAMS.map(([s,l])=>{const r=rows.filter(t=>streamOf(t)===s);return r.length?`<div class="card" style="margin-bottom:14px"><h2><span>${l}</span><span class="tag ${s}">${r.length}</span></h2>${r.map(t=>taskRow(t)).join('')}</div>`:''}).join('');
+    else body=`<div class="card">${listOr(rows.map(t=>taskRow(t)),S.view==='overdue'?'Nothing late. Who are you, and what did you do with the old you?':EMPTY.tasks)}</div>`;
   }
   return `<div class="seg">${(()=>{const o=list('tasks').filter(t=>!isDone(t));return[['personal','Personal',o.filter(t=>t.ws!=='work').length],['work','Work',o.filter(t=>t.ws==='work').length],['all','Combined',o.length]]})().map(([v,l,n])=>`<button data-act="scope" data-id="${v}" class="${S.scope===v?'on':''}">${l} · ${n}</button>`).join('')}</div>
+  ${inWork?`<div class="seg">${[['all','All work'],...STREAMS].map(([v,l])=>{const n=list('tasks').filter(t=>t.ws==='work'&&!isDone(t)&&(v==='all'||streamOf(t)===v)).length;return `<button data-act="stream" data-id="${v}" class="${(S.stream||'all')===v?'on':''}">${l} · ${n}</button>`}).join('')}</div>`:''}
   <div class="seg">${views.map(([v,l])=>`<button data-act="view" data-id="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-bottom:14px"><input id="tsearch" placeholder="Find that thing you swore you'd do" aria-label="Search tasks" value="${esc(S.q)}"><button class="p nb" data-act="newtask">New task</button></div>${body}`;
 }
@@ -988,7 +1000,7 @@ function taskForm(t,preset){
   if(t.recur&&!recs.some(r=>r[0]===t.recur))recs.push([t.recur,'Repeats '+recLabel(t.recur)]);
   openForm(n?'New task':'Edit task',[
     {k:'title',label:'Title',v:t.title,req:true,ph:'e.g. Call the bank (ugh)'},
-    {html:'<div class="two">'},{k:'ws',label:'Personal or Work',type:'select',v:t.ws,opts:[['personal','Personal'],['work','Work']]},{k:'status',label:'Status',type:'select',v:t.status,opts:STATUSES},{html:'</div><div class="two">'},
+    {html:'<div class="two">'},{k:'ws',label:'Personal or Work',type:'select',v:t.ws,opts:[['personal','Personal'],['work','Work']]},{k:'status',label:'Status',type:'select',v:t.status,opts:STATUSES},{html:'</div>'},{k:'stream',label:'Work section (work tasks only)',type:'select',v:t.stream||(n&&S.scope==='work'&&S.stream!=='all'&&S.stream)||'work',opts:STREAMS.map(x=>[x[0],x[1]])},{html:'<div class="two">'},
     {k:'priority',label:'Priority',type:'select',v:t.priority,opts:PRI.map(p=>[p[0],p[1]])},{k:'due',label:'Date',type:'date',v:t.due},{html:'</div><div class="two">'},
     {k:'time',label:'Time (optional, makes it an event)',type:'time',v:t.time},{k:'recur',label:'Repeats',type:'select',v:t.recur||'none',opts:recs},{html:'</div>'},
     {k:'every',label:'Or repeat every N days (overrides Repeats)',type:'number',min:1,step:1,ph:'e.g. 3'},
@@ -1016,6 +1028,7 @@ document.addEventListener('click',async e=>{
     case 'goday':S.calView='week';S.wk=null;S.calSel=id;location.hash='calendar';return;
     case 'more':S[id]=!S[id];return render();
     case 'scope':S.scope=id;return render();
+    case 'stream':S.stream=id;return render();
     case 'view':S.view=id;return render();
     case 'hab':case 'habminus':{const h=D.habits.get(id);if(!h)return;const log={...(h.log||{})},tg=h.target||1,before=log[td]||0;log[td]=Math.max(0,before+(a==='hab'?1:-1));if(a==='hab'&&tg===1&&before>=1)log[td]=0;if(before<tg&&log[td]>=tg){const s=streak({...h,log});celebrate(el,s>1?`${s}-day streak! You are on fire.`:'Habit done. Tiny step, big flex.',40)}return save('habits',id,{...h,log})}
     case 'fstart':{if(FOCUS.on){FOCUS.left=Math.max(1,Math.round((FOCUS.end-Date.now())/1000));FOCUS.on=false}else{FOCUS.end=Date.now()+FOCUS.left*1000;FOCUS.on=true;say('Out lap done. Push for '+FOCUS.len+' minutes.')}return focusDraw()}
