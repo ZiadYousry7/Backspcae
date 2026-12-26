@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life Planner</title>
-<meta name="claude:search" content="A race-day personal life planner. Today opens on the day drawn as one lap of a track with timed tasks as flags, then water, Quran pages, habits, a week strip, and personal and work lists beside monthly commitments and garage checks. Work is split into sections, and projects run as step-by-step timelines with checks that open the next step, link to a second page, and export to Excel folders. The money page totals accounts per currency, works out what a credit card owes from its limit. Also a drag-and-drop calendar, goals, dates, journal and focus timer.">
+<meta name="claude:search" content="A race-day personal life planner. Today opens on the day drawn as one lap of a track with timed tasks as flags, then water, Quran pages, habits, and personal and work lists. Projects run as step-by-step timelines that open the next step, link to a second page and export to Excel folders. The people page lists contacts by department with the open points waiting on each, as a brief for a meeting or a call, or as a ready email. The money page totals accounts per currency and works out what a credit card owes from its limit. Also a calendar, goals, dates, journal and focus timer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -70,7 +70,7 @@ nav a.on{transform:skewX(-8deg)}
 .tbar{grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px;padding-block:20px 16px}
 #quick{grid-column:2;grid-row:1}#theme{grid-column:3}
 }
-@media(min-width:1000px) and (max-height:700px){.key{display:none}nav a{padding-block:5px}}
+@media(min-width:1000px) and (max-height:700px){.key{display:none}nav a{padding-block:5px}}@media(min-width:1000px) and (max-height:665px){nav{gap:0}nav a{padding-block:3px}}
 @media(min-width:1360px){.tbar{grid-template-columns:auto minmax(0,1fr) auto minmax(380px,34%);column-gap:20px}.radio{grid-column:2;grid-row:1;padding-inline-start:12px}#theme{grid-column:3}#quick{grid-column:4}}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .card{position:relative;overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:26px 18px 18px;box-shadow:0 5px 0 var(--line)}
@@ -433,6 +433,29 @@ button.tank:hover:not(:disabled),button.tank:active:not(:disabled){transform:tra
 .wy>.wyb,.auto>.wyb{display:block;grid-column:2;grid-row:1/-1;align-self:start;position:sticky;top:16px;max-height:calc(100dvh - 32px);margin:0;overflow-y:auto;padding:22px 24px;overscroll-behavior:contain}
 .wy .wyt{display:grid}.wy .wyu{margin-top:10px}.auto>.wyh{border-color:var(--grape)}.wyt>div>b{font-size:25px}
 }
+/* People: names by department, and everything open with each of them */
+.pps{display:flex;gap:8px;margin-bottom:14px}.ppl{display:grid;gap:10px;align-content:start}.dpt{display:grid;gap:8px;margin-bottom:6px}
+.two2{display:grid;grid-template-columns:minmax(310px,400px) minmax(0,1fr);column-gap:22px;align-items:start}.two2>.wyb{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:22px 24px;overscroll-behavior:contain}.two2 .wyt>div>b{font-size:25px}
+.wyh.o{border-color:var(--grape)}.bf button.s{min-height:44px}
+.pchs,.ccs,.gst{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pch{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;background:var(--panel);border:2px solid var(--line);border-radius:999px;box-shadow:none;font-size:15px;font-weight:700}.pch:active:not(:disabled){box-shadow:none}.pch.on{border-color:var(--grape)}
+.pch i{padding:0 7px;border-radius:9px;background:var(--soft);font:800 13px/1.6 Nunito,system-ui,sans-serif}.pch.l i{background:light-dark(#c81e6a,#ff6fae);color:light-dark(#fff,#14161c)}.pch small{font-size:12px;color:var(--mute)}
+.pin{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}.pin .wyp,.wyl small .wyp{display:inline-block;padding:4px 0}
+.bh{display:flex;align-items:center;gap:8px;margin:20px 0 9px;font:800 17px/1.4 Nunito,system-ui,sans-serif;text-transform:none;letter-spacing:0}.md{margin:14px 0 12px}.md button{flex:1;min-height:44px}
+.gst{margin-bottom:12px}.gst select{flex:1 1 190px;width:auto;border-radius:10px}
+.pnl,.pln,.tck,.asks,.ask1{list-style:none;margin:0;padding:0}.pnl{display:grid;gap:10px}
+.pnt{padding:12px 14px;border:2px solid var(--line);border-inline-start:6px solid light-dark(#c3c9d5,#414958);border-radius:10px;overflow-wrap:anywhere}.pnt.l{border-inline-start-color:light-dark(#c81e6a,#ff6fae)}
+.pnt small{display:block;margin-top:2px;font-size:14px;line-height:1.55;color:var(--mute)}.pnt small em{font-style:normal;font-weight:800;color:var(--ink)}.pnt b{font-weight:800}.pnh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.pnh span{font-size:14px;font-weight:700}.pnh .wyn-t{font-size:17px;font-weight:800}.pnt .wyp{display:inline-block;padding:6px 0 0;font-size:14px}
+.asks li{position:relative;margin-top:4px;padding-inline-start:15px;font-weight:700}.asks li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--grape)}
+.ask1 li{margin-top:5px;font-size:20px;line-height:1.5;font-weight:800}.ask1 li+li{padding-top:5px;border-top:2px dashed var(--line)}
+.pnt.own{display:flex;align-items:center;gap:10px;padding:6px 14px}.own b{flex:1}.own .wyc{width:auto;min-width:44px;background:none}.own .wyc:not(:empty){font-size:18px}
+.pad{display:flex;gap:8px;margin-top:10px;align-items:stretch}.pad textarea{min-height:66px}.pad input,.pad textarea,.mfl input,.mfl textarea{border-radius:10px;text-align:start}.pad button{flex:none}
+.fld{margin-top:10px}.fld>button:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-shadow:none;text-align:start}.pln li{padding:8px 0;border-bottom:2px dashed var(--line);overflow-wrap:anywhere}.pln li:last-child{border:0}.pln small{font-size:14px;color:var(--mute)}.pln+button{margin-top:8px}.plg{margin-top:10px}
+.tck label{display:flex;align-items:flex-start;gap:10px;padding:9px 0;color:inherit;font-size:15px;cursor:pointer;border-bottom:2px dashed var(--line)}.tck li:last-child label{border:0}.tck input{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--grape)}.tck small{color:var(--mute);font-size:13px}
+.mln{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.mln>span:not(.ccs){flex:1 1 200px;overflow-wrap:anywhere}.mln .ccs{flex:1 1 100%;order:3}.mln>b{width:30px}.mln>button{margin-inline-start:auto}.mfl{margin-top:12px;font-weight:700}.mfl input,.mfl textarea{color:var(--ink)}.mfl textarea{min-height:0;field-sizing:content;max-height:none;font-weight:600;line-height:1.7}
+@supports not (field-sizing:content){.mfl textarea{min-height:340px}}
+.mbx+.mbx{margin-top:26px;padding-top:6px;border-top:2px solid var(--line)}.wyu .wyq{font-weight:800}
+a.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;background:var(--soft);color:inherit;font-weight:800;text-decoration:none;box-shadow:0 4px 0 var(--line)}
 </style>
 </head>
 <body>
@@ -482,6 +505,7 @@ const TABS=[
   ['calendar','Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
   ['tasks','Tasks','M4 6l2 2 3-4M4 13l2 2 3-4M5 19h3M13 6h7M13 13h7M13 19h7'],
   ['projects','Projects','M4 4h7v5H4zM13 15h7v5h-7zM7.500 9v8.500H13'],
+  ['people','People','M9 11.500a3.500 3.500 0 1 0-.01 0zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M15.500 5.200a3.200 3.200 0 1 1 1 6.200M17.500 14.800c2.100.6 3.500 2.300 3.500 5.200'],
   ['habits','Habits','M12 3a9 9 0 1 0 .01 0zM12 8a4 4 0 1 0 .01 0z'],
   ['goals','Goals','M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 4 2 5 4 5M16 5h4c0 4-2 5-4 5M12 13v7M8 20h8'],
   ['money','Money','M3 6h18v13H3zM3 10h18M7 15h4'],
@@ -489,7 +513,7 @@ const TABS=[
   ['journal','Journal','M6 4h13v16H8a3 3 0 0 1-3-3V5zM9 9h6M9 13h6'],
   ['garage','Garage','M20.500 7.500l-3 3-3-3 3-3A5 5 0 0 0 11 11l-7 7a2.100 2.100 0 0 0 3 3l7-7a5 5 0 0 0 6.500-6.500z'],
   ['data','My data','M5 6c0-1.700 3-3 7-3s7 1.300 7 3-3 3-7 3-7-1.300-7-3zM5 6v12c0 1.700 3 3 7 3s7-1.300 7-3V6M5 12c0 1.700 3 3 7 3s7-1.300 7-3']];
-const COLS=['tasks','projects','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps','sleep','quran','care'];
+const COLS=['tasks','projects','people','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps','sleep','quran','care'];
 const STATUSES=[['backlog','Someday'],['todo','To do'],['in_progress','On it'],['waiting','Waiting on others'],['under_review','Under review'],['completed','Done!'],['cancelled','Nope']];
 const PRI=[['urgent','Hair on fire','acc'],['high','Important-ish','warn'],['medium','Normal',''],['low','Whenever','']];
 const EXP=['housing','food','transportation','family','health','education','shopping','bills','entertainment','travel','charity','other'];
@@ -688,6 +712,7 @@ function taskRow(t,c){ // c: 1 = a section on Today, 2 = mixed list on Today, 3 
     t.due&&(full||late)?`<span class="tag ${late?'acc':''}">${late?'Late · ':''}${esc(fmtDay(t.due))}</span>`:noDay(t)?'<span class="tag acc">Needs a date</span>':'',
     c===1||c===3?'':`<span class="tag ${streamOf(t)||'pers'}">${secName(t)}</span>`,
     t.status!=='todo'&&t.status!=='completed'?`<span class="tag">${label(STATUSES,t.status)}</span>`:'',
+    full&&t.who&&roll().P.has(t.who)?`<span class="tag" dir="auto">${esc(roll().P.get(t.who).name)}</span>`:'',
     rl&&!t.link?.p?`<span class="tag">${full?'Repeats '+rl:rl[0].toUpperCase()+rl.slice(1)}</span>`:''].join('');
   return `<div class="row ${fresh?'new':''}" data-ws="${t.ws==='work'?'work':'pers'}" data-st="${streamOf(t)}" data-row="${esc(t.id)}"><button class="chk ${t.status==='completed'?'on':''}" data-act="toggle" data-id="${esc(t.id)}" aria-label="${t.status==='completed'?'Mark as to do':'Mark as done'}">${t.status==='completed'?'✓':''}</button>
   <div class="grow" data-act="edit" data-id="${esc(t.id)}" style="cursor:pointer"><div class="tt" style="${isDone(t)?'text-decoration:line-through;opacity:.55':''}">${esc(t.title)}</div>${tags?`<div class="tags">${tags}</div>`:''}${wyRow(t)}</div>
@@ -1175,7 +1200,7 @@ function wyRow(t){
 const wyField=(x,act,lab,type,val,ph)=>`<label class="wyf"><span>${lab}</span><input type="${type}" data-keep data-act="${act}" data-id="${esc(x.r.id)}" value="${esc(val)}"${ph?` placeholder="${ph}"`:''}></label>`;
 function wyStep(v,x){
   const hit=S.hit===v.p.id+'/'+x.id,cls=['','n','d','x'][x.st],shut=x.st>1,ref=`data-p="${esc(v.p.id)}" data-id="${esc(x.id)}"`;
-  const name=x.r&&x.st?`<button type="button" class="wyn-t" data-act="edit" data-id="${esc(x.r.id)}">${esc(x.t)}</button>`:`<b>${esc(x.t)}</b>`,who=x.w?'مستني '+esc(x.w):'عليك';let b;
+  const name=x.r&&x.st?`<button type="button" class="wyn-t" data-act="edit" data-id="${esc(x.r.id)}">${esc(x.t)}</button>`:`<b>${esc(x.t)}</b>`,who=x.w?'مستني '+bits(x.w).map(n=>{const k=roll().key(n);return k==='me'?esc(n):`<button type="button" class="wyp" data-act="who" data-id="${esc(k)}">${esc(n)}</button>`}).join('، '):'عليك';let b;
   if(x.st===1){
     const wait=x.r?.status==='waiting'||(!x.r&&x.y),bad=x.due?x.due<today():!wait;
     b=`<div class="wyn">${name}${x.a?`<p>${esc(x.a)}</p>`:''}<small>${who} · <span class="${bad?'wyq':''}">${dueAr(x.due,wait)}</span>${x.y?` · السبب: ${esc(x.y)}`:''}</small>${x.e?`<small>تتقفل بـ: ${esc(x.e)}</small>`:''}${x.r?wyField(x,'stepday','الميعاد','date',x.due):''}<div class="wya"><button type="button" class="s" data-act="skip" ${ref}>مش لازمة</button></div></div>`;
@@ -1191,11 +1216,14 @@ function wyStep(v,x){
 function wyLine(v,sheet){
   const{p,L}=v,id=esc(p.id),head=L.findIndex(x=>x.st<2),fold=!v.over&&head>3&&S.hist!==p.id,show=(fold?L.slice(head-1):L).filter(x=>!p.stop||x.st>1),notes=(p.note||'').split('\n').filter(Boolean);
   const sum=p.stop?`اتقفل بقرار${p.sd?' '+dm(p.sd):''}: ${esc(p.stop)}`:v.over?'خلص بالكامل.':`باقي ${steps(v.left.length)}. ${v.end?`الإقفال متوقع ${dm(v.end)}.${v.gaps?` ولسه ناقص ميعاد ${steps(v.gaps)} قبله.`:''}`:`ميعاد الإقفال ناقص: ${steps(v.gaps)} من غير مدة أو ميعاد.`}`;
-  return `<div class="wyt"><div><b>${esc(p.name)}</b>${sheet?'<button type="button" class="wyc" data-act="shut" aria-label="Close">×</button>':''}</div>${wyBar(v)}</div><p class="wyu">${sum}</p>
+  return `<div class="wyt"><div>${sheet&&S.stk?.length?'<button type="button" class="wyc" data-act="back" aria-label="Back">→</button>':''}<b>${esc(p.name)}</b>${sheet?'<button type="button" class="wyc" data-act="shut" aria-label="Close">×</button>':''}</div>${wyBar(v)}</div><p class="wyu">${sum}</p>
   <ol class="wyl">${head>3&&!v.over?`<li class="f"><i></i><button type="button" class="wyp" data-act="hist" data-id="${id}" aria-expanded="${!fold}">${fold?`اللي خلص قبل كده: ${steps(head-1)}`:'اخفي اللي خلص'}</button></li>`:''}${show.map(x=>wyStep(v,x)).join('')}<li class="end${v.over?' d':''}${S.hit===p.id+'/end'?' hit" tabindex="-1':''}"><i></i><div><b>${v.over&&!p.stop?'خلص المشروع':'خلص لما'}</b><small>${p.goal?esc(p.goal):'<span class="wyq">ناقص</span>'}</small></div></li></ol>
   ${notes.length?`<div class="wyo">${notes.map(n=>n.startsWith(LACK)?`<p class="wyq">${esc(n)}</p>`:`<p>${esc(n)}</p>`).join('')}</div>`:''}<div class="wya"><button type="button" class="s" data-act="editproj" data-id="${id}">عدّل المشروع وخطواته</button></div>`;
 }
 let LATE=false; // a redraw that waits until he leaves the field he is typing in
+/* a button pressed right after typing must still be there when the finger lifts */
+let DOWN=false;addEventListener('pointerdown',()=>{DOWN=true},true);for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{DOWN=false},true);
+const afterTap=f=>DOWN?addEventListener('pointerup',()=>setTimeout(f,60),{once:true,capture:true}):setTimeout(f);
 const typing=box=>{const a=document.activeElement;return a?.dataset?.keep!==undefined&&box.contains(a)};
 /* redraw a box without losing the place: focus, and how far its parts were scrolled */
 function redraw(box,html){
@@ -1205,23 +1233,26 @@ function redraw(box,html){
   if(k)box.querySelector(k)?.focus({preventScroll:true});
 }
 function drawSheet(){
-  const d=$('sheet'),v=S.sheet?pv(S.sheet):null;
-  if(!v){if(d.open)d.close();return}
+  const d=$('sheet'),v=S.sheet?pv(S.sheet):null,b=!v&&S.brf?brief(true):'';
+  if(!v&&!b){if(d.open)d.close();return}
   if(d.open&&typing(d)){LATE=true;return}
-  redraw(d,`<div class="wyb" dir="rtl">${wyLine(v,true)}</div>`);if(!d.open)d.showModal();
+  const at=v?'p/'+S.sheet:'w/'+S.who[0],fresh=d.dataset.at!==at;d.dataset.at=at;d.setAttribute('aria-label',v?'Project steps':'What is open with this person');
+  redraw(d,`<div class="wyb${v?'':' bf'}" dir="rtl">${v?wyLine(v,true):b}</div>`);if(!d.open)d.showModal();if(fresh)d.scrollTop=S.top||0;S.top=0;
 }
 /* date and proof are saved in place, without a form */
 function keepField(e,left){
+  if(e.dataset.act!=='proof'&&e.dataset.act!=='stepday')return; // the rest are drafts, kept as he types
   const t=D.tasks.get(e.dataset.id),v=e.value.trim();if(!t)return;
   if(e.dataset.act==='proof'){if(v!==(t.proof||''))save('tasks',t.id,{...t,proof:v})}
   else if(v!==eff(t)&&(v?v>'2024'&&v<'2100':left))save('tasks',t.id,{...t,due:v,...(t.pull?{pull:null}:{})});
 }
-document.addEventListener('focusout',e=>{if(e.target.dataset?.keep===undefined)return;keepField(e.target,true);setTimeout(()=>{if(LATE){LATE=false;render()}})});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.keep!==undefined)e.target.blur()});
-$('sheet').addEventListener('close',()=>{const f=$('sheet').querySelector('input[data-act=proof]');if(f)keepField(f,true);S.sheet=S.hit=null});
+document.addEventListener('focusout',e=>{if(e.target.dataset?.keep===undefined)return;keepField(e.target,true);afterTap(()=>{if(LATE){LATE=false;render()}})});
+document.addEventListener('keydown',e=>{const d=e.target.dataset;if(e.key!=='Enter'||d?.keep===undefined||e.target.tagName==='TEXTAREA')return;if(d.act==='ptext'){e.preventDefault();ptAdd(d.id)}else e.target.blur()});
+document.addEventListener('mousedown',e=>{if(e.target.closest?.('[data-act=ptadd],[data-act=lgadd]'))e.preventDefault()});
+$('sheet').addEventListener('close',()=>{if($('sheet').open)return;const f=$('sheet').querySelector('input[data-act=proof]');if(f)keepField(f,true);S.sheet=S.hit=null;S.brf=false;S.stk=[];$('sheet').dataset.at=''});
 /* forget the project first: a snapshot that lands while the sheet is closing must not open it again */
-const shutSheet=()=>{S.sheet=null;$('sheet').close()};
-$('sheet').addEventListener('cancel',()=>{S.sheet=null});
+const shutSheet=()=>{S.sheet=null;S.brf=false;$('sheet').close()};
+$('sheet').addEventListener('cancel',()=>{S.sheet=null;S.brf=false});
 $('sheet').addEventListener('click',e=>{if(e.target===e.currentTarget)shutSheet()});
 addEventListener('hashchange',()=>{if($('sheet').open)shutSheet()});
 function wyCard(v,on,auto){
@@ -1252,8 +1283,8 @@ const TPL={
   machine:'تأكيد الاحتياج\nالـ Checklist والمقاسات\nعرض السعر | فريق المشتريات | عرض السعر بتاريخه\nالموافقة على الشراء | {boss} | إيميل بالموافقة\nأمر التنفيذ والدفع | فريق المشتريات | أمر التنفيذ بتاريخه\nالوصول | فريق المشتريات | إذن الاستلام\nالتركيب | {tech} | محضر التركيب\nتشغيل وعينات | {tech} | نتيجة العينات مكتوبة\nالتسليم للإنتاج | فريق الإنتاج | إيميل بالاستلام',
   design:'Brief بميعاد قرار | {art} | الـ Brief متبعت بإيميل\nالتصميم وتجاربه | {art} | آخر نسخة من التصميم | 30\nموافقة الفريق | الفريق | إيميل بالموافقة\nالاعتماد النهائي | {boss} | إيميل بالاعتماد\nملف الطباعة | {art} | الملف النهائي متبعت | 7\nعرض سعر الطباعة | فريق المشتريات | عرض السعر بتاريخه\nأمر التنفيذ | فريق المشتريات | أمر التنفيذ بتاريخه\nالاستلام | فريق المشتريات | إذن الاستلام',
   sales:'الأرقام من ملف المسحوبات\nالسبب\nالحل ومسؤوله وميعاده | فريق المبيعات\nالموافقة على الحل | {boss} | إيميل بالموافقة\nالتنفيذ | فريق المبيعات | إثبات من المسؤول\nقياس الأثر | | الرقم قبل وبعد، من ملف المسحوبات'};
-/* ready steps name a role, not a person, so no name stands in this file */
-const ROLE={boss:'الإدارة',tech:'فريق الإنتاج',art:'فريق التصميم'},named=t=>t.replace(/\{(\w+)\}/g,(m,k)=>ROLE[k]||m);
+/* ready steps name a role. The person who has it on the People page takes its place, so no name stands in this file */
+const ROLE={boss:'الإدارة',tech:'فريق الإنتاج',art:'فريق التصميم'},named=t=>t.replace(/\{(\w+)\}/g,(m,k)=>{const p=list('people').find(p=>p.is===k);return p?p.as||p.name:ROLE[k]||m});
 /* new project, a task that becomes the first step of one, or the steps of one that runs */
 function projForm(v,from){
   const p=v?.p,old=v?v.L:[],bd=p?.area==='BD',secs=SECTIONS.slice(1).map(([k,l])=>[k,l]),start=from?sectionOf(from):S.pf==='BD'?'bd':S.pf==='PM'&&isPart(S.pg)?S.pg:'product';
@@ -1289,6 +1320,219 @@ function projForm(v,from){
   if(tp)tp.onchange=()=>{if(!st.value.trim()||st.value===put){st.value=put=named(TPL[tp.value]||'');side()}else{tp.value='';toast('Your own steps are kept. Clear them first to use ready ones.')}};
   if($('f_note'))$('f_note').style.minHeight='84px';
 }
+/* ---------- people ----------
+   Who he works with, by department, and every open point tied to each of them, ready for a meeting, a call or an email.
+   A step belongs to the names in its "who". Any other open work joins the people it names, or the one picked on the task.
+   What goes out (agenda, email) holds questions only: never a reason or a note, and never a confidential point beside anybody else. */
+const bits=s=>String(s||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean),rowsOf=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+/* the same name written another way: أ/إ/آ, ى/ي, ة/ه, vowel marks, "م/" or "م." */
+const flat=s=>String(s||'').toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/عبد ال/g,'عبدال').replace(/(^|[^\p{L}])(\p{L})\s*[./]\s*/gu,'$1$2. ').replace(/\s+/g,' ').trim();
+const TITLE=/^(?:ال)?(?:استاذه?|مهندسه?|دكتوره?|[امد]\.)\s+/,wordsOf=s=>flat(s).split(/[^\p{L}\p{N}&]+/u).map(x=>x.replace(/^و(?=ال)/,'')).filter(x=>x&&x!=='فريق');
+const WAIT='مستني',HOW={meet:'اجتماع',call:'مكالمة',mail:'ميل'};
+let WHO=null,DECK=null; // made again on every redraw
+/* names: P people, T departments, key(text) says who a name is. p: a person, d: a department, n: a name that is not in the list, me: himself */
+function roll(){
+  if(WHO)return WHO;
+  const all=list('people'),P=new Map(),K=new Map(),T=new Map(),re=[],me=all.find(p=>p.is==='me')||null;
+  const team=n=>T.get(n)||T.set(n,{n,w:wordsOf(n),to:[],cc:[],doc:all.find(p=>p.kind==='dept'&&p.name===n)||null}).get(n);
+  for(const p of all.filter(p=>p.kind!=='dept').sort((a,b)=>(a.n??99)-(b.n??99)||(a.name||'').localeCompare(b.name||'','ar'))){
+    const k=p===me?'me':'p:'+p.id,names=[...new Set([p.as,p.name,...bits(p.alias)].map(flat).filter(Boolean))];
+    for(const n of names)for(const x of[n,n.replace(TITLE,'')])if(!K.has(x))K.set(x,k);
+    if(p===me)continue;
+    P.set(p.id,p);for(const d of bits(p.dept))team(d).to.push(p);for(const d of bits(p.cc))if(!bits(p.dept).includes(d))team(d).cc.push(p);
+    const alt=names.filter(n=>n.length>2).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+    if(alt)re.push([k,new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:[وف]?[بلك]?|[وف]?(?:ال|لل|بال|كال)(?=استاذ|مهندس|دكتور))(?:${alt})(?![\\p{L}\\p{N}])`,'u')]);
+  }
+  for(const d of all)if(d.kind==='dept')team(d.name);
+  const key=s=>{const f=flat(s),hit=K.get(f)||K.get(f.replace(TITLE,''));if(hit)return hit;const w=wordsOf(f),t=w.length&&[...T.values()].find(t=>w.every(x=>t.w.includes(x)));return t?'d:'+t.n:'n:'+s.trim()};
+  return WHO={P,T,me,re,key};
+}
+const pOf=k=>k?.[0]==='p'?roll().P.get(k.slice(2)):null,docOf=k=>pOf(k)||(k?.[0]==='d'?roll().T.get(k.slice(2))?.doc:null)||null,isBoss=k=>pOf(k)?.is==='boss';
+const callOf=k=>{const p=pOf(k),n=k.slice(2);return p?p.as||p.name:k[0]==='d'&&!/^(القطاع|الإدارة|فريق|الفريق|شركات|الموردين)/.test(n)?'فريق '+n:n},fullOf=k=>pOf(k)?.name||k.slice(2);
+/* what goes out names everybody with a title: his own, or the usual one */
+const RANK=/^(?:السيدة?|الشيف|شيف|كابتن|الحاجة?|لواء|عميد|با?شمهندسة?|مستر|مدام)\s/,polite=k=>{const p=pOf(k),n=callOf(k);return p&&/^[\u0621-\u064a]/.test(n)&&!TITLE.test(flat(n))&&!RANK.test(n)?'أ. '+n:n};
+const isThere=k=>k[0]==='p'?roll().P.has(k.slice(2)):k[0]==='d'?roll().T.has(k.slice(2)):deck().has(k);
+/* every point, under each one it is tied to. side: them (open, and waiting for them), me (on him, and it names them), next (a step still to come), about (on somebody else, and it names them), own (he wrote it), done, ev (an event) */
+function deck(){
+  if(DECK)return DECK;
+  const W=roll(),G=DECK=new Map(),td=today(),soon=addDays(td,14);
+  const put=(ks,x)=>{for(const k of new Set(ks))if(k!=='me')(G.get(k)||G.set(k,[]).get(k)).push(x)},named=(...a)=>{const f=flat(a.filter(Boolean).join(' . '));return f?W.re.filter(r=>r[1].test(f)).map(r=>r[0]):[]};
+  for(const id of D.projects.keys()){
+    const v=pv(id);if(!v)continue;
+    const shh=v.opens.some(x=>x.r?.conf);
+    for(const x of v.L){
+      const t=x.r,who=bits(x.w).map(W.key).filter(k=>k!=='me'),wait=t?t.status==='waiting':!!x.y,o={id:id+'/'+x.id,v,x,t,name:v.p.name,what:x.t,due:x.due,wait,conf:!!t?.conf};
+      if(x.st>1){if(x.st===2)put(who,{...o,side:'done',dt:x.dt,pr:x.pr});continue}
+      if(v.over)continue;
+      if(!x.st){put(who,{...o,side:'next',due:x.at,conf:shh});continue}
+      put(who,{...o,open:1,side:'them',far:x.due?x.due>soon:!t?.ask&&wait}); // far: too early to ask for it. It counts, but an email leaves it out until he picks it
+      put(named(x.t,x.a,x.y,t?.notes).filter(k=>!who.includes(k)),{...o,open:1,side:who.length?'about':'me'});
+    }
+  }
+  for(const t of D.tasks.values()){
+    if(t.link?.p&&Array.isArray(D.projects.get(t.link.p)?.steps))continue; // counted above, with its project
+    const work=t.ws==='work',txt=[t.title,t.notes].filter(Boolean).join('\n'),seg=work?txt.split(WAIT).slice(1).map(s=>s.split(/[.\n(:]/)[0]).join('، '):'';
+    const wait=[...named(seg),...bits(seg.replace(/ و(?=ال|فريق)/g,'، ')).map(W.key).filter(k=>k[0]==='d')],ks=[...(W.P.has(t.who)?['p:'+t.who]:[]),...wait,...(work?named(txt):[])];if(!ks.length)continue;
+    const o={id:'t/'+t.id,t,name:t.title,what:'',due:eff(t),wait:t.status==='waiting',conf:!!t.conf};
+    if(isDone(t)){if(t.status==='completed')put(ks,{...o,side:'done',dt:t.completed_at?key(new Date(t.completed_at)):'',pr:t.proof||''});continue}
+    for(const k of new Set(ks)){const them=wait.includes(k)||o.wait;put([k],{...o,open:1,side:them?'them':'me',far:o.due>soon})}
+  }
+  for(const e of list('events'))if(e.date>=td)put(named(e.title),{id:'e/'+e.id,side:'ev',name:e.title,due:e.date});
+  for(const p of list('people'))if(p.is!=='me')for(const o of p.pts||[])put([p.kind==='dept'?'d:'+p.name:'p:'+p.id],{id:'o/'+o.id,oid:o.id,side:o.dn?'done':'own',name:o.t,what:'',dt:o.dn||'',pr:'',due:''});
+  const at=x=>x.due||(x.wait||x.side==='next'?'9999':td);for(const l of G.values())l.sort((a,b)=>at(a).localeCompare(at(b)));
+  return G;
+}
+/* what is open with one person or one department. A department also holds what is open with each of its people */
+const of=(k,...s)=>(deck().get(k)||[]).filter(x=>s.includes(x.side)).map(x=>({...x,k})),homes=k=>bits(pOf(k)?.dept).map(d=>'d:'+d),crew=k=>k[0]==='d'?(roll().T.get(k.slice(2))?.to||[]).map(p=>'p:'+p.id):[];
+const once=l=>{const s=new Set();return l.filter(x=>!s.has(x.id)&&s.add(x.id))},isLate=x=>!!(x.open&&x.due&&x.due<today());
+const held=k=>once([k,...crew(k)].flatMap(k=>of(k,'them','own'))),prime=l=>l.some(x=>!x.far)?l.filter(x=>!x.far):l; // the ones whose time has come, or all of them when none has
+/* the questions of a point, as they go out. A line that starts with one of its names and ":" is for that name only */
+function asksOf(x){
+  if(x.side==='own')return[x.name];
+  const L=rowsOf(x.t?.ask).map(l=>{const n=bits(x.x?.w).find(n=>l.startsWith(n+':'));return n?roll().key(n)===x.k?l.slice(n.length+1).trim():'':l}).filter(Boolean);
+  return L.length?L:[(x.v?x.name+'، '+x.what:x.name)+(!x.v&&x.name.includes(':')?'، ':': ')+(isBoss(x.k)?'نحتاج قرار حضرتك.':'آخر موقف، والموعد المتوقع.')];
+}
+const askedOn=x=>[x.k,...homes(x.k),...crew(x.k)].flatMap(k=>docOf(k)?.log||[]).reduce((m,l)=>l.q?.includes(x.id)&&l.d>m?l.d:m,'');
+const npt=n=>n===1?'نقطة واحدة':n===2?'نقطتين':`<bdi>${n}</bdi> ${n<11?'نقط':'نقطة'}`;
+const roomy=()=>{const m=$('main'),c=getComputedStyle(m);return m.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)>=900}; // room for the brief beside the list
+const plainDay=k=>`${+k.slice(8)}/${+k.slice(5,7)}/${k.slice(0,4)}`;
+
+/* ---- the list ---- */
+function vPeople(){
+  const W=roll(),G=deck(),q=flat(S.pq),wide=S.room=roomy(),has=(...a)=>!q||a.some(s=>flat(s).includes(q));
+  if(!loaded.has('people'))return'<div class="card"><div class="empty">Loading your people…</div></div>';
+  /* a topic finds whoever has something open on it now, and the card then shows that point. Names come before topics */
+  const hit=x=>has(x.name,x.what,x.t?.notes,x.t?.ask),topic=k=>!!q&&of(k,'them','own','me').some(hit),byName=p=>has(p.name,p.as,p.role,p.alias),hitP=p=>byName(p)||topic('p:'+p.id);
+  const near=l=>l.reduce((m,x)=>!m||(x.due||'9998')<(m.due||'9998')?x:m,null),rank=x=>!x?'9999':x.due||'9998';
+  const teams=[...W.T.values()].map(t=>{const k='d:'+t.n,l=held(k),own=has(t.n)||topic(k),m=q?l.filter(hit):[];return{k,t,l,top:near(m.length?m:l),nm:!!q&&(has(t.n)||[...t.to,...t.cc].some(byName)),to:t.to.filter(p=>own||hitP(p)),cc:t.cc.filter(p=>own||hitP(p)),own}}).filter(x=>x.own||x.to.length||x.cc.length).sort((a,b)=>b.nm-a.nm||rank(a.top).localeCompare(rank(b.top))||b.l.length-a.l.length||a.t.n.localeCompare(b.t.n,'ar'));
+  const loose=[...G.keys()].filter(k=>k[0]==='n'&&of(k,'them','next').length&&(has(k.slice(2))||topic(k))),free=[...W.P.values()].filter(p=>!bits(p.dept).length&&!bits(p.cc).length&&hitP(p));
+  const hot=[...G.keys()].filter(k=>of(k,'them').some(x=>x.due&&x.due<=today())).sort((a,b)=>of(b,'them').filter(isLate).length-of(a,'them').filter(isLate).length||rank(near(of(a,'them'))).localeCompare(rank(near(of(b,'them')))));
+  if(wide&&!(S.who||[]).some(isThere)){const k=hot[0]||teams[0]?.k;S.who=k?[k]:[]}
+  const on=k=>wide&&S.who?.includes(k),chip=(k,cc)=>{const l=of(k,'them','own'),late=l.some(isLate);return`<button type="button" class="pch${on(k)?' on':''}${late?' l':''}" data-act="who" data-id="${esc(k)}"${wide?` aria-pressed="${on(k)}"`:''}>${esc(fullOf(k))}${l.length?`<i>${l.length}</i>`:''}${cc?'<small>CC</small>':''}</button>`};
+  const card=(k,name,l,top,body)=>`<section class="dpt"><button type="button" class="wyh${on(k)?' o':''}" data-act="who" data-id="${esc(k)}"${wide?` aria-pressed="${on(k)}"`:''} dir="rtl"><span class="a"><b>${esc(name)}</b><span class="${l.some(isLate)?'wyq':'wyi'}">${l.length?npt(l.length):'مفيش حاجة مفتوحة'}</span></span>${top?`<span class="c"><b>${esc(top.name)}</b><small>${top.what?esc(top.what)+' · ':''}<span class="${isLate(top)?'wyq':''}">${top.side==='own'?'نقطة منك':dueAr(top.due,top.wait)}</span></small></span>`:''}</button>${body?`<div class="pchs" dir="rtl">${body}</div>`:''}</section>`;
+  const left=`${hot.length&&!q?`<h2 class="wyk">Talk to today <span class="tag acc">${hot.length}</span></h2><div class="pchs" dir="rtl">${hot.map(k=>{const l=of(k,'them').filter(x=>x.due&&x.due<=today()),late=l.some(isLate);return`<button type="button" class="pch${on(k)?' on':''}${late?' l':''}" data-act="who" data-id="${esc(k)}">${esc(k[0]==='d'?callOf(k):fullOf(k))}<i>${l.length}</i></button>`}).join('')}</div>`:''}
+  <h2 class="wyk">Departments <span class="tag work">${teams.length}</span></h2>${teams.map(x=>card(x.k,x.t.n,x.l,x.top,[...x.to.map(p=>chip('p:'+p.id)),...x.cc.map(p=>chip('p:'+p.id,1))].join('')||`<button type="button" class="pch" data-act="newperson" data-id="${esc(x.k)}">زوّد اسم</button>`)).join('')}
+  ${free.length?`<h2 class="wyk">No department yet <span class="tag">${free.length}</span></h2><div class="pchs" dir="rtl">${free.map(p=>chip('p:'+p.id)).join('')}</div>`:''}
+  ${loose.length?`<h2 class="wyk">Not in your list yet <span class="tag">${loose.length}</span></h2>${loose.map(k=>{const l=of(k,'them');return card(k,k.slice(2),l,near(l),'')}).join('')}`:''}`;
+  const some=teams.length+loose.length+free.length;
+  return`<div class="pps"><input id="psearch" placeholder="Find a name, a department or a topic" aria-label="Search people and topics" value="${esc(S.pq||'')}" dir="auto" autocomplete="off"><button type="button" class="p nb" data-act="newperson">New person</button></div>
+  <div class="ppg${wide?' two2':''}"><div class="ppl">${some?left:`<div class="card"><div class="empty">${q?'Nobody and nothing by that name.':'Nobody here yet. Add the people you meet, call and write to.'}</div></div>`}</div>${wide&&S.who?.length?`<div class="wyb bf" dir="rtl" data-roll="brief">${brief()}</div>`:''}</div>`;
+}
+
+/* ---- one point ---- */
+function pnt(x,mode){
+  const v=x.v,s=x.x,t=x.t,due=x.open?`<span class="${isLate(x)||(!x.due&&!x.wait)?'wyq':'wyi'}">${dueAr(x.due,x.wait)}</span>`:'',go=v?`data-act="sheet" data-id="${esc(v.p.id)}" data-s="${esc(s.id)}"`:`data-act="edit" data-id="${esc(t?.id||'')}"`,call=mode==='call';
+  if(x.side==='own')return`<li class="pnt own"><button type="button" class="chk" data-act="ptdone" data-id="${esc(x.oid)}" data-p="${esc(x.k)}" aria-label="Mark as done: ${esc(x.name)}"></button><b>${esc(x.name)}</b><button type="button" class="wyc" data-act="ptcut" data-id="${esc(x.oid)}" data-p="${esc(x.k)}" aria-label="Remove: ${esc(x.name)}">${S.cut===x.oid?'أكيد؟':'×'}</button></li>`;
+  const head=`<div class="pnh"><button type="button" class="wyn-t" ${go}>${esc(x.name)}</button>${due}</div>`,mine=x.side==='me',A=asksOf(x),was=askedOn(x),n=v&&nextOf(v,s),also=bits(s?.w).filter(n=>roll().key(n)!==x.k),hush=x.conf&&!isBoss(x.k);
+  const lab=(n,h)=>h?`<em>${n}</em> ${h}`:'',secret=x.conf?'<span class="wyq">سري: ليك ولصاحب القرار بس</span>':'',L=[secret,lab('مشتركة مع:',esc(also.join('، '))),was?lab('اتسأل عليها:',dm(was)):'',
+    hush?'':lab('السبب:',esc(s?.y)),lab('عليك دلوقتي:',esc(s?.a)),lab('تتقفل بـ:',esc(s?.e)),hush?'':lab('ملاحظاتك:',rowsOf(t?.notes).map(esc).join(' · ')),v?n?lab('بعدها:',esc(n.t)+(n.w?` (${esc(n.w)})`:' (عليك)')):'دي آخر خطوة':'',v?.end?lab('إقفال المشروع:','متوقع '+dm(v.end)):''].filter(Boolean);
+  const say=mine?(x.what?`<b>${esc(x.what)}</b>`:''):call?`<ul class="ask1">${A.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`${x.what?`<b>${esc(x.what)}</b>`:''}${t?.ask||!x.what?`<ul class="asks">${A.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}`;
+  return`<li class="pnt${isLate(x)?' l':''}">${head}${say}${(call?[secret,mine?lab('عليك دلوقتي:',esc(s?.a)):''].filter(Boolean):L).map(l=>`<small>${l}</small>`).join('')}${t&&!mine&&!call?`<div><button type="button" class="wyp" data-act="askedit" data-id="${esc(t.id)}">${t.ask?'عدّل السؤال':'اكتب السؤال'}</button></div>`:''}</li>`;
+}
+const pline=x=>`<li><button type="button" class="wyp" ${x.v?`data-act="sheet" data-id="${esc(x.v.p.id)}" data-s="${esc(x.x.id)}"`:x.t?`data-act="edit" data-id="${esc(x.t.id)}"`:`data-act="ptdone" data-id="${esc(x.oid)}" data-p="${esc(x.k)}"`}>${esc(x.name)}</button>${x.what?': '+esc(x.what):''} <small>${x.side==='done'?(x.dt?dm(x.dt):'خلصت')+(x.pr?' · الإثبات: '+esc(x.pr):''):x.side==='about'?(x.x?.w?'عند '+esc(x.x.w)+' · ':'')+dueAr(x.due,x.wait):x.due?(x.open?'ميعادها ':'متوقع ')+dm(x.due):'من غير ميعاد'}</small></li>`;
+
+/* ---- the brief: one person, one department, or everybody in a meeting ---- */
+function brief(sheet){
+  const W=roll(),K=(S.who||[]).filter(isThere),many=K.length>1,mode=S.mode||'meet',meet=mode==='meet';if(!K.length)return'';
+  const k0=K[0],p=pOf(k0),d=docOf(k0),seen=new Set(),hid=x=>x.conf&&(many||!isBoss(x.k));
+  const back=sheet&&S.stk?.length?'<button type="button" class="wyc" data-act="back" aria-label="Back">→</button>':'',head=`<div class="wyt"><div>${back}<b>${many?`${meet?'اجتماع':HOW[mode]} مع ${esc(K.map(callOf).join('، '))}`:esc(fullOf(k0))}</b>${sheet?'<button type="button" class="wyc" data-act="shut" aria-label="Close">×</button>':''}</div></div>`;
+  const his=once(K.flatMap(held)),dep=once(K.flatMap(k=>homes(k).flatMap(d=>of(d,'them','own')))).filter(x=>!his.some(y=>y.id===x.id)),all=[...his,...dep],late=all.filter(isLate).length,far=all.filter(x=>x.far).length,mine=once(K.flatMap(k=>[k,...crew(k)]).flatMap(k=>of(k,'me')));
+  const from=l=>[...new Set(l.map(x=>x.k))].map(callOf).join('، '),got=[his.length?`${npt(his.length)}${many?'':' من '+esc(callOf(k0))}`:'',dep.length?`${npt(dep.length)} من ${esc(from(dep))}`:''].filter(Boolean).join('، و');
+  const sum=`${got?`مستني ${got}${late?`، منهم <span class="wyq"><bdi>${late}</bdi> متأخر</span>`:''}${far?`، و${far===all.length?'كلهم':`<bdi>${far}</bdi>`} لسه بدري عليهم`:''}`:'مفيش حاجة مفتوحة'+(many?'':' عند '+esc(callOf(k0)))}. ${mine.length?`وعليك ${npt(mine.length)} تخص ${many?'الموجودين':esc(callOf(k0))}.`:''}`;
+  const last=!many&&(d?.log||[]).reduce((m,l)=>!m||l.d>=m.d?l:m,null);
+  const info=many?'':k0[0]==='n'?`<div class="wya"><button type="button" class="p s" data-act="newperson" data-id="${esc(k0)}">زوّده للقايمة</button></div>`:p?`<p class="pin">${[p.role,bits(p.dept).join('، '),bits(p.cc).length?'في الـ CC: '+bits(p.cc).join('، '):''].filter(Boolean).map(esc).join(' · ')}${p.unsure?' · <span class="wyq">أكّد الإدارة</span>':''} <button type="button" class="wyp" data-act="editperson" data-id="${esc(p.id)}">عدّل</button></p>${p.notes?`<p class="pin">${esc(p.notes)}</p>`:''}`:`<p class="pin">${esc([W.T.get(k0.slice(2)).to.map(p=>p.name).join('، '),W.T.get(k0.slice(2)).cc.length?'CC: '+W.T.get(k0.slice(2)).cc.map(p=>p.name).join('، '):''].filter(Boolean).join(' · ')||'مفيش أسماء لسه')}</p>`;
+  const modes=`<div class="seg md">${Object.entries(HOW).map(([m,l])=>`<button type="button" data-act="mode" data-id="${m}" class="${mode===m?'on':''}" aria-pressed="${mode===m}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(mode==='mail')body=K.map(k=>mailBox(k,many)).join('');
+  else{
+    const group=(t,l,k)=>{const show=l.filter(x=>{const id=x.id+(rowsOf(x.t?.ask).some(r=>bits(x.x?.w).some(n=>r.startsWith(n+':')))?x.k:'');return!seen.has(id)&&seen.add(id)}),open=show.filter(x=>!(many&&hid(x))),shut=show.length-open.length,now=prime(open),far=open.filter(x=>!now.includes(x)),id='bh_'+(k||'me');return open.length||shut?`<h3 class="bh">${t} <span class="tag${open.some(isLate)?' acc':''}">${show.length}</span></h3><ul class="pnl">${[...now,...(S[id]?far:[])].map(x=>pnt(x,mode)).join('')}</ul>${far.length?`<button type="button" class="s more" data-act="more" data-id="${esc(id)}" aria-expanded="${!!S[id]}">${S[id]?'اخفي اللي ميعاده بعد أسبوعين':`وكمان ${npt(far.length)} بعد أكتر من أسبوعين`}</button>`:''}${shut?`<p class="pin">${shut===1?'نقطة سرية مخفية':`<bdi>${shut}</bdi> نقط سرية مخفية`} علشان في حد تاني معاك.</p>`:''}`:''};
+    for(const k of K){
+      body+=group('المطلوب من '+esc(callOf(k)),of(k,'them','own'),k);
+      for(const c of crew(k))body+=group('المطلوب من '+esc(callOf(c)),of(c,'them','own'),c);
+      for(const h of homes(k))body+=group('المطلوب من '+esc(callOf(h)),of(h,'them','own'),h);
+    }
+    body+=group(`عليك إنت${many?'':'، ويخص '+esc(callOf(k0))}`,mine);
+    if(k0[0]!=='n')body+=`<div class="pad"><input data-keep data-act="ptext" data-id="${esc(k0)}" value="${esc(S.dr?.['pt'+k0]||'')}" placeholder="زوّد نقطة تفتحها مع ${esc(callOf(k0))}" aria-label="Add a point"><button type="button" class="p" data-act="ptadd" data-id="${esc(k0)}">زوّد</button></div>`;
+  }
+  /* folded lists: what comes later, what others do about them, what closed */
+  const near=K.flatMap(k=>[k,...crew(k),...homes(k)]),fold=(n,t,s,cap)=>{const l=once(near.flatMap(k=>of(k,s))).filter(x=>!seen.has(x.id)&&!(many&&hid(x)));if(s==='done')l.sort((a,b)=>(b.dt||'').localeCompare(a.dt||''));if(!l.length)return'';const on=S['bf_'+n],full=S['bg_'+n];
+    return`<div class="fld"><button type="button" data-act="more" data-id="bf_${n}" aria-expanded="${!!on}"><span>${t}</span><span class="tag">${l.length}</span></button>${on?`<ul class="pln">${(full?l:l.slice(0,cap)).map(pline).join('')}</ul>${l.length>cap?`<button type="button" class="s" data-act="more" data-id="bg_${n}">${full?'أقل':'اعرض الـ '+l.length}</button>`:''}`:''}</div>`};
+  const evs=once(near.flatMap(k=>of(k,'ev'))),logs=K.length===1?(d?.log||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)):[],canLog=K.filter(k=>k[0]!=='n').length;
+  const tail=`${mode==='mail'?'':fold('n','جاي بعد كده','next',6)+fold('a','بيتذكر في شغل عند غيره','about',6)}${fold('d','خلص قبل كده','done',5)}`;
+  const log=canLog&&mode!=='mail'?`<h3 class="bh">${mode==='call'?'اللي اتقال في المكالمة':'اللي اتقال في الاجتماع'}</h3><div class="pad"><textarea data-keep data-act="lgtext" data-id="${esc(k0)}" rows="2" placeholder="اتفقتوا على إيه، ومين هيعمل إيه" aria-label="What was said">${esc(S.dr?.['lg'+k0]||'')}</textarea><button type="button" class="p" data-act="lgadd">سجّل</button></div>`:'';
+  const hist=logs.length?`<ul class="pln plg">${(S.bf_l?logs:logs.slice(0,3)).map(l=>`<li><small>${dm(l.d)} · ${HOW[l.h]||''}</small> <span>${esc(l.t)}</span> <button type="button" class="wyp" data-act="lgcut" data-id="${esc(l.id)}" data-p="${esc(k0)}" aria-label="Remove this note">${S.cut===l.id?'أكيد؟':'امسح'}</button></li>`).join('')}</ul>${logs.length>3?`<button type="button" class="s" data-act="more" data-id="bf_l">${S.bf_l?'أقل':'اعرض الـ '+logs.length}</button>`:''}`:'';
+  const tel=mode==='call'&&!many&&p?`<div class="wya">${p.phone?`<a class="btn" href="tel:${esc(p.phone.replace(/[^\d+]/g,''))}">اتصل <bdi>${esc(p.phone)}</bdi></a><button type="button" class="s" data-act="copy" data-t="${esc(p.phone)}">انسخ الرقم</button>`:`<button type="button" class="s" data-act="editperson" data-id="${esc(p.id)}">الرقم مش متسجل، زوّده</button>`}</div>`:'';
+  const guests=meet?`<div class="gst">${many?K.map(k=>`<button type="button" class="pch" data-act="whocut" data-id="${esc(k)}" aria-label="Remove ${esc(fullOf(k))}">${esc(fullOf(k))} <span aria-hidden="true">×</span></button>`).join(''):''}<select data-act="whoadd" aria-label="Add someone to the meeting"><option value="">+ معاك حد تاني؟</option>${[...W.T.values()].map(t=>`<optgroup label="${esc(t.n)}"><option value="${esc('d:'+t.n)}">${esc(callOf('d:'+t.n))} كله</option>${t.to.filter(p=>!K.includes('p:'+p.id)).map(p=>`<option value="p:${esc(p.id)}">${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>${agenda(K)?'<button type="button" data-act="agenda">انسخ الأجندة</button>':''}</div>`:'';
+  return`${head}<p class="wyu">${sum}</p>${info}${last&&mode!=='mail'?`<p class="pin">آخر تواصل: ${HOW[last.h]||''} ${dm(last.d)}، ${esc(last.t.length>90?last.t.slice(0,90)+'…':last.t)}</p>`:''}${modes}${tel}${guests}${evs.map(x=>`<p class="pin">ميعاد جاي: ${esc(x.name)}، ${dueAr(x.due)}</p>`).join('')}${body}${tail}${log}${hist}`;
+}
+/* the agenda to hand out: questions only */
+function agenda(K){
+  const seen=new Set(),out=[];
+  for(const k of K)for(const h of[k,...crew(k),...homes(k)]){const L=of(h,'them','own').filter(x=>(!x.conf||(K.length===1&&isBoss(k)))&&!seen.has(x.id+h)&&seen.add(x.id+h)),P=prime(L);if(L.length)out.push(`المطلوب من ${polite(h)}:\n`+P.map((x,i)=>{const a=asksOf(x);return`${i+1}. ${a[0]}${a.slice(1).map(l=>'\n   - '+l).join('')}`}).join('\n'))}
+  return out.length?`اجتماع ${K.map(polite).join('، ')} – ${plainDay(today())}\n\n${out.join('\n\n')}`:'';
+}
+
+/* ---- the email ---- */
+const mailOf=k=>(S.ml||={})[k]||={};
+function letter(k){
+  const W=roll(),M=mailOf(k),T=k[0]==='d'?W.T.get(k.slice(2)):null,p=pOf(k),boss=isBoss(k),own=of(k,'them','own'),team=[...homes(k),...crew(k)].flatMap(d=>of(d,'them','own'));
+  const one=new Map();for(const x of[...own,...team.filter(x=>!own.some(o=>o.id===x.id))].filter(x=>!x.conf||boss)){const q=x.id+'|'+asksOf(x).join('|'),y=one.get(q);if(y)y.by.push(x.k);else one.set(q,{...x,by:[x.k],pk:x.k===k?x.id:x.id+'@'+x.k})}
+  const C=[...one.values()].map(x=>({...x,on:M.on?.[x.pk]??(!x.far&&(x.k===k||(!own.length&&!T)))})),L=C.filter(x=>x.on),conf=L.some(x=>x.conf)||(M.b!=null&&!!M.shh);
+  const to=T?T.to:p?[p]:[],inTo=new Set(to.map(p=>p.id)),D0=new Set(T?[T.n]:bits(p?.dept)),cc=conf?[]:[...W.P.values()].filter(x=>!inTo.has(x.id)&&(x.always||bits(x.cc).some(d=>D0.has(d)))).map(x=>({p:x,on:M.cc?.[x.id]??!boss}));
+  const A=L.map(asksOf),many=L.length>1,again=L.length&&L.every(askedOn),top=a=>{const i=a[0].indexOf(':');return(i>0?a[0].slice(0,i):a[0]).replace(/[\s.،؟?]+$/,'').replace(/^متابعة\s+(?=\S)/,'')},sign=W.me?.sign||W.me?.name||'';
+  const sub=!L.length?'':'متابعة – '+(L.length<3?A.map(top).join('، و'):`${L.length} ${L.length>10?'نقطة':'نقاط'} بانتظار الرد`);
+  const txt=!L.length?'':`${to.length>3?'السادة '+callOf(k):to.length?to.map(p=>polite('p:'+p.id)).join('، '):k.slice(2)}،\nتحية طيبة،\n\n${again?'تذكير بالمتابعة السابقة، و':''}${boss?'نرجو من حضرتك الإفادة في':'نرجو الإفادة في'} ${many||A[0].length>1?'النقاط التالية':'الآتي'}:\n\n${many?A.map((a,i)=>`${i+1}. ${a[0]}${a.slice(1).map(l=>'\n   - '+l).join('')}`).join('\n'):A[0].map(l=>'- '+l).join('\n')}\n\nوشكراً،${sign?'\n'+sign:''}`;
+  return{M,C,L,to,cc,conf,sub:M.s??sub,txt:M.b??txt,own:M.s!=null||M.b!=null};
+}
+const mailsOf=a=>a.map(p=>p.email).filter(Boolean);
+function mailLink(k){const{to,cc,sub,txt}=letter(k),u=a=>a.map(encodeURIComponent).join(',').replace(/%40/g,'@'),c=mailsOf(cc.filter(x=>x.on).map(x=>x.p));return`mailto:${u(mailsOf(to))}?${c.length?'cc='+u(c)+'&':''}subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(txt.replace(/\n/g,'\r\n'))}`}
+function mailBox(k,many){
+  const{M,C,L,to,cc,conf,sub,txt,own}=letter(k),id=esc(k),no=to.filter(p=>!p.email),t=mailsOf(to).join(', '),c=mailsOf(cc.filter(x=>x.on).map(x=>x.p)).join(', ');
+  if(!C.length&&!own)return`<div class="mbx">${many?`<h3 class="bh">${esc(callOf(k))}</h3>`:''}<p class="pin">مفيش حاجة مستنية رد من ${esc(callOf(k))}. زوّد نقطة من «اجتماع» لو عايز تبعت حاجة.</p></div>`;
+  const link=mailLink(k);
+  return`<div class="mbx">${many?`<h3 class="bh">${esc(callOf(k))}</h3>`:''}<h3 class="bh">إيه اللي يدخل الميل <span class="tag">${L.length} / ${C.length}</span></h3><ul class="tck">${C.map(x=>`<li><label><input type="checkbox" data-act="mpick" data-id="${esc(x.pk)}" data-p="${id}"${x.on?' checked':''}><span>${esc(x.name)}${x.what?': '+esc(x.what):''}${x.k!==k?` <small>(${esc(x.by.map(callOf).join('، '))})</small>`:''}${askedOn(x)?` <small>اتبعت ${dm(askedOn(x))}</small>`:''}${x.conf?' <small class="wyq">سري</small>':''}</span></label></li>`).join('')}</ul>
+  ${!L.length&&!own?'<p class="pin">علّم على النقط اللي تدخل الميل، والنص يتكتب لوحده.</p></div>':`<div class="mln"><b>To</b><span dir="ltr">${esc(t)||''}</span>${t?`<button type="button" class="s" data-act="copy" data-t="${esc(t)}">انسخ</button>`:''}</div>${no.map(p=>`<p class="pin"><span class="wyq">إيميل ${esc(p.name)} مش متسجل.</span> <button type="button" class="wyp" data-act="editperson" data-id="${esc(p.id)}">زوّده</button></p>`).join('')}
+  ${conf?'<p class="pin"><span class="wyq">فيه نقطة سرية، فالميل من غير CC.</span></p>':cc.length?`<div class="mln"><b>CC</b><span class="ccs">${cc.map(x=>`<button type="button" class="pch${x.on?' on':''}" data-act="mcc" data-id="${esc(x.p.id)}" data-p="${id}" aria-pressed="${x.on}">${x.on?'✓ ':''}${esc(x.p.name)}</button>`).join('')}</span>${c?`<button type="button" class="s" data-act="copy" data-t="${esc(c)}">انسخ</button>`:''}</div>`:''}
+  <label class="mfl">العنوان<input data-keep data-act="msub" data-id="${id}" value="${esc(sub)}"></label><label class="mfl">الميل<textarea data-keep data-act="mbody" data-id="${id}">${esc(txt)}</textarea></label><p class="pin mnt"${own?'':' hidden'}>النص متعدل بإيدك، فمش بيتغير مع العلامات. <button type="button" class="wyp" data-act="mnew" data-id="${id}">اكتبه من جديد</button></p>
+  <div class="wya"><button type="button" class="p" data-act="mcopy" data-id="${id}">انسخ الميل</button><button type="button" data-act="mcopys" data-id="${id}">انسخ العنوان</button>${t?`<a class="btn" href="${esc(link)}" data-act="mlink" data-id="${id}">افتحه في برنامج الميل</a>`:''}${k[0]!=='n'?`<button type="button" data-act="msent" data-id="${id}">بعته، سجّله</button>`:''}</div></div>`}`;
+}
+async function copyText(t,msg){
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(e);e.select();try{ok=document.execCommand('copy')}catch{}e.remove()}
+  toast(ok?msg:'Copy was blocked. Press and hold the text to copy it.');return ok;
+}
+/* a point, a note of what was said: kept on the person. A department gets a page of its own the first time it needs one */
+function noteTo(k,fn){const d=docOf(k),b=d||(k[0]==='d'?{kind:'dept',name:k.slice(2),created_at:new Date().toISOString()}:null);return b?save('people',d?.id||uid(),fn(b)):Promise.resolve(false)}
+async function ptAdd(k){
+  const t=(S.dr?.['pt'+k]||'').trim();if(t.length<2)return toast('Write the point first');
+  S.dr['pt'+k]='';const e=document.querySelector(`[data-act="ptext"][data-id="${CSS.escape(k)}"]`);if(e){e.value='';e.blur()}
+  if(!await noteTo(k,d=>({...d,pts:[...(d.pts||[]),{id:uid(),t,at:today(),dn:''}]}))){S.dr['pt'+k]=t;render()}
+}
+async function lgAdd(){
+  const f='lg'+(S.who||[]).find(isThere),t=(S.dr?.[f]||'').trim(),K=(S.who||[]).filter(k=>k[0]!=='n'&&isThere(k));if(t.length<2)return toast('Write what was said first');
+  S.dr[f]='';const e=document.querySelector('[data-act="lgtext"]');if(e){e.value='';e.blur()}
+  const ok=await Promise.all(K.map(k=>noteTo(k,d=>({...d,log:[...(d.log||[]),{id:uid(),d:today(),h:S.mode||'meet',t}]}))));
+  if(ok.includes(false)){S.dr[f]=t;render()}else toast('Noted. You will see it next time.');
+}
+/* open somebody: beside the list when there is room for it, in a sheet everywhere else */
+function goWho(k){
+  document.activeElement?.blur?.();const sh=$('sheet').open;S.who=[k];S.cut=null;
+  if(S.tab==='people'&&roomy()){S.sheet=null;S.brf=false;S.stk=[];return render()}
+  if(sh&&S.sheet)S.stk=[...(S.stk||[]),{s:S.sheet}];S.sheet=S.hit=null;S.brf=true;render();
+}
+function personForm(p,from){
+  const W=roll(),name=from?.[0]==='n'?from.slice(2):'',dept=from?.[0]==='d'?from.slice(2):'';p=p||{as:name,name:name.replace(/^(?:أستاذ|[أم]\.)\s*/,''),dept};
+  openForm(p.id?'Edit person':'New person',[{k:'name',label:'Full name',v:p.name,req:true},{k:'as',label:'How you write the name in steps and emails',v:p.as,ph:'أ. فلان'},{html:'<div class="two">'},{k:'dept',label:'Department',v:p.dept},{k:'role',label:'Role or sector',v:p.role},{html:'</div><div class="two">'},{k:'email',label:'Email',type:'email',v:p.email},{k:'phone',label:'Phone',type:'tel',v:p.phone},{html:'</div>'},{k:'notes',label:'Good to know before you talk',type:'area',v:p.notes},
+    {html:`<details${p.id&&(p.is||p.always)?' open':''}><summary style="padding:11px 0;cursor:pointer;font-weight:800">More</summary><div style="display:grid;gap:12px">`},{k:'cc',label:'Copied on emails to these departments, with a comma between them',v:p.cc},{k:'always',label:'On CC in every email',type:'check',v:p.always},{k:'alias',label:'Other ways the name is written, with a comma between them',v:p.alias},{k:'is',label:'Special part',type:'select',v:p.is||'',opts:[['','None'],['boss','Takes the final decisions'],['tech','Installs and runs the machines'],['art','Makes the designs'],['me','This is me']]},{k:'sign',label:'Email signature (only for you)',v:p.sign},{html:'</div></details>'}],
+    async f=>{
+      if(f.name.length<2)return'Type the name';const live=D.people.get(p.id)||p,{sign,...r}=f,old=[live.as,live.name].filter(n=>n&&p.id&&n!==f.name&&n!==f.as&&!bits(f.alias).includes(n)); // the old way of writing it keeps its links
+      if(r.is){const o=list('people').find(x=>x.is===r.is&&x.id!==p.id);if(o)return o.name+' already has this part'}
+      const id=p.id||uid();if(!await save('people',id,{...live,...r,as:f.as||f.name,alias:[...bits(f.alias),...old].join('، '),unsure:false,...(f.is==='me'?{sign}:{}),created_at:live.created_at||new Date().toISOString()}))return'Not saved. Check your connection and try again.';
+      if(!p.id&&f.is!=='me')setTimeout(()=>goWho('p:'+id));
+    },p.id?()=>del('people',p.id):null);
+  for(const k of['name','as','dept','role','notes','cc','alias'])$('f_'+k).dir='auto';$('f_email').dir=$('f_phone').dir='ltr';$('f_notes').style.minHeight='84px';
+  $('f_dept').setAttribute('list','dlist');$('dform').insertAdjacentHTML('beforeend',`<datalist id="dlist">${[...W.T.keys()].map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`);
+}
+let RZ=0;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if(S.tab==='people'&&roomy()!==S.room&&!typing($('main')))render()},150)});
 /* ---------- link with the work page ----------
    Whichever of the two is open runs the other one inside it, out of sight. The work page works out every change itself.
    Here we only hand it the project tasks, and write back what it asks for: status, date, proof, and each project with its steps. */
@@ -1378,7 +1622,7 @@ async function folders(){
   }catch(e){if(e?.code!=='declined')toast(e?.code==='rate_limited'?'Too many downloads at once. Wait a minute and try again.':e?.message==='book'?'The product list did not load. Try again.':'The files were not made. Try again.')}
   finally{say('')}
 }
-const VIEWS={garage:vGarage,today:vToday,tasks:vTasks,projects:vProjects,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
+const VIEWS={garage:vGarage,today:vToday,tasks:vTasks,projects:vProjects,people:vPeople,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
 
 function setLights(){const t=today();const n=[...D.tasks.values()].filter(x=>x.status!=='completed'&&x.status!=='cancelled'&&x.due&&x.due<=t).length;const l=$('lights');if(!l)return;[...l.children].forEach((e,k)=>e.classList.toggle('on',k<Math.min(5,n)))}
 function drawNav(){
@@ -1386,7 +1630,7 @@ function drawNav(){
   for(const a of n.children){const on=a.hash==='#'+S.tab;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')}
 }
 function render(){
-  setLights();drawNav();drawBar();face();
+  WHO=DECK=null;setLights();drawNav();drawBar();face();
   const a=document.activeElement,fid=a?.id,pos=a?.selectionStart;
   if(fid==='jbody')return;
   const main=$('main');if(lastTab===S.tab&&typing(main)){LATE=true;return drawSheet()}
@@ -1394,7 +1638,7 @@ function render(){
   redraw(main,VIEWS[S.tab]());
   placeCars(S.carTab!==S.tab);S.carTab=S.tab;focusDraw();
   if(loaded.size===COLS.length||seen)seen=new Set(D.tasks.keys());
-  if(fid==='tsearch'){const e=$('tsearch');e?.focus();try{e.setSelectionRange(pos,pos)}catch{}}
+  if(fid==='tsearch'||fid==='psearch'){const e=$(fid);e?.focus();try{e.setSelectionRange(pos,pos)}catch{}}
   drawSheet();
 }
 /* the page can stay open for days: move the clock each minute, start fresh on a new day */
@@ -1500,12 +1744,12 @@ function txForm(t){
 }
 function taskForm(t,preset){
   const n=!t,v=!n&&t.link?.p?pv(t.link.p):null,step=v?.L.find(x=>x.id===t.link.s);
-  t=t||{ws:preset?.ws||(S.scope==='work'?'work':'personal'),status:'todo',priority:'medium',due:preset?.due??(S.view==='myday'?today():''),recur:'none'};
+  t=t||{ws:preset?.ws||(S.scope==='work'?'work':'personal'),status:'todo',priority:'medium',due:preset?.due??(S.view==='myday'?today():''),recur:'none',who:preset?.who||''};
   const recs=[['none','One and done'],['daily','Daily'],['d:2','Every 2 days'],['weekly','Weekly'],['d:10','Every 10 days'],['d:15','Every 15 days'],['monthly','Monthly']];
   if(t.recur&&!recs.some(r=>r[0]===t.recur))recs.push([t.recur,'Repeats '+recLabel(t.recur)]);
   const sec=n?S.scope!=='work'||!S.stream||S.stream==='all'?'work':S.stream==='pm'?(isPart(S.part)?S.part:'general'):S.stream:sectionOf(t)||'work';
   /* a step of a project belongs to its project: no section and no repeat of its own */
-  const shown={title:t.title||'',ws:t.ws,status:t.status,sec,priority:t.priority,due:n?t.due:eff(t),time:t.time||'',recur:t.recur||'none',proof:t.proof||'',notes:t.notes||''},alone=!step;
+  const shown={title:t.title||'',ws:t.ws,status:t.status,sec,priority:t.priority,due:n?t.due:eff(t),time:t.time||'',recur:t.recur||'none',proof:t.proof||'',notes:t.notes||'',who:t.who||''},alone=!step,P=[...roll().P.values()];
   openForm(n?'New task':step?'Edit step':'Edit task',[
     {k:'title',label:'Title',v:t.title,req:true,ph:'e.g. Call the bank (ugh)'},
     ...(step?[{html:`<div class="note">Step ${step.i+1} of ${v.L.length} in “<bdi>${esc(v.p.name)}</bdi>”<div style="margin-top:8px"><button type="button" class="s" data-act="sheet" data-id="${esc(v.p.id)}" data-s="${esc(step.id)}">Open all its steps</button></div></div>`}]:[]),
@@ -1514,6 +1758,7 @@ function taskForm(t,preset){
     {k:'time',label:'Time (optional, makes it an event)',type:'time',v:t.time},...(alone?[{k:'recur',label:'Repeats',type:'select',v:t.recur||'none',opts:recs}]:[]),{html:'</div>'},
     ...(alone?[{k:'every',label:'Or repeat every N days (overrides Repeats)',type:'number',min:1,step:1,ph:'e.g. 3'}]:[]),
     ...(t.link?[{k:'proof',label:t.status==='cancelled'?'Who decided, and when':'Proof: email, quote or signed order, with its date',v:t.proof}]:[]),
+    ...(alone&&P.length?[{k:'who',label:'With',type:'select',v:t.who||'',opts:[['','Nobody'],...P.map(p=>[p.id,p.name])]}]:[]),
     {k:'notes',label:'Notes',type:'area',v:t.notes},
     ...(alone&&!n&&t.ws==='work'&&(t.recur||'none')==='none'&&!isDone(t)?[{html:`<button type="button" class="s" data-act="planit" data-id="${esc(t.id)}" style="justify-self:start">Plan it to the end</button>`}]:[])],
     async f=>{if(f.title.length<2)return'Give it a real name (2+ letters)';const{every,...rest}=f;if(every){const k=Math.round(+every);if(!(k>=1&&k<=365))return'Repeat every 1 to 365 days';rest.recur='d:'+k}
@@ -1546,8 +1791,29 @@ document.addEventListener('click',async e=>{
     case 'stream':S.stream=id;aim();return render();
     case 'part':S.part=id;aim();return render();
     /* projects */
-    case 'sheet':if($('dlg').open)$('dlg').close();return goStep(id,el.dataset.s);
+    case 'sheet':if($('dlg').open)$('dlg').close();if($('sheet').open&&S.brf)S.stk=[...(S.stk||[]),{w:S.who,y:$('sheet').scrollTop}];S.brf=false;return goStep(id,el.dataset.s);
     case 'shut':return shutSheet();
+    case 'back':{const p=S.stk?.pop();if(!p)return shutSheet();S.hit=null;S.top=p.y||0;if(p.s){S.sheet=p.s;S.brf=false}else{S.sheet=null;S.who=p.w;S.brf=true}return render()}
+    /* people */
+    case 'who':return goWho(id);
+    case 'whocut':S.who=S.who.filter(k=>k!==id);return render();
+    case 'mode':S.mode=id;return render();
+    case 'newperson':return personForm(null,id);
+    case 'editperson':{const p=D.people.get(id);return p&&personForm(p)}
+    case 'ptadd':return ptAdd(id);
+    case 'ptdone':case 'ptcut':{const k=el.dataset.p,has=docOf(k)?.pts?.some(o=>o.id===id);if(!has)return;if(a==='ptcut'&&S.cut!==id){S.cut=id;return render()}S.cut=null;if(a==='ptdone'&&!docOf(k).pts.find(o=>o.id===id).dn)confetti(...at(el),14);
+      return noteTo(k,d=>({...d,pts:a==='ptcut'?d.pts.filter(o=>o.id!==id):d.pts.map(o=>o.id===id?{...o,dn:o.dn?'':td}:o)}))}
+    case 'lgadd':return lgAdd();
+    case 'lgcut':if(S.cut!==id){S.cut=id;return render()}S.cut=null;return noteTo(el.dataset.p,d=>({...d,log:(d.log||[]).filter(l=>l.id!==id)}));
+    case 'askedit':return t&&openForm('Questions to ask',[{html:`<div class="note" dir="auto">${esc(t.title)}</div>`},{k:'ask',label:'One question per line. To send a line to one name only, start it with that name and «:»',type:'area',v:t.ask},{k:'conf',label:'Confidential: only for whoever takes the final decision, never with a CC',type:'check',v:t.conf}],async f=>{const live=D.tasks.get(id);if(!live)return'This task was deleted';if(!await save('tasks',id,{...live,ask:rowsOf(f.ask).join('\n'),conf:f.conf}))return'Not saved. Check your connection and try again.'}),$('f_ask')&&($('f_ask').dir='rtl');
+    case 'agenda':return copyText(agenda((S.who||[]).filter(isThere)),'Agenda copied. Questions only, nothing private.');
+    case 'copy':return copyText(el.dataset.t,'Copied.');
+    case 'mcc':{const k=el.dataset.p,M=mailOf(k),c=letter(k).cc.find(x=>x.p.id===id);if(c)M.cc={...M.cc,[id]:!c.on};return render()}
+    case 'mnew':{const M=mailOf(id);M.s=M.b=null;M.shh=false;return render()}
+    case 'mcopy':return copyText(letter(id).txt,'Email copied. Paste it in your mail.');
+    case 'mcopys':return copyText(letter(id).sub,'Subject copied.');
+    case 'mlink':return void copyText(letter(id).txt,'If your mail app does not open, paste the email there. It is copied.');
+    case 'msent':{const L=letter(id);if(!L.sub.trim())return toast('Pick at least one point first');delete S.ml[id];if(await noteTo(id,d=>({...d,log:[...(d.log||[]),{id:uid(),d:td,h:'mail',t:L.sub,q:[...new Set(L.L.map(x=>x.id))]}]})))toast('Noted as sent today.');return}
     case 'proj':S.pid=S.pid===id?null:id;S.hit=S.pw=null;return render();
     case 'pf':S.pf=id;S.pg='all';S.pid=S.hit=S.pw=null;return render();
     case 'pg':S.pg=id;S.pid=S.hit=S.pw=null;return render();
@@ -1622,11 +1888,16 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='qws')S.qws=el.value;
+  if(el.dataset.act==='whoadd'&&el.value){S.who=[...new Set([...(S.who||[]).filter(isThere),el.value])];return render()}
+  if(el.dataset.act==='mpick'){const M=mailOf(el.dataset.p);M.on={...M.on,[el.dataset.id]:el.checked};return render()}
   if(el.id==='flen'){FOCUS.len=+el.value;if(!FOCUS.on)FOCUS.left=FOCUS.len*60;focusDraw()}
   if(el.dataset.act==='move'){const t=D.tasks.get(el.dataset.id);if(t)setStatus(t,el.value,el)}
   if(el.dataset.act==='gprog'){const g=D.goals.get(el.dataset.id);if(!g)return;const v=+el.value;if(v>=100&&(g.progress||0)<100)celebrate(el,'GOAL ACHIEVED! Legend status confirmed.',90);save('goals',g.id,{...g,progress:v})}
 });
-document.addEventListener('input',e=>{if(e.target.id==='tsearch'){S.q=e.target.value;render()}if(e.target.id==='qtitle')S.qt=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='tsearch'){S.q=e.target.value;render()}if(e.target.id==='qtitle')S.qt=e.target.value;
+  if(e.target.id==='psearch'){S.pq=e.target.value;render()}
+  const{act:a,id}=e.target.dataset;if(a==='ptext'||a==='lgtext')(S.dr||={})[(a==='ptext'?'pt':'lg')+id]=e.target.value;
+  if(a==='msub'||a==='mbody'){{const M=mailOf(id);if(a==='mbody'&&letter(id).conf)M.shh=true;M[a==='msub'?'s':'b']=e.target.value}const x=e.target.closest('.mbx');x.querySelector('.mnt').hidden=false;const l=x.querySelector('a.btn');if(l)l.href=mailLink(id)}});
 document.addEventListener('submit',async e=>{
   if(e.target.id==='quick'){e.preventDefault();const v=$('qtitle').value.trim();if(v.length<2){jump();say('Type a task first. I cannot read minds. Yet.');return}$('qtitle').value=S.qt='';$('qtitle').blur();await save('tasks',uid(),{title:v,...placeOf($('qws').value),status:'todo',priority:'medium',due:today(),recur:'none',created_at:new Date().toISOString()});toast('Added. Pit wall believes in you.')}
   if(e.target.id==='jform'){e.preventDefault();const b=$('jbody').value;$('jbody').blur();if(!b.trim())return toast('Write something first');await save('journal',today(),{body:b});toast('Saved. Your secrets are safe with Pit wall.')}
