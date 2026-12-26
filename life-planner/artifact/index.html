@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life Planner</title>
-<meta name="claude:search" content="A race-day personal life planner. Today opens on the day drawn as one lap of a track with timed tasks as flags, then water, Quran pages, habits, and personal and work lists. Projects run as step-by-step timelines that open the next step, link to a second page and export to Excel folders. The people page lists contacts by department with the open points waiting on each, as a brief for a meeting or a call, or as a ready email. The money page totals accounts per currency and works out what a credit card owes from its limit. Also a calendar, goals, dates, journal and focus timer.">
+<meta name="claude:search" content="A race-day personal life planner. Today opens on the day drawn as one lap with timed tasks as flags, then water, Quran pages, habits, and personal and work lists. Debrief sums up any day: what got done and what did not. Projects run as step-by-step timelines, with every product by the stage it reached this quarter and a fixed set of monthly tasks, and export to Excel. The people page turns the open points of each contact into a brief or a ready email. The money page totals accounts per currency and works out what a credit card owes. Also a calendar, goals, dates, journal and focus timer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -70,7 +70,7 @@ nav a.on{transform:skewX(-8deg)}
 .tbar{grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px;padding-block:20px 16px}
 #quick{grid-column:2;grid-row:1}#theme{grid-column:3}
 }
-@media(min-width:1000px) and (max-height:700px){.key{display:none}nav a{padding-block:5px}}@media(min-width:1000px) and (max-height:665px){nav{gap:0}nav a{padding-block:3px}}
+@media(min-width:1000px) and (max-height:920px){nav a{padding-block:5px}}@media(min-width:1000px) and (max-height:842px){.key{display:none}}@media(min-width:1000px) and (max-height:712px){nav{gap:0}nav a{padding-block:3px}}@media(min-width:1000px) and (max-height:626px){.in{gap:8px;padding-block:12px}}
 @media(min-width:1360px){.tbar{grid-template-columns:auto minmax(0,1fr) auto minmax(380px,34%);column-gap:20px}.radio{grid-column:2;grid-row:1;padding-inline-start:12px}#theme{grid-column:3}#quick{grid-column:4}}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .card{position:relative;overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:26px 18px 18px;box-shadow:0 5px 0 var(--line)}
@@ -456,6 +456,25 @@ button.tank:hover:not(:disabled),button.tank:active:not(:disabled){transform:tra
 @supports not (field-sizing:content){.mfl textarea{min-height:340px}}
 .mbx+.mbx{margin-top:26px;padding-top:6px;border-top:2px solid var(--line)}.wyu .wyq{font-weight:800}
 a.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;background:var(--soft);color:inherit;font-weight:800;text-decoration:none;box-shadow:0 4px 0 var(--line)}
+/* products by stage, his monthly set, and the day in short */
+.stq{margin-bottom:20px}.sth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:4px}.sth>b{font-size:21px;line-height:1.35;font-weight:800}.sth .seg{margin:0}.sth .seg button{min-height:44px}.sth .wyi{font-size:15px}.sth .tag{font-size:14px}
+.sqh{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:6px 0;background:none;box-shadow:none;border-radius:4px;text-align:start;font-size:16px}.sqh::after{content:"";width:8px;height:8px;margin-inline-start:auto;margin-inline-end:4px;border:solid var(--mute);border-width:0 3px 3px 0;transform:rotate(45deg)}.sqh[aria-expanded=true]::after{transform:translateY(4px) rotate(225deg)}
+.sql{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 28px}
+.sqr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;padding:9px 0;background:none;box-shadow:none;border-radius:0;border-bottom:2px dashed var(--line);text-align:start;font-size:15px;line-height:1.45}.sqr b{font-weight:800}.sqr span{color:var(--mute);font-weight:700;font-size:14px}.sqr b,.sqr span{overflow-wrap:anywhere}
+.sqr:hover b,.mot:hover b{text-decoration:underline;text-underline-offset:4px}.sqh:active:not(:disabled),.sqr:active:not(:disabled),.rcr:active:not(:disabled),.mot:active:not(:disabled){box-shadow:none}
+.stq>.pin{margin:12px 0 0;font-size:14px}
+.rch{margin:0 0 16px;padding:10px 14px 6px;border:2px solid var(--line);border-radius:10px}.rch .bh{margin:0 0 2px}
+.rcr{display:grid;gap:6px;width:100%;padding:9px 0;background:none;box-shadow:none;border-radius:0;text-align:start;font-size:15px;line-height:1.45}.rcr+.rcr{border-top:2px dashed var(--line)}.rcr>span:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}.rcr b{font-weight:800}.rcr small{font-size:14px;font-weight:600;color:var(--mute);overflow-wrap:anywhere}
+.prl li{padding-bottom:8px}.prl .chk{cursor:default}.prl li>div{min-height:44px}.prl li:not(.d) .chk{color:var(--mute);font-size:14px}.prl li:not(.d):not(.n) b{color:var(--mute)}.prl .n .chk{color:var(--ink)}.pro{margin-top:6px}.pro .wyp{padding:4px 0;font-weight:700}
+.mor{display:flex;align-items:center;gap:6px;border-bottom:2px dashed var(--line)}.mot{flex:1;display:grid;gap:0;padding:9px 0;background:none;box-shadow:none;border-radius:0;text-align:start;font-size:16px;line-height:1.45}.mot b{font-weight:800;overflow-wrap:anywhere}.mot small{font-size:14px;font-weight:600;color:var(--mute)}.mot .wyq{font-weight:800}
+.mor .chk,.dbl .chk{position:relative;isolation:isolate;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:16px;font-weight:800;margin-inline-start:-7px}.mor .chk::before,.dbl .chk::before{content:"";position:absolute;z-index:-1;inset:7px;border:3px solid var(--grape);border-radius:50%;background:var(--panel)}.dbl .chk.on::before{border-color:var(--mint);background:var(--mint)}.dbl span.chk{animation:none}.dbl .chk.off{color:var(--mute)}.dbl .chk.off::before{border-color:light-dark(#c3c9d5,#414958)}
+.dbr{display:grid;gap:18px;align-items:start}.dbn{display:flex;align-items:center;justify-content:space-between;gap:10px}.dbn b{font-size:21px;font-weight:800;text-align:center}.dbn :disabled{opacity:.35}
+.dbs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:12px 0 14px}.dbs p{margin:0;font-size:17px;font-weight:700;color:var(--mute)}.dbs p b{margin-inline-end:3px;font:italic 800 42px/1 "Barlow Condensed",system-ui,sans-serif;color:var(--ink)}
+.dbp{flex:1 1 100%;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.dbp i{display:block;height:100%;border-radius:5px;background:var(--mint)}
+.dbh{display:flex;flex-wrap:wrap;gap:8px}.dbc{padding:4px 11px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:700}.dbc.on{background:color-mix(in srgb,var(--mint) 30%,var(--panel))}
+.dbe{list-style:none;margin:12px 0 0;padding:0;font-size:15px}.dbe li{padding:4px 0;overflow-wrap:anywhere}.dbe b{font-weight:800;color:var(--mute);margin-inline-end:4px}.dbr .pin{margin:12px 0 0}
+.dbl{list-style:none;margin:0;padding:0}.dbl li{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:2px dashed var(--line)}.dbl li>div{flex:1;display:grid;gap:0;overflow-wrap:anywhere}.dbl .wyn-t{padding:4px 0;font-size:16px;line-height:1.45;font-weight:700;text-align:right}.dbl small{font-size:14px;line-height:1.4;color:var(--mute)}.dbl small .wyq{font-weight:700}.dbl button.s{flex:none;min-height:44px;box-shadow:none}.dbr .bh{margin:14px 0 4px}
+@container pit (min-width:900px){.dbr{grid-template-columns:repeat(2,minmax(0,1fr))}.dbr>:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -502,6 +521,7 @@ a.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10p
 {
 const TABS=[
   ['today','Today','M5 21V4h13l-3 4 3 4H5'],
+  ['debrief','Debrief','M9 4h6v3H9zM9 5H5v15h14V5h-4M8.500 11.500l1.500 1.500 3-3M8.500 17h7'],
   ['calendar','Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
   ['tasks','Tasks','M4 6l2 2 3-4M4 13l2 2 3-4M5 19h3M13 6h7M13 13h7M13 19h7'],
   ['projects','Projects','M4 4h7v5H4zM13 15h7v5h-7zM7.500 9v8.500H13'],
@@ -624,6 +644,7 @@ async function boot(){
       status();render();if(c==='tasks'||c==='projects'){linkStart();linkPush()}
     },err=>{lastErr='Sync stopped ('+err.code+')';db=null;status()});
   }
+  db.doc('book/stages').onSnapshot(s=>{STGOK=!s.metadata?.fromCache;if(s.exists)STG=s.data();else if(STGOK)STG=null;render()},()=>{STGOK=false});
   db.doc('link/work').onSnapshot(s=>{const d=s.exists?s.data():{};LK.k=d.k||'';LK.at=d.at||'';linkStart();linkPush()},()=>{});
   status();render();
 }
@@ -631,17 +652,21 @@ async function boot(){
 /* ---------- domain ---------- */
 const isDone=t=>t.status==='completed'||t.status==='cancelled';
 const overdue=t=>!isDone(t)&&t.due&&t.due<today();
+/* A monthly task can keep a day of the month (t.mday). t.on is the day its turn fell on, so moving one turn never moves the ones after it.
+   Work never lands on a Friday: it takes the Saturday, or the day before when the month ends there. */
+const onDay=(y,m,a,work)=>{const end=new Date(y,m+1,0).getDate(),d=new Date(y,m,Math.min(a,end));if(work&&d.getDay()===5)d.setDate(d.getDate()+(d.getDate()<end?1:-1));return d};
+const isFix=t=>t.recur==='monthly'&&t.mday>0,stepOf=t=>isFix(t)?d=>d.setTime(+onDay(d.getFullYear(),d.getMonth()+1,t.mday,t.ws==='work')):recStep(t.recur),turnOf=t=>parse(isFix(t)&&t.on||t.due);
 const recStep=r=>{if(!r||r==='none')return null;if(r==='daily')return d=>d.setDate(d.getDate()+1);if(r==='weekly')return d=>d.setDate(d.getDate()+7);if(r==='monthly')return d=>d.setMonth(d.getMonth()+1);const m=/^d:(\d+)$/.exec(r);if(m){const n=+m[1];return d=>d.setDate(d.getDate()+n)}return null};
 const recLabel=r=>r==='daily'?'daily':r==='weekly'?'weekly':r==='monthly'?'monthly':/^d:\d+$/.test(r||'')?'every '+r.slice(2)+' days':'';
-function nextDue(t){const st=recStep(t.recur);if(!st||!t.due)return null;const d=parse(t.due),lim=today();let g=0;do{st(d);g++}while(key(d)<=lim&&g<800);return key(d)}
-function projected(t,from,to){const st=recStep(t.recur);if(!st||!t.due||isDone(t))return[];const d=parse(t.due),out=[];let g=0;while(g++<400){st(d);const k=key(d);if(k>to)break;if(k>=from&&k>today())out.push(k)}return out}
+function nextDue(t){const st=stepOf(t);if(!st||!t.due)return null;const d=turnOf(t),lim=today();let g=0;do{st(d);g++}while(key(d)<=lim&&g<800);return key(d)}
+function projected(t,from,to){const st=stepOf(t);if(!st||!t.due||isDone(t))return[];const d=turnOf(t),out=[];let g=0;while(g++<400){st(d);const k=key(d);if(k>to)break;if(k>=from&&k>today())out.push(k)}return out}
 async function setStatus(t,st,el){
-  const was=t.status,won=st==='completed'&&was!=='completed',step=!!t.link?.p;
+  const was=t.status,won=st==='completed'&&was!=='completed',step=!!t.link?.p,next=won||(st==='cancelled'&&isFix(t)&&!isDone(t));
   if(won)celebrate(el,pick(WINS),46);
   const job=save('tasks',t.id,{...t,status:st,completed_at:st==='completed'?new Date().toISOString():null});
   if(step)await stepTurn(D.tasks.get(t.id),was);
   if(!await job)return false;
-  if(won&&!step){const n=nextDue(t);if(n){const id=uid();await save('tasks',id,{...bare(t),id,status:'todo',due:n,top:null,completed_at:null,created_at:new Date().toISOString()});toast('It is back! Next one on '+fmtDay(n))}}
+  if(next&&!step){const n=nextDue(t);if(n&&!hasTurn(t,n)){const id=uid();await save('tasks',id,{...turn(t,n),id});toast((won?'It is back! Next one on ':'Skipped this time. Next one on ')+fmtDay(n))}}
   if(won&&t.ws==='work')await pullForward();
   return true;
 }
@@ -1216,7 +1241,7 @@ function wyStep(v,x){
 function wyLine(v,sheet){
   const{p,L}=v,id=esc(p.id),head=L.findIndex(x=>x.st<2),fold=!v.over&&head>3&&S.hist!==p.id,show=(fold?L.slice(head-1):L).filter(x=>!p.stop||x.st>1),notes=(p.note||'').split('\n').filter(Boolean);
   const sum=p.stop?`اتقفل بقرار${p.sd?' '+dm(p.sd):''}: ${esc(p.stop)}`:v.over?'خلص بالكامل.':`باقي ${steps(v.left.length)}. ${v.end?`الإقفال متوقع ${dm(v.end)}.${v.gaps?` ولسه ناقص ميعاد ${steps(v.gaps)} قبله.`:''}`:`ميعاد الإقفال ناقص: ${steps(v.gaps)} من غير مدة أو ميعاد.`}`;
-  return `<div class="wyt"><div>${sheet&&S.stk?.length?'<button type="button" class="wyc" data-act="back" aria-label="Back">→</button>':''}<b>${esc(p.name)}</b>${sheet?'<button type="button" class="wyc" data-act="shut" aria-label="Close">×</button>':''}</div>${wyBar(v)}</div><p class="wyu">${sum}</p>
+  return `<div class="wyt"><div>${sheet&&S.stk?.length?'<button type="button" class="wyc" data-act="back" aria-label="Back">→</button>':''}<b>${esc(p.name)}</b>${sheet?'<button type="button" class="wyc" data-act="shut" aria-label="Close">×</button>':''}</div>${wyBar(v)}</div><p class="wyu">${sum}</p>${reach(v)}
   <ol class="wyl">${head>3&&!v.over?`<li class="f"><i></i><button type="button" class="wyp" data-act="hist" data-id="${id}" aria-expanded="${!fold}">${fold?`اللي خلص قبل كده: ${steps(head-1)}`:'اخفي اللي خلص'}</button></li>`:''}${show.map(x=>wyStep(v,x)).join('')}<li class="end${v.over?' d':''}${S.hit===p.id+'/end'?' hit" tabindex="-1':''}"><i></i><div><b>${v.over&&!p.stop?'خلص المشروع':'خلص لما'}</b><small>${p.goal?esc(p.goal):'<span class="wyq">ناقص</span>'}</small></div></li></ol>
   ${notes.length?`<div class="wyo">${notes.map(n=>n.startsWith(LACK)?`<p class="wyq">${esc(n)}</p>`:`<p>${esc(n)}</p>`).join('')}</div>`:''}<div class="wya"><button type="button" class="s" data-act="editproj" data-id="${id}">عدّل المشروع وخطواته</button></div>`;
 }
@@ -1233,11 +1258,11 @@ function redraw(box,html){
   if(k)box.querySelector(k)?.focus({preventScroll:true});
 }
 function drawSheet(){
-  const d=$('sheet'),v=S.sheet?pv(S.sheet):null,b=!v&&S.brf?brief(true):'';
+  const d=$('sheet'),v=S.sheet?pv(S.sheet):null,r=!v&&S.prd?prods().get(S.prd):null,b=v?'':r?prdLine(r):S.brf?brief(true):'';
   if(!v&&!b){if(d.open)d.close();return}
   if(d.open&&typing(d)){LATE=true;return}
-  const at=v?'p/'+S.sheet:'w/'+S.who[0],fresh=d.dataset.at!==at;d.dataset.at=at;d.setAttribute('aria-label',v?'Project steps':'What is open with this person');
-  redraw(d,`<div class="wyb${v?'':' bf'}" dir="rtl">${v?wyLine(v,true):b}</div>`);if(!d.open)d.showModal();if(fresh)d.scrollTop=S.top||0;S.top=0;
+  const at=v?'p/'+S.sheet:r?'r/'+S.prd:'w/'+S.who[0],fresh=d.dataset.at!==at;d.dataset.at=at;d.setAttribute('aria-label',v?'Project steps':r?'Stages of this product':'What is open with this person');
+  redraw(d,`<div class="wyb${v||r?'':' bf'}" dir="rtl">${v?wyLine(v,true):b}</div>`);if(!d.open)d.showModal();if(fresh)d.scrollTop=S.top||0;S.top=0;
 }
 /* date and proof are saved in place, without a form */
 function keepField(e,left){
@@ -1249,10 +1274,10 @@ function keepField(e,left){
 document.addEventListener('focusout',e=>{if(e.target.dataset?.keep===undefined)return;keepField(e.target,true);afterTap(()=>{if(LATE){LATE=false;render()}})});
 document.addEventListener('keydown',e=>{const d=e.target.dataset;if(e.key!=='Enter'||d?.keep===undefined||e.target.tagName==='TEXTAREA')return;if(d.act==='ptext'){e.preventDefault();ptAdd(d.id)}else e.target.blur()});
 document.addEventListener('mousedown',e=>{if(e.target.closest?.('[data-act=ptadd],[data-act=lgadd]'))e.preventDefault()});
-$('sheet').addEventListener('close',()=>{if($('sheet').open)return;const f=$('sheet').querySelector('input[data-act=proof]');if(f)keepField(f,true);S.sheet=S.hit=null;S.brf=false;S.stk=[];$('sheet').dataset.at=''});
+$('sheet').addEventListener('close',()=>{if($('sheet').open)return;const f=$('sheet').querySelector('input[data-act=proof]');if(f)keepField(f,true);S.sheet=S.prd=S.hit=null;S.brf=false;S.stk=[];$('sheet').dataset.at=''});
 /* forget the project first: a snapshot that lands while the sheet is closing must not open it again */
-const shutSheet=()=>{S.sheet=null;S.brf=false;$('sheet').close()};
-$('sheet').addEventListener('cancel',()=>{S.sheet=null;S.brf=false});
+const shutSheet=()=>{S.sheet=S.prd=null;S.brf=false;$('sheet').close()};
+$('sheet').addEventListener('cancel',()=>{S.sheet=S.prd=null;S.brf=false});
 $('sheet').addEventListener('click',e=>{if(e.target===e.currentTarget)shutSheet()});
 addEventListener('hashchange',()=>{if($('sheet').open)shutSheet()});
 function wyCard(v,on,auto){
@@ -1267,7 +1292,7 @@ function vProjects(){
   const rows=V.filter(v=>is(v,f,g)||v.p.id===held).sort(by),pick=rows.find(v=>v.p.id===S.pid),cap=f==='all'?3:f==='PM'&&g==='all'?5:1e3; // a short list: the nearest ones first, the rest one tap away
   const groups=(f==='done'?[['done','Finished','work',rows]]:SECTIONS.slice(1).map(([k,l,c])=>[k,l,c,rows.filter(v=>partOf(v.p)===k)])).filter(x=>x[3].length).map(([k,l,c,r])=>{const big=r.length>cap+1,all=!big||S['pg_'+k];return{k,l,c,big,all,n:r.length,r:all?r:r.filter((v,i)=>i<cap||v===pick)}});
   let first=!pick;const card=v=>{const auto=first;first=false;return wyCard(v,v===pick,auto)},lines=groups.reduce((a,x)=>a+1+x.r.length+x.big,0);
-  return `<div class="wybar"><div>${segs('pf',f,[['all','All projects',n('all')],['PM','PM',n('PM')],['BD','BD',n('BD')],['done','Finished',n('done')]])}${f==='PM'?segs('pg',g,[['all','All PM',n('PM')],...PARTS.map(([k,l])=>[k,l,n('PM',k)])]):''}</div><div class="wyx"><button type="button" class="p nb" data-act="newproj">New project</button><button type="button" class="nb" data-act="folders" id="fold"${FOLD?' disabled':''}>${FOLD||'Excel folders'}</button></div></div>
+  return `<div class="wybar"><div>${segs('pf',f,[['all','All projects',n('all')],['PM','PM',n('PM')],['BD','BD',n('BD')],['done','Finished',n('done')]])}${f==='PM'?segs('pg',g,[['all','All PM',n('PM')],...PARTS.map(([k,l])=>[k,l,n('PM',k)])]):''}</div><div class="wyx"><button type="button" class="p nb" data-act="newproj">New project</button><button type="button" class="nb" data-act="folders" id="fold"${FOLD?' disabled':''}>${FOLD||'Excel folders'}</button></div></div>${f==='PM'&&(g==='all'||g==='product')?stageCard():f==='BD'?monthCard():''}
   ${rows.length?`<div class="wyg" style="grid-template-rows:repeat(${lines},auto) 1fr">${groups.map(x=>`<h2 class="wyk">${x.l} <span class="tag ${x.c}">${x.n}</span></h2>${x.r.map(card).join('')}${x.big?`<button type="button" class="s more wyz" data-act="more" data-id="pg_${x.k}">${x.all?'Show less':'Show all '+x.n}</button>`:''}`).join('')}</div>`:`<div class="card"><div class="empty">${f==='done'?'No project has crossed the line yet.':V.length?'Nothing open here.':'Your projects arrive with the first link to the work page.'}</div></div>`}${linkBar()}`;
 }
 /* the steps as text: one per line, then between bars who, what closes it, and how many days after the one before it, or a fixed date */
@@ -1533,12 +1558,162 @@ function personForm(p,from){
   $('f_dept').setAttribute('list','dlist');$('dform').insertAdjacentHTML('beforeend',`<datalist id="dlist">${[...W.T.keys()].map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`);
 }
 let RZ=0;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if(S.tab==='people'&&roomy()!==S.room&&!typing($('main')))render()},150)});
+/* ---------- how far each product got ----------
+   One document, book/stages, made from his product tracker: the names of the stages, the ones behind each product with their dates, and where it stands.
+   It lives beside the projects, never inside them, because the work page replaces a project as a whole. From the first step he closes here, the stage follows the project by itself. */
+let STG=null,STGOK=false,PRD=null;
+const STNO={concept:1,pick:1,study:2,advice:2,slot:2,ok:3,reg:3,brief:3,cap:3,trade:3,recipe:4,trial:4,taste:4,sample:4,market:4,board:5,samok:5,facts:6,label:6,size:7,design:7,desok:7,file:7,buy:7,shelf:7,price:8,cost:8,fore:9,quote:10,order:10,packq:10,packo:10,supply:10,pack:10,bags:10,cover:10,raw:10,pouch:11,status:11,arrive:11,install:11,check:11,hand:11,spec:11,first:11,code:12,launch:12,review:13,decide:13};
+/* any other step is placed by its words. The first ones also say it in words of their own */
+const STWORD=[[7,/القرار النهائي|رأي الفريق/,'اعتماد التصميم'],[5,/موافقة الفريق/,'موافقة الفريق'],[8,/قرار الماكينة/,'قرار الماكينة'],[7,/تصميم|استيكر|طباعة/],[5,/اعتماد|موافقة/],[4,/تجرب|تجارب|عين|طعم|تذوق|وصفة|ريسبي/],[6,/قيم|باركود|صلاحية|جودة/],[8,/سعر|تسعير|تكلفة/],[9,/forecast|توقع/i],[12,/تكويد|إطلاق/],[10,/توريد|أمر|شراء|خام|عبو/],[11,/مكنة|ماكينة|تركيب|إنتاج|مصنع|معدات/],[2,/دراسة|سوق|منافس/],[13,/مراجعة/],[3,/وصف|قرار|brief/i]];
+const STSAY=['','الفكرة','دراسة السوق','وصف المنتج','التجارب','اعتماد الإدارة العليا','الجودة والقيم الغذائية','التصميم','التسعير','الـ Forecast','التوريد','جاهزية المصنع','التكويد والتوريد للعملاء','مراجعة 90 يوم'];
+const STEPSAY={ok:'تأكيد البدء',reg:'تسجيله في الشيت',trade:'قرار القطاع التجاري',size:'الحجم والعبوة',recipe:'الوصفة',board:'رد الإدارة العليا',facts:'القيم الغذائية',file:'ملف الطباعة',cover:'توريد الغلاف',raw:'توريد الخام',arrive:'انتظار المكنة',pouch:'انتظار المكنة'};
+const stWord=x=>STWORD.find(r=>r[1].test(x.t))||[0],stNo=x=>STNO[x.id]||stWord(x)[0],stSay=x=>STEPSAY[x.id]||stWord(x)[2]||STSAY[stNo(x)]||x.t;
+/* where every product stands now. no: its stage, say: the same in a few words, now: the stages with something open, d: the ones behind it, off: the ones it did not need */
+function prods(){
+  if(PRD)return PRD;PRD=new Map();const V=new Map(),seen=p=>V.has(p)?V.get(p):V.set(p,pv(p)).get(p);
+  for(const x of STG?.items||[]){
+    const v=x.p?seen(x.p):null,open=v&&!v.over?v.opens:[],on=open.map(stNo).filter(Boolean),was=STG.c0?.[x.p]||[],shut=v?v.L.filter(s=>s.st>1&&!was.includes(s.id)):[],d={...x.d},off=new Set();
+    for(const s of shut){const n=stNo(s);if(!n||v.left.some(y=>stNo(y)===n))continue;if(s.st===3){if(!(n in d))off.add(n)}else{off.delete(n);if(!(n in d)||s.dt>d[n])d[n]=s.dt||''}}
+    /* what the tracker says holds until the project is past that point */
+    const past=shut.some(s=>stNo(s)===x.at)&&!on.includes(x.at),end=x.at>STSAY.length-1;let no=x.at,say=x.t,cur=[x.at],own=true;
+    if(v?.over||end){cur=[];own=false;no=v?.p.stop?0:STSAY.length;say=v?.p.stop?'اتقفل بقرار':'خلص كل المراحل'}
+    else if(shut.length&&(past||Math.max(0,...on)>=x.at)){const h=open.length?open:v.left.slice(0,1);own=false;cur=h.map(stNo).filter(Boolean);no=cur.length?Math.min(...cur):x.at;say=[...new Set(h.map(stSay))].join(' + ')}
+    const now=new Set([...cur,...on]);for(const n of now){delete d[n];off.delete(n)}
+    PRD.set(x.id,{x,v,open,no,say,own,now,d,off});
+  }
+  return PRD;
+}
+const isQ=g=>/^\d{4}-\d$/.test(g),qName=g=>`الربع ${['','الأول','التاني','التالت','الرابع'][+g[5]]} ${g.slice(0,4)}`,GSAY={live:'نزلت السوق',run:'قيد التنفيذ',study:'دراسة ومستنية مكن',later:'مؤجلة',off:'اتقفلت بقرار'};
+/* the quarter he works on: the nearest one with a plan. Whatever is still open from before it comes along */
+function qNow(){const d=new Date(),n=d.getFullYear()+'-'+(Math.floor(d.getMonth()/3)+1),Q=[...new Set(STG.items.map(x=>x.g).filter(isQ))].sort();return Q.find(q=>q>=n)||Q[Q.length-1]||''}
+const groupOf=(r,q)=>!r.no?'off':r.x.g===q?q:r.no>12||r.x.g==='live'?'live':isQ(r.x.g)&&r.x.g<q?'run':r.x.g;
+/* a name and its stage, nothing else */
+function stageCard(){
+  if(!STG?.items?.length)return'';
+  const q=qNow(),all=S.sq==='all',G=new Map(),R=[...prods().values()],near=R.filter(r=>['run',q].includes(groupOf(r,q))),plain=R.filter(r=>!r.x.meal);
+  for(const r of all?plain:near){const g=groupOf(r,q);(G.get(g)||G.set(g,[]).get(g)).push(r)}
+  const say=g=>!all&&g===q?'خطة الربع':!all&&g==='run'?'مكمّلة من قبل الربع':isQ(g)?qName(g):STG.say?.[g]||GSAY[g]||g,order=all?['live',q,'run',...[...G.keys()].filter(g=>isQ(g)&&g>q).sort(),'study','later','off']:[q,'run'];
+  return`<section class="card stq" dir="rtl"><div class="sth"><b>${all?'المنتجات العادية وصلت لحد فين':'منتجات '+qName(q)}</b>${segs('sq',all?'all':'q',[['q','منتجات الربع',near.length],['all','كل المنتجات العادية',plain.length]])}</div>
+  ${order.filter(g=>G.get(g)?.length).map(g=>{const l=G.get(g).sort((a,b)=>b.no-a.no),flip=S['sg_'+g],shut=g==='later'?!flip:!!flip;return`<button type="button" class="sqh" data-act="more" data-id="sg_${esc(g)}" aria-expanded="${!shut}"><span>${esc(say(g))}</span><span class="tag">${l.length}</span></button>${shut?'':`<div class="sql">${l.map(r=>`<button type="button" class="sqr" data-act="prd" data-id="${esc(r.x.id)}"><b>${esc(r.x.n)}</b><span>${esc(r.say)}</span></button>`).join('')}</div>`}`}).join('')}
+  <p class="pin">من شيت المنتجات بتاريخ ${dm(STG.asOf)}. بعدها المرحلة بتتحرك لوحدها مع كل خطوة بتقفلها.</p></section>`;
+}
+const stBar=r=>`<span class="wys" role="img" aria-label="${Object.keys(r.d).length} of ${STG.names.length} stages behind it">${STG.names.map((_,i)=>`<i class="${i+1 in r.d?'d':r.now.has(i+1)?'n':''}"></i>`).join('')}</span>`;
+const behind=r=>Object.keys(r.d).map(Number).sort((a,b)=>a-b).map(n=>esc(STSAY[n])+(r.d[n]?' '+dm(r.d[n]):'')).join('، ');
+/* inside the project: each of its products, and what is already behind it */
+function reach(v){
+  const L=STG?[...prods().values()].filter(r=>r.x.p===v.p.id):[],one=L.length===1;if(!L.length)return'';
+  return`<div class="rch"><h3 class="bh">وصل لحد فين</h3>${L.map(r=>`<button type="button" class="rcr" data-act="prd" data-id="${esc(r.x.id)}"><span>${one?`<b>${esc(r.say)}</b>`:`<b>${esc(r.x.n)}</b><span class="wyi">${esc(r.say)}</span>`}</span>${stBar(r)}${L.length<4?`<small>خلص: ${behind(r)||'لسه ولا مرحلة'}</small>`:''}</button>`).join('')}</div>`;
+}
+/* one product, stage by stage, from the idea to the 90 day review */
+function prdLine(r){
+  const{x,v,open,now,d,off}=r,last=Math.max(0,...now),q=isQ(x.g)?qName(x.g):STG.say?.[x.g]||GSAY[x.g]||'',size=STG.names.length;
+  const row=(t,i)=>{
+    const n=i+1,on=now.has(n),ok=n in d,O=open.filter(s=>stNo(s)===n);
+    const at=O.map(s=>`<div class="pro"><button type="button" class="wyp" data-act="sheet" data-id="${esc(v.p.id)}" data-s="${esc(s.id)}">${esc(s.t)}</button><small>${s.w?'مستني '+esc(s.w):'عليك'} · <span class="${s.due&&s.due<today()?'wyq':''}">${dueAr(s.due,s.r?.status==='waiting'||(!s.r&&s.y))}</span></small></div>`).join('');
+    const say=ok?`<small>${d[n]?'خلصت '+dm(d[n]):'خلصت، من غير تاريخ في الشيت'}</small>`:on?`${r.own&&n===x.at&&x.t!==STSAY[n]?`<p>${esc(x.t)}</p>`:''}${at}${x.due&&n===x.at?`<small>ميعادها ${dm(x.due)}</small>`:''}`:off.has(n)?'<small>مش لازمة</small>':n<last?'<small>مش متسجل إنها خلصت</small>':'';
+    return`<li class="${ok?'d':on?'n':''}"><span class="chk ${ok?'on':''}" aria-hidden="true">${ok?'✓':n}</span><div class="${on?'wyn':''}"><b>${esc(t)}</b>${say}</div></li>`;
+  };
+  return`<div class="wyt"><div>${S.stk?.length?'<button type="button" class="wyc" data-act="back" aria-label="Back">→</button>':''}<b>${esc(x.n)}</b><button type="button" class="wyc" data-act="shut" aria-label="Close">×</button></div>${stBar(r)}</div>
+  <p class="wyu">${now.size?'دلوقتي: ':''}${esc(r.say)}. خلص <bdi>${Object.keys(d).length}</bdi> من <bdi>${size}</bdi>.</p>
+  <ol class="wyl prl">${STG.names.map(row).join('')}</ol>
+  <div class="wyo">${q?`<p>${esc(q)}</p>`:''}${x.s?`<p>في الشيت بتاريخ ${dm(STG.asOf)}: ${esc(x.s)}</p>`:''}${v?'':'<p>مالوش مشروع بخطوات، فمرحلته بتتقفل من هنا.</p>'}</div>
+  <div class="wya">${v?`<button type="button" class="s" data-act="sheet" data-id="${esc(v.p.id)}" data-s="${esc(headOf(v)?.id||'end')}">افتح خطوات المشروع</button>`:`${now.size?`<button type="button" class="p" data-act="stdone" data-id="${esc(x.id)}">خلصت المرحلة دي</button>`:''}${x.u?.length?`<button type="button" class="s" data-act="stback" data-id="${esc(x.id)}">رجّع آخر مرحلة</button>`:''}`}</div>`;
+}
+/* a product without a project moves by hand: close the stage it is on, or take the last one back */
+async function stageTurn(id,back,el){
+  const x=STG?.items.find(i=>i.id===id);if(!x)return;if(!db||!STGOK)return toast('Still loading. Try again in a moment.');
+  const u=[...(x.u||[])],size=STG.names.length;let now;
+  if(back){const o=u.pop();if(!o)return;now={...x,...o,u}}
+  else{const d={...x.d,[x.at]:today()};let n=x.at+1;while(n<=size&&n in d)n++;u.push({at:x.at,t:x.t,d:x.d});now={...x,at:n,t:STSAY[n]||'',d,u};celebrate(el,pick(WINS),30)}
+  const old=STG,items=STG.items.map(i=>i.id===id?now:i),mine=STG={...STG,items};pending++;status();render();
+  try{await db.doc('book/stages').update({items})}catch(e){if(STG===mine)STG=old;render();toast('Could not save: '+(e?.message||e?.code||'error'))}finally{pending--;status()}
+}
+
+/* ---------- his fixed monthly work ----------
+   Every monthly task in BD, with the day it is due. Closing one opens the next month by itself. */
+function monthCard(){
+  const td=today(),mo=td.slice(0,7),G=new Map();
+  for(const t of list('tasks'))if(t.recur==='monthly'&&!t.link?.p&&streamOf(t)==='bd'){
+    const k=t.title.trim(),g=G.get(k)||G.set(k,{t:null,last:''}).get(k);
+    if(!isDone(t)){if(!g.t||(t.due||'9')<(g.t.due||'9'))g.t=t}else{const d=doneDay(t);if(d>g.last)g.last=d}
+  }
+  const L=[...G.values()].filter(g=>g.t).sort((a,b)=>(a.t.due||'9').localeCompare(b.t.due||'9'));if(!L.length)return'';
+  const now=L.filter(g=>g.t.due&&g.t.due.slice(0,7)<=mo).length,did=L.filter(g=>g.last.slice(0,7)===mo).length;
+  return`<section class="card stq" dir="rtl"><div class="sth"><b>شغل كل شهر</b><span class="wyi">${[did?`خلص <bdi>${did}</bdi> الشهر ده`:'',now?`باقي <bdi>${now}</bdi> الشهر ده`:L[0].t.due?'أول ميعاد '+dueAr(L[0].t.due):''].filter(Boolean).join('، ')}</span></div>
+  <div class="sql">${L.map(({t,last})=>`<div class="mor"><button type="button" class="chk" data-act="toggle" data-id="${esc(t.id)}" aria-label="Mark as done: ${esc(t.title)}"></button><button type="button" class="mot" data-act="edit" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><small><span class="${overdue(t)?'wyq':''}">${dueAr(t.due)}</span>${t.mday?` · كل شهر يوم <bdi>${t.mday}</bdi>`:''}${last?` · آخر مرة ${dm(last)}`:''}</small></button></div>`).join('')}</div></section>`;
+}
+
+/* ---------- the day in short ----------
+   What got done and what did not, for today or any day behind it. Done comes from the tasks themselves. What was on the list of a day is kept in days/{date},
+   because a task that moves to another day leaves no trace in itself. */
+const DY=new Map();let DYT=0;
+const doneDay=t=>t.status==='completed'&&t.completed_at?key(new Date(t.completed_at)):'',clockOf=iso=>{const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())};
+/* a day behind us is read once. Today stays open, so another device adds to the same list */
+function dayRead(k){
+  if(DY.has(k)||!db)return;const r={list:null,ok:false};DY.set(k,r);let off=null;
+  off=db.doc('days/'+k).onSnapshot(s=>{const old=!!s.metadata?.fromCache;if(old&&!s.exists)return;r.list=s.exists?s.data().list||[]:null;r.ok=!old;if(r.ok&&k<today())setTimeout(()=>off?.());render()},()=>{r.ok=false;r.bad=true;if(S.tab==='debrief')render()});
+}
+function dayKeep(){
+  const td=today();if(!db||!loaded.has('tasks')||!loaded.has('projects'))return;dayRead(td);
+  const fresh=()=>{const r=DY.get(td);if(!r?.ok)return null;const has=new Set((r.list||[]).map(x=>x.i)),add=dayStats().mine.filter(t=>!has.has(t.id));return add.length?[...(r.list||[]),...add.map(t=>({i:t.id,t:t.title.slice(0,140),d:t.due||''}))]:null};
+  if(DYT||!fresh())return;
+  DYT=setTimeout(async()=>{DYT=0;const l=td===today()&&fresh();if(!l)return;try{await db.doc('days/'+td).set({date:td,at:new Date().toISOString(),list:l})}catch{const r=DY.get(td);if(r)r.ok=false}},2500);
+}
+function dayBook(k){
+  const live=k===today(),r=DY.get(k),all=list('tasks'),done=all.filter(t=>doneDay(t)===k).sort((a,b)=>a.completed_at.localeCompare(b.completed_at)),L=new Map();
+  if(live)for(const t of dayStats().mine)L.set(t.id,t);
+  for(const x of r?.list||[]){const t=D.tasks.get(x.i);if(t)L.set(t.id,t)}
+  if(!live&&!r?.list)for(const t of all)if(t.due&&t.due<=k&&t.created_at&&key(new Date(t.created_at))<=k&&t.status!=='cancelled'&&(!isDone(t)||doneDay(t)>k))L.set(t.id,t);
+  return{done,left:sortT([...L.values()].filter(t=>t.status!=='completed'||doneDay(t)>k)),kept:live||!!r?.list,wait:!live&&!r?.ok&&!r?.bad};
+}
+/* why it is still there: P holds [words, late?, kept out of the copy?]. on: it counts as not done. open: he can act on it from here */
+function whyLeft(t,k){
+  const live=k===today(),was=DY.get(k)?.list?.find(x=>x.i===t.id)?.d,flat=h=>h.replace(/<[^>]*>/g,'');
+  if(t.status==='cancelled')return{P:[['مش لازمة']]};
+  if(t.status==='completed')return{on:true,P:[['خلصت بعدها '+flat(dm(doneDay(t)))]]};
+  if(t.due>k&&t.top!==k&&was!==t.due)return{on:true,mv:true,P:[['اترحلت لـ '+flat(t.due<today()?dm(t.due):dueAr(t.due))]]};
+  const x=t.link?.p?pv(t.link.p)?.L.find(s=>s.id===t.link.s):null,n=t.due?Math.round((parse(k)-parse(t.due))/864e5):0,wait=t.status==='waiting';
+  return{on:true,open:live,P:[t.time&&[t.time,false,true],wait&&['مستني '+(x?.w||'رد')],n>0?['متأخر '+flat(days(n)),true]:!t.due&&!wait&&['محتاج ميعاد',true],!live&&['لسه مفتوحة',false,true]].filter(Boolean)};
+}
+const DGR=[['pm','PM','pm'],['bd','BD','bd'],['work','شغل تاني','work'],['','شخصي','pers']],dayName=k=>`${AR[parse(k).getDay()]} ${+k.slice(8)}/${+k.slice(5,7)}`;
+/* tomorrow. Work skips Friday. A task he starred for today with a later date of its own keeps that date */
+const nextOpen=t=>{const d=addDays(today(),1);return t.ws==='work'&&parse(d).getDay()===5?addDays(d,1):d};
+function vDebrief(){
+  if(!D.tasks.size&&!loaded.has('tasks'))return'<div class="card"><div class="empty">Loading your day…</div></div>';
+  const td=today(),k=S.dk&&S.dk<td?S.dk:td,live=k===td;dayRead(k);
+  const{done,left,kept,wait}=dayBook(k),W=new Map(left.map(t=>[t.id,whyLeft(t,k)])),miss=left.filter(t=>W.get(t.id).on).length,tot=done.length+miss,pct=tot?Math.round(done.length/tot*100):0,not=live?'لسه':'ماتمش';
+  const old=key(new Date(list('tasks').reduce((m,t)=>t.created_at&&t.created_at<m?t.created_at:m,new Date().toISOString())));
+  const lines=(l,row)=>DGR.map(([s,n,c])=>{const r=l.filter(t=>streamOf(t)===s);return r.length?`<h3 class="bh">${n} <span class="tag ${c}">${r.filter(t=>W.get(t.id)?.on!==undefined||!W.has(t.id)).length}</span></h3><ul class="dbl">${r.map(row).join('')}</ul>`:''}).join('');
+  const ttl=t=>`<button type="button" class="wyn-t" data-act="edit" data-id="${esc(t.id)}" dir="auto">${esc(t.title)}</button>`;
+  const ok=t=>`<li>${live?`<button type="button" class="chk on" data-act="toggle" data-id="${esc(t.id)}" aria-label="Mark as to do: ${esc(t.title)}">✓</button>`:'<span class="chk on" aria-hidden="true">✓</span>'}<div>${ttl(t)}<small><bdi>${clockOf(t.completed_at)}</bdi></small></div></li>`;
+  const no=t=>{const w=W.get(t.id);return`<li>${w.open?`<button type="button" class="chk" data-act="toggle" data-id="${esc(t.id)}" aria-label="Mark as done: ${esc(t.title)}"></button>`:`<span class="chk off" aria-hidden="true">${w.mv?'←':w.on?'':'–'}</span>`}<div>${ttl(t)}${w.P.length?`<small>${w.P.map(([h,late])=>`<span class="${late?'wyq':''}"><bdi>${esc(h)}</bdi></span>`).join(' · ')}</small>`:''}</div>${w.open&&!(t.due>=nextOpen(t))?`<button type="button" class="s" data-act="tomorrow" data-id="${esc(t.id)}" aria-label="Move to ${esc(fmtDay(nextOpen(t)))}: ${esc(t.title)}">${dueAr(nextOpen(t))}</button>`:''}</li>`};
+  /* the rest of the day: habits, appointments, and what was paid. Names only, never an amount */
+  const hab=[...list('habits').filter(h=>!h.archived).map(h=>[h.name,h.log?.[k]||0,h.target||1]),['قرآن',D.quran.get(k)?.pages||0,QGOAL]],sl=D.sleep.get(k)?.mins,lap=list('laps').filter(l=>l.date===k).reduce((s,l)=>s+(l.mins||0),0);
+  const chips=[...hab.map(([n,v,g])=>`<span class="dbc${v>=g?' on':''}"><span dir="auto">${esc(n)}</span> <bdi>${v}/${g}</bdi></span>`),sl?`<span class="dbc${sl>=SLEEP_GOAL?' on':''}">نوم <bdi>${fmtHM(sl)}</bdi></span>`:'',lap?`<span class="dbc on">تركيز <bdi>${fmtHM(lap)}</bdi></span>`:''].join('');
+  const ev=[...list('events').filter(e=>e.date===k).map(e=>[e.time||'',e.title]),...list('dates').filter(d=>d.date?.slice(5)===k.slice(5)).map(d=>['',d.name])].sort((a,b)=>a[0].localeCompare(b[0])),B=list('bills');
+  const li=(a,b)=>`<li><b>${a}</b> <span dir="auto">${esc(b)}</span></li>`,rest=[...ev.map(([h,n])=>li(h?`<bdi>${esc(h)}</bdi>`:'مناسبة',n)),...B.filter(b=>Object.values(b.paid||{}).some(i=>D.txns.get(i)?.date===k)).map(b=>li('اتدفع',b.name)),...(live?B.filter(b=>b.day===+k.slice(8)&&!paidTx(b)):[]).map(b=>li('لسه يتدفع',b.name))].join('');
+  return`<div class="dbr" dir="rtl"><section class="card"><div class="dbn"><button type="button" class="wyc" data-act="dk" data-id="-1" aria-label="The day before"${k<=old?' disabled':''}>→</button><b>${live?'النهارده، ':''}${dayName(k)}</b><button type="button" class="wyc" data-act="dk" data-id="1" aria-label="The day after"${live?' disabled':''}>←</button></div>
+  <div class="dbs"><p><b>${done.length}</b> تم</p><p><b>${miss}</b> ${not}</p><span class="dbp" role="img" aria-label="${pct} percent done"><i style="width:${pct}%"></i></span></div>
+  <div class="dbh">${chips}</div>${rest?`<ul class="dbe">${rest}</ul>`:''}${kept?'':`<p class="pin">${wait?'بيتحمل…':'اليوم ده ماكانش بيتسجل، فاللي اترحل منه ليوم تاني مش باين هنا.'}</p>`}
+  <div class="wya"><button type="button" class="s" data-act="daycopy" data-id="${k}">انسخ ملخص الشغل</button>${live?'':'<button type="button" class="s" data-act="dk" data-id="0">ارجع للنهارده</button>'}</div></section>
+  <section class="card"><div class="sth"><b>اللي تم</b><span class="tag ok">${done.length}</span></div>${done.length?lines(done,ok):`<div class="empty">${live?'لسه مفيش حاجة خلصت.':'مفيش حاجة خلصت في اليوم ده.'}</div>`}</section>
+  <section class="card"><div class="sth"><b>اللي ${not}</b><span class="tag${miss?' acc':kept?' ok':''}">${miss}</span></div>${left.length?lines(left,no):`<div class="empty">${!kept?'مفيش حاجة باينة من المواعيد.':tot?'كله خلص. Chequered flag.':'مفيش حاجة على اليوم ده.'}</div>`}</section></div>`;
+}
+/* the work of the day as text, to send. No personal line, no amount, and nothing from a project that holds a confidential point */
+function dayText(k){
+  const{done,left}=dayBook(k),shh=new Set(list('tasks').filter(t=>t.conf&&t.link?.p).map(t=>t.link.p)),hush=t=>!!t.conf||shh.has(t.link?.p),miss=left.filter(t=>whyLeft(t,k).on),work=[...done,...miss].filter(t=>t.ws==='work');
+  const why=t=>{const h=whyLeft(t,k).P.filter(x=>!x[2]).map(x=>x[0]).join('، ');return h?` (${h})`:''};
+  const part=(n,l,f)=>{const r=DGR.slice(0,3).map(([s,g])=>[g,l.filter(t=>t.ws==='work'&&!hush(t)&&streamOf(t)===s)]).filter(x=>x[1].length);return`${n} (${r.reduce((a,x)=>a+x[1].length,0)}):\n${r.length?r.map(([g,l])=>g+':\n'+l.map(t=>'- '+t.title+f(t)).join('\n')).join('\n'):'- لا يوجد'}`};
+  return{txt:`ملخص شغل ${dayName(k)}/${k.slice(0,4)}\n\n${part('تم',done,()=>'')}\n\n${part(k===today()?'لسه':'ماتمش',miss,why)}`,hid:work.filter(hush).length};
+}
 /* ---------- link with the work page ----------
    Whichever of the two is open runs the other one inside it, out of sight. The work page works out every change itself.
    Here we only hand it the project tasks, and write back what it asks for: status, date, proof, and each project with its steps. */
 const WORK='https://claude.ai/artifact/UFAWKrHKRKUppwwLrMVvag';
 const LK={own:new Map(),h:null,child:false,k:'',at:'',seq:0,ids:[],sent:'',st:'',busy:false,heard:0,q:Promise.resolve(),n:0,err:false,t:0};
 const bare=t=>{const{link,pull,proof,...r}=t;return r}; // a copy that starts a life of its own
+const turn=(t,n)=>({...bare(t),status:'todo',due:n,...(isFix(t)?{on:n}:{}),top:null,completed_at:null,created_at:new Date().toISOString()}); // the next turn of a repeating task
+const hasTurn=(t,n)=>list('tasks').some(x=>x.id!==t.id&&!isDone(x)&&!x.link?.p&&x.recur===t.recur&&x.ws===t.ws&&x.title===t.title&&(isFix(x)&&x.on||x.due)===n); // it is already there: closed, opened, and closed again
 function linkPush(force){
   if(!LK.h||!LK.k||LK.n||!loaded.has('tasks')||!loaded.has('projects')||(LK.child&&!LK.heard))return; // inside another page: say nothing before it shows the shared key
   const want=new Set(LK.ids),tasks=[],miss=LK.ids.filter(i=>!D.tasks.has(i)),ph={},np=[];
@@ -1622,7 +1797,7 @@ async function folders(){
   }catch(e){if(e?.code!=='declined')toast(e?.code==='rate_limited'?'Too many downloads at once. Wait a minute and try again.':e?.message==='book'?'The product list did not load. Try again.':'The files were not made. Try again.')}
   finally{say('')}
 }
-const VIEWS={garage:vGarage,today:vToday,tasks:vTasks,projects:vProjects,people:vPeople,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
+const VIEWS={garage:vGarage,today:vToday,debrief:vDebrief,tasks:vTasks,projects:vProjects,people:vPeople,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
 
 function setLights(){const t=today();const n=[...D.tasks.values()].filter(x=>x.status!=='completed'&&x.status!=='cancelled'&&x.due&&x.due<=t).length;const l=$('lights');if(!l)return;[...l.children].forEach((e,k)=>e.classList.toggle('on',k<Math.min(5,n)))}
 function drawNav(){
@@ -1630,7 +1805,7 @@ function drawNav(){
   for(const a of n.children){const on=a.hash==='#'+S.tab;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')}
 }
 function render(){
-  WHO=DECK=null;setLights();drawNav();drawBar();face();
+  WHO=DECK=PRD=null;setLights();drawNav();drawBar();face();
   const a=document.activeElement,fid=a?.id,pos=a?.selectionStart;
   if(fid==='jbody')return;
   const main=$('main');if(lastTab===S.tab&&typing(main)){LATE=true;return drawSheet()}
@@ -1639,7 +1814,7 @@ function render(){
   placeCars(S.carTab!==S.tab);S.carTab=S.tab;focusDraw();
   if(loaded.size===COLS.length||seen)seen=new Set(D.tasks.keys());
   if(fid==='tsearch'||fid==='psearch'){const e=$(fid);e?.focus();try{e.setSelectionRange(pos,pos)}catch{}}
-  drawSheet();
+  drawSheet();dayKeep();
 }
 /* the page can stay open for days: move the clock each minute, start fresh on a new day */
 let lastDay=today();
@@ -1756,13 +1931,14 @@ function taskForm(t,preset){
     {html:'<div class="two">'},...(alone?[{k:'ws',label:'Personal or Work',type:'select',v:t.ws,opts:[['personal','Personal'],['work','Work']]}]:[]),{k:'status',label:'Status',type:'select',v:t.status,opts:STATUSES},{html:'</div>'},...(alone?[{k:'sec',label:'Work section (work tasks only)',type:'select',v:sec,opts:SECTIONS.map(x=>[x[0],x[1]])}]:[]),{html:'<div class="two">'},
     {k:'priority',label:'Priority',type:'select',v:t.priority,opts:PRI.map(p=>[p[0],p[1]])},{k:'due',label:'Date',type:'date',v:shown.due},{html:'</div><div class="two">'},
     {k:'time',label:'Time (optional, makes it an event)',type:'time',v:t.time},...(alone?[{k:'recur',label:'Repeats',type:'select',v:t.recur||'none',opts:recs}]:[]),{html:'</div>'},
-    ...(alone?[{k:'every',label:'Or repeat every N days (overrides Repeats)',type:'number',min:1,step:1,ph:'e.g. 3'}]:[]),
+    ...(alone?[{html:'<div class="two">'},{k:'every',label:'Or repeat every N days (overrides Repeats)',type:'number',min:1,step:1,ph:'e.g. 3'},{k:'mday',label:'If monthly: always on day (1 to 31)',type:'number',min:1,step:1,v:t.mday||'',ph:'e.g. 4'},{html:'</div>'}]:[]),
     ...(t.link?[{k:'proof',label:t.status==='cancelled'?'Who decided, and when':'Proof: email, quote or signed order, with its date',v:t.proof}]:[]),
     ...(alone&&P.length?[{k:'who',label:'With',type:'select',v:t.who||'',opts:[['','Nobody'],...P.map(p=>[p.id,p.name])]}]:[]),
     {k:'notes',label:'Notes',type:'area',v:t.notes},
     ...(alone&&!n&&t.ws==='work'&&(t.recur||'none')==='none'&&!isDone(t)?[{html:`<button type="button" class="s" data-act="planit" data-id="${esc(t.id)}" style="justify-self:start">Plan it to the end</button>`}]:[])],
-    async f=>{if(f.title.length<2)return'Give it a real name (2+ letters)';const{every,...rest}=f;if(every){const k=Math.round(+every);if(!(k>=1&&k<=365))return'Repeat every 1 to 365 days';rest.recur='d:'+k}
+    async f=>{if(f.title.length<2)return'Give it a real name (2+ letters)';const{every,mday,...rest}=f;if(every){const k=Math.round(+every);if(!(k>=1&&k<=365))return'Repeat every 1 to 365 days';rest.recur='d:'+k}
       if(rest.recur&&rest.recur!=='none'&&!rest.due)return'A repeating task needs a date';
+      const md=Math.round(+mday)||0;if(mday&&!(md>=1&&md<=31))return'The day of the month is 1 to 31';if(md&&md!==t.mday&&rest.recur!=='monthly')return'A day of the month needs Repeats on Monthly';if(md!==(t.mday||0))rest.mday=md||null;
       const id=t.id||uid(),live=D.tasks.get(id)||t,was=live.status;if(!n)for(const k in rest)if(rest[k]===shown[k])delete rest[k]; // only what he changed here, so a sync in the meantime is kept
       if('sec' in rest){const s=rest.sec;delete rest.sec;rest.stream=isPart(s)?'pm':s;rest.part=isPart(s)?s:''}
       if(rest.due!==undefined&&live.pull)rest.pull=null;
@@ -1770,7 +1946,7 @@ function taskForm(t,preset){
       if(!await save('tasks',id,{...now,created_at:live.created_at||new Date().toISOString(),completed_at:now.status==='completed'?(live.completed_at||new Date().toISOString()):null}))return'Not saved. Check your connection and try again.';
       if(n)toast('Added. Pit wall believes in you.');
       if(step)return void await stepTurn(D.tasks.get(id),was);
-      if(won&&!n){const nx=nextDue(now);if(nx){const id2=uid();await save('tasks',id2,{...bare(now),id:id2,status:'todo',due:nx,top:null,completed_at:null,created_at:new Date().toISOString()})}}},
+      if(!n&&(won||(now.status==='cancelled'&&isFix(now)&&!isShut(was)))){const nx=nextDue(now);if(nx&&!hasTurn(now,nx)){const id2=uid();await save('tasks',id2,{...turn(now,nx),id:id2})}}},
     n||step?null:()=>del('tasks',t.id));
 }
 
@@ -1791,9 +1967,17 @@ document.addEventListener('click',async e=>{
     case 'stream':S.stream=id;aim();return render();
     case 'part':S.part=id;aim();return render();
     /* projects */
-    case 'sheet':if($('dlg').open)$('dlg').close();if($('sheet').open&&S.brf)S.stk=[...(S.stk||[]),{w:S.who,y:$('sheet').scrollTop}];S.brf=false;return goStep(id,el.dataset.s);
+    case 'sheet':if($('dlg').open)$('dlg').close();if($('sheet').open&&(S.prd||S.brf)&&!S.sheet)S.stk=[...(S.stk||[]),{...(S.prd?{r:S.prd}:{w:S.who}),y:$('sheet').scrollTop}];S.brf=false;S.prd=null;return goStep(id,el.dataset.s);
     case 'shut':return shutSheet();
-    case 'back':{const p=S.stk?.pop();if(!p)return shutSheet();S.hit=null;S.top=p.y||0;if(p.s){S.sheet=p.s;S.brf=false}else{S.sheet=null;S.who=p.w;S.brf=true}return render()}
+    case 'back':{const p=S.stk?.pop();if(!p)return shutSheet();S.hit=S.prd=null;S.top=p.y||0;S.sheet=p.s||null;S.brf=!!p.w;if(p.r)S.prd=p.r;if(p.w)S.who=p.w;return render()}
+    /* products by stage */
+    case 'sq':S.sq=id;return render();
+    case 'prd':S.stk=$('sheet').open&&S.sheet?[...(S.stk||[]),{s:S.sheet,y:$('sheet').scrollTop}]:[];S.sheet=S.hit=null;S.brf=false;S.prd=id;return render();
+    case 'stdone':case 'stback':return stageTurn(id,a==='stback',el);
+    /* the day in short */
+    case 'dk':{const k=addDays(S.dk&&S.dk<td?S.dk:td,+id);S.dk=+id&&k<td?k:null;return render()}
+    case 'tomorrow':{if(!t)return;const d=nextOpen(t);if(await save('tasks',id,{...t,due:d,...(t.top===td?{top:null}:{}),...(t.pull?{pull:null}:{})}))toast('Moved to '+fmtDay(d)+'.');return}
+    case 'daycopy':{const x=dayText(id);return copyText(x.txt,'Copied. Work only, no personal line'+(x.hid?`, and ${x.hid} confidential left out.`:'.'))}
     /* people */
     case 'who':return goWho(id);
     case 'whocut':S.who=S.who.filter(k=>k!==id);return render();
@@ -1882,7 +2066,7 @@ document.addEventListener('click',async e=>{
     case 'wk':S.wk=addDays(S.wk||td,Number(id));return render();
     case 'mon':{const b=S.calMonth?parse(S.calMonth+'-01'):new Date();b.setDate(1);b.setMonth(b.getMonth()+Number(id));S.calMonth=key(b).slice(0,7);return render()}
     case 'newevent':case 'editevent':{const ev=D.events.get(id);return openForm(ev?'Edit event':'New event',[{k:'title',label:'Title',v:ev?.title,req:true,ph:'e.g. Dentist (be brave)'},{html:'<div class="two">'},{k:'date',label:'Date',type:'date',v:ev?ev.date:id,req:true},{k:'time',label:'Time',type:'time',v:ev?.time},{html:'</div>'}],async v=>{if(!v.title||!v.date)return'Title and date are required';await save('events',ev?.id||uid(),{...ev,...v})},ev?()=>del('events',ev.id):null)}
-    case 'copyall':{const out=Object.fromEntries(COLS.map(c=>[c,list(c)]));try{await navigator.clipboard.writeText(JSON.stringify({exported_at:new Date().toISOString(),...out},null,2));toast('Copied! Paste it somewhere safe.')}catch{toast('Copy was blocked by the browser')}return}
+    case 'copyall':{const out=Object.fromEntries(COLS.map(c=>[c,list(c)]));try{await navigator.clipboard.writeText(JSON.stringify({exported_at:new Date().toISOString(),...out,...(STG?{stages:STG}:{})},null,2));toast('Copied! Paste it somewhere safe.')}catch{toast('Copy was blocked by the browser')}return}
   }
 });
 document.addEventListener('change',e=>{
@@ -1902,7 +2086,7 @@ document.addEventListener('submit',async e=>{
   if(e.target.id==='quick'){e.preventDefault();const v=$('qtitle').value.trim();if(v.length<2){jump();say('Type a task first. I cannot read minds. Yet.');return}$('qtitle').value=S.qt='';$('qtitle').blur();await save('tasks',uid(),{title:v,...placeOf($('qws').value),status:'todo',priority:'medium',due:today(),recur:'none',created_at:new Date().toISOString()});toast('Added. Pit wall believes in you.')}
   if(e.target.id==='jform'){e.preventDefault();const b=$('jbody').value;$('jbody').blur();if(!b.trim())return toast('Write something first');await save('journal',today(),{body:b});toast('Saved. Your secrets are safe with Pit wall.')}
 });
-function route(){const h=location.hash.slice(1),was=S.tab;S.tab=VIEWS[h]?h:'today';if(was!==S.tab)S.hit=S.pw=null;render();window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),was=S.tab;S.tab=VIEWS[h]?h:'today';if(was!==S.tab)S.hit=S.pw=S.dk=null;render();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 const hot=window.claude?.hot;
 const start=d=>{setTimeout(()=>$('lights')?.classList.remove('go'),2600);if(d?.S)Object.assign(S,d.S);$('nav').innerHTML=TABS.map(([id,l,p])=>`<a href="#${id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</a>`).join('');$('key').innerHTML=KEY;$('qtitle').value=S.qt||'';$('qws').value=S.qws;hot?.snapshot?.(()=>({S}));route();boot();setTimeout(()=>say(pick(['Pit wall here. Tap me for a radio message.','Radio check. Lights out when you are.','Your life, but organised. Let us go.'])),900)};
