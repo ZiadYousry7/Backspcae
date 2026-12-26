@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life Planner</title>
-<meta name="claude:search" content="A race-day personal life planner. A carbon side rail holds the sections, a helmet mascot, start lights and a colour key. Today opens on the day drawn as one lap of a track with timed tasks as flags, then water, Quran pages and habit tyres, a seven-day strip, and personal and work lists beside monthly commitments and garage checks. The money page totals accounts per currency, works out what a credit card owes from its limit, and asks what was bought when a balance changes. Also a drag-and-drop week and month calendar, goals, dates, journal, focus timer and sleep dial.">
+<meta name="claude:search" content="A race-day personal life planner. Today opens on the day drawn as one lap of a track with timed tasks as flags, then water, Quran pages, habits, a week strip, and personal and work lists beside monthly commitments and garage checks. Work is split into sections, and projects run as step-by-step timelines with checks that open the next step, link to a second page, and export to Excel folders. The money page totals accounts per currency, works out what a credit card owes from its limit. Also a drag-and-drop calendar, goals, dates, journal and focus timer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -385,6 +385,54 @@ button.tank:hover:not(:disabled),button.tank:active:not(:disabled){transform:tra
 .leg>div{display:flex;align-items:baseline;gap:6px}.leg .grow{overflow-wrap:anywhere}.mny>div>.card{container:mc/inline-size}.leg i{flex:none;margin-right:0!important}
 @container mc (max-width:440px){.mv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.mv .grow{display:contents}.mv .tt{grid-area:1/1}.mv .muted{grid-area:2/1}.mv .amt{grid-area:1/2;justify-self:end}.mv button{grid-area:2/2;justify-self:end}}
 @container pit (min-width:760px){.mny{grid-template-columns:repeat(2,minmax(0,1fr))}.mny>div{display:flex;flex-direction:column}.mny>div>:last-child{flex:1}}
+
+/* Projects: each one is a track of steps, from the one needed now to the flag */
+.toast[popover]{inset:auto auto 24px 50%;margin:0;border:0;width:max-content;height:auto;overflow:visible}
+#fx[popover]{margin:0;border:0;padding:0;width:auto;height:auto;max-width:none;max-height:none;background:none;overflow:visible}
+#proj{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.wys{display:flex;align-items:center;gap:3px;height:12px;--off:light-dark(#c3c9d5,#414958)}
+.wys i{flex:0 1 auto;width:13px;min-width:3px;height:6px;border-radius:2px;background:var(--off)}.wys .d{background:var(--mint)}.wys .n{height:12px;background:var(--grape)}.wys .x{background:none;border:1px solid var(--off)}
+.wyq{color:light-dark(#c81e6a,#ff6fae)}
+.wym{display:grid;justify-items:end;gap:3px;width:100%;min-height:44px;margin-top:3px;padding:4px 0;background:none;box-shadow:none;font-size:14px;line-height:1.45;font-weight:600;color:var(--mute);text-align:left}
+.wym>span:last-child{overflow-wrap:anywhere}.wym b{color:var(--ink)}.wym b.wyq{color:light-dark(#c81e6a,#ff6fae)}
+.wym:active:not(:disabled),.wyh:active:not(:disabled){box-shadow:none}
+.wybar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 16px}.wyx{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.wyx button,.wybar .seg button,button.wyz{min-height:44px}
+.wyg{display:grid;gap:10px;align-content:start}
+.wyk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:22px}.wyk:first-child{margin-top:0}.wyk .tag{line-height:1.6}.wyz{margin:0}
+.wyh{display:grid;gap:7px;width:100%;padding:12px 14px;background:var(--panel);border:2px solid var(--line);border-radius:10px;box-shadow:none;text-align:start;font-size:15px;line-height:1.4;font-weight:600}
+.wyh>span{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 12px}.wyh .a>b{font-size:17px;font-weight:800;overflow-wrap:anywhere}.wyh .b{font-size:14px}.wyi{color:var(--mute)}.wyh .c{display:grid;gap:0}.wyh .c b{font-weight:700}.wyh small{font-size:14px;color:var(--mute)}
+.on>.wyh{border-color:var(--grape)}
+.wyb{padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:10px}.wy>.wyb{margin-top:8px}.auto>.wyb,.wy .wyt{display:none}.wy .wyu{margin-top:0}
+.wyt{display:grid;gap:9px}.wyt>div{display:flex;align-items:flex-start;gap:12px}.wyt>div>b{flex:1;font-size:21px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.wyc{flex:none;width:44px;padding:0;font-size:24px;line-height:1;box-shadow:none}
+.wyu{margin:10px 0 16px;font-weight:700}
+.wyl{list-style:none;margin:0;padding:0;--off:light-dark(#c3c9d5,#414958)}
+.wyl li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding-bottom:16px;outline:0}
+.wyl li::before{content:"";position:absolute;inset-inline-start:20px;top:22px;bottom:-22px;width:4px;background:var(--off)}.wyl li:last-child::before{display:none}.wyl .d::before,.wyl .x::before,.wyl .f::before{background:var(--mint)}
+.wyl .chk{position:relative;isolation:isolate;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:16px;font-weight:800}
+.wyl .chk::before{content:"";position:absolute;z-index:-1;inset:7px;border:3px solid var(--off);border-radius:50%;background:var(--panel)}
+.wyl .n .chk::before{border-color:var(--grape);inset:5px}.wyl .d .chk::before{background:var(--mint);border-color:var(--mint)}.wyl .x .chk{color:var(--mute)}
+.wyl li>div{padding-top:9px;overflow-wrap:anywhere}.wyl li b{font-weight:800}.wyl small{display:block;font-size:14px;line-height:1.5;color:var(--mute)}.wyl small .wyq{font-weight:700}
+.wyl .wyn{margin-top:-2px;padding:11px 14px 14px;border:2px solid var(--grape);border-radius:10px;background:color-mix(in srgb,var(--grape) 9%,var(--panel))}.wyn p{margin:4px 0 2px}
+.wyl .x>div>b,.wyl .x .wyn-t{color:var(--mute);text-decoration:line-through}
+.wyn-t,.wyp{min-height:0;padding:0;background:none;box-shadow:none;border-radius:3px;text-align:start;font-size:inherit;line-height:inherit}.wyn-t:hover,.wyp{text-decoration:underline;text-underline-offset:4px}.wyn-t:active:not(:disabled),.wyp:active:not(:disabled){box-shadow:none}
+.wyl .n .wyn-t{font-size:18px}.wyl .f .wyp{padding:10px 0;color:var(--mute)}.wyl .f i{justify-self:center;align-self:center;position:relative;width:12px;height:12px;border-radius:50%;background:var(--mint)}.wyl .f{padding-bottom:10px}
+.wyl .d>div small .wyp{display:inline-block;padding:4px 0}
+.wyf{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin-top:10px;font-weight:700}.wyf input{border-radius:10px;text-align:start}.wyf input[type=date]{max-width:190px}
+.wya{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wya button{min-height:44px}
+.wyl .end{padding-bottom:4px}.wyl .end i{justify-self:center;margin-top:7px;width:30px;height:30px;border:2px solid var(--ink);border-radius:5px;background:conic-gradient(var(--ink) 25%,var(--panel) 0 50%,var(--ink) 0 75%,var(--panel) 0) 0 0/13px 13px}.wyl .end.d i{border-color:var(--mint)}
+.wyl .hit{animation:wyhit 1.6s ease-out}@keyframes wyhit{0%,55%{background:color-mix(in srgb,var(--grape) 20%,transparent)}}
+.wyo{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);font-size:15px}.wyo p{margin:0 0 5px;overflow-wrap:anywhere}.wyo .wyq{font-weight:700}
+.lkst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:20px;font-size:14px}.lkst a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:800}
+.sht{display:none}@container pit (max-width:560px){.lng{display:none}.sht{display:inline}}
+#quick select{field-sizing:content;max-width:136px;text-overflow:ellipsis}
+#sheet{width:min(620px,96vw);max-height:92dvh;border-radius:16px;overscroll-behavior:contain}#sheet .wyb{border:0;padding:16px 18px 20px}
+#sheet .wyt{position:sticky;top:0;z-index:2;margin:-16px -18px 0;padding:14px 18px 10px;background:var(--panel);border-bottom:2px solid var(--line)}
+@container pit (min-width:900px){
+.wyg{grid-template-columns:minmax(310px,400px) minmax(0,1fr);column-gap:22px}.wy{display:contents}.wyk,.wyh,.wyz{grid-column:1}
+.wy>.wyb,.auto>.wyb{display:block;grid-column:2;grid-row:1/-1;align-self:start;position:sticky;top:16px;max-height:calc(100dvh - 32px);margin:0;overflow-y:auto;padding:22px 24px;overscroll-behavior:contain}
+.wy .wyt{display:grid}.wy .wyu{margin-top:10px}.auto>.wyh{border-color:var(--grape)}.wyt>div>b{font-size:25px}
+}
 </style>
 </head>
 <body>
@@ -417,20 +465,23 @@ button.tank:hover:not(:disabled),button.tank:active:not(:disabled){transform:tra
     <div class="hi"><small id="hdate"></small><h2 id="htitle">Life Planner</h2></div>
     <p class="radio" id="bubble"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="rtxt" aria-live="polite"></span><span id="rdef"></span></p>
     <button id="theme" aria-label="Switch light or dark mode" title="Light / dark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-    <form id="quick"><span aria-hidden="true">+</span><input id="qtitle" placeholder="Add a task" aria-label="New task title" autocomplete="off"><select id="qws" aria-label="Personal or work"><option value="personal">Personal</option><option value="work">Work</option></select><button class="p">Add</button></form>
+    <form id="quick"><span aria-hidden="true">+</span><input id="qtitle" placeholder="Add a task" aria-label="New task title" autocomplete="off"><select id="qws" aria-label="Where it goes"><option value="personal">Personal</option><option value="work">Work</option><option value="product">PM · Products</option><option value="machine">PM · Machines</option><option value="meal">PM · Ready meals</option><option value="general">PM · General</option><option value="bd">BD</option></select><button class="p">Add</button></form>
   </div>
   <main id="main"><p class="muted">Pit wall is fetching your life…</p></main>
 </div>
 </div>
 <dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
-<div class="toast" id="toast"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="sheet" aria-label="Project steps"></dialog>
+<div class="toast" id="toast" popover="manual"></div>
+<canvas id="fx" aria-hidden="true" popover="manual"></canvas>
+<div id="proj" aria-hidden="true" inert></div>
 <script>
 {
 const TABS=[
   ['today','Today','M5 21V4h13l-3 4 3 4H5'],
   ['calendar','Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
   ['tasks','Tasks','M4 6l2 2 3-4M4 13l2 2 3-4M5 19h3M13 6h7M13 13h7M13 19h7'],
+  ['projects','Projects','M4 4h7v5H4zM13 15h7v5h-7zM7.500 9v8.500H13'],
   ['habits','Habits','M12 3a9 9 0 1 0 .01 0zM12 8a4 4 0 1 0 .01 0z'],
   ['goals','Goals','M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 4 2 5 4 5M16 5h4c0 4-2 5-4 5M12 13v7M8 20h8'],
   ['money','Money','M3 6h18v13H3zM3 10h18M7 15h4'],
@@ -438,7 +489,7 @@ const TABS=[
   ['journal','Journal','M6 4h13v16H8a3 3 0 0 1-3-3V5zM9 9h6M9 13h6'],
   ['garage','Garage','M20.500 7.500l-3 3-3-3 3-3A5 5 0 0 0 11 11l-7 7a2.100 2.100 0 0 0 3 3l7-7a5 5 0 0 0 6.500-6.500z'],
   ['data','My data','M5 6c0-1.700 3-3 7-3s7 1.300 7 3-3 3-7 3-7-1.300-7-3zM5 6v12c0 1.700 3 3 7 3s7-1.300 7-3V6M5 12c0 1.700 3 3 7 3s7-1.300 7-3']];
-const COLS=['tasks','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps','sleep','quran','care'];
+const COLS=['tasks','projects','habits','goals','events','dates','accounts','txns','journal','moods','bills','laps','sleep','quran','care'];
 const STATUSES=[['backlog','Someday'],['todo','To do'],['in_progress','On it'],['waiting','Waiting on others'],['under_review','Under review'],['completed','Done!'],['cancelled','Nope']];
 const PRI=[['urgent','Hair on fire','acc'],['high','Important-ish','warn'],['medium','Normal',''],['low','Whenever','']];
 const EXP=['housing','food','transportation','family','health','education','shopping','bills','entertainment','travel','charity','other'];
@@ -480,12 +531,14 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const money=(minor,cur)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur}).format(minor/100)}catch{return (minor/100).toFixed(2)+' '+cur}};
 const label=(arr,id)=>(arr.find(x=>x[0]===id)||[id,id])[1];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+/* the message and the confetti stay above an open dialog */
+const lift=e=>{try{const on=e.matches(':popover-open');if(on&&!document.querySelector('dialog[open]'))return;if(on)e.hidePopover();e.showPopover();e.getBoundingClientRect()}catch{}};
+function toast(t){const e=$('toast');lift(e);e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 
 /* ---------- fun layer: confetti + Pit wall ---------- */
 const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
 function confetti(x,y,n=40){
-  if(still)return;
+  if(still)return;lift(fx);
   fx.width=innerWidth;fx.height=innerHeight;
   const cols=['#ffd23f','#ff6b1a','#ff7a1a','#16c79a','#ff4f9a'];
   for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6,va:(Math.random()-.5)*.4,life:90});
@@ -525,7 +578,7 @@ function status(){
 async function save(c,id,obj){
   if(!db){toast('Not connected — Pit wall could not save that');return false}
   const body={...obj,id,updated_at:new Date().toISOString()},old=D[c].get(id);
-  D[c].set(id,body);pending++;status();render();
+  D[c].set(id,body);if(c==='tasks')LK.own.set(id,body.updated_at);pending++;status();render();
   try{await db.doc(c+'/'+id).set(body);return true}
   catch(e){if(D[c].get(id)===body){if(old)D[c].set(id,old);else D[c].delete(id);render()}   // put back what is really stored
     toast(e?.code==='quota_exceeded'?'Storage is full — delete some old stuff':'Could not save: '+(e?.message||e?.code||'error'));return false}
@@ -544,9 +597,10 @@ async function boot(){
       const m=new Map();for(const d of snap.docs)if(d.exists)m.set(d.id,{...d.data(),id:d.id});
       D[c]=m;
       if(!snap.metadata.fromCache){loaded.add(c);if(loaded.size===COLS.length&&timer){clearTimeout(timer);timer=null}}
-      status();render();
+      status();render();if(c==='tasks'||c==='projects'){linkStart();linkPush()}
     },err=>{lastErr='Sync stopped ('+err.code+')';db=null;status()});
   }
+  db.doc('link/work').onSnapshot(s=>{const d=s.exists?s.data():{};LK.k=d.k||'';LK.at=d.at||'';linkStart();linkPush()},()=>{});
   status();render();
 }
 
@@ -558,27 +612,40 @@ const recLabel=r=>r==='daily'?'daily':r==='weekly'?'weekly':r==='monthly'?'month
 function nextDue(t){const st=recStep(t.recur);if(!st||!t.due)return null;const d=parse(t.due),lim=today();let g=0;do{st(d);g++}while(key(d)<=lim&&g<800);return key(d)}
 function projected(t,from,to){const st=recStep(t.recur);if(!st||!t.due||isDone(t))return[];const d=parse(t.due),out=[];let g=0;while(g++<400){st(d);const k=key(d);if(k>to)break;if(k>=from&&k>today())out.push(k)}return out}
 async function setStatus(t,st,el){
-  const was=t.status;
-  if(st==='completed'&&was!=='completed')celebrate(el,pick(WINS),46);
-  await save('tasks',t.id,{...t,status:st,completed_at:st==='completed'?new Date().toISOString():null});
-  if(st==='completed'&&was!=='completed'){const n=nextDue(t);if(n){const id=uid();await save('tasks',id,{...t,id,status:'todo',due:n,top:null,completed_at:null,created_at:new Date().toISOString()});toast('It is back! Next one on '+fmtDay(n))}}
-  if(st==='completed'&&was!=='completed'&&t.ws==='work')await pullForward();
+  const was=t.status,won=st==='completed'&&was!=='completed',step=!!t.link?.p;
+  if(won)celebrate(el,pick(WINS),46);
+  const job=save('tasks',t.id,{...t,status:st,completed_at:st==='completed'?new Date().toISOString():null});
+  if(step)await stepTurn(D.tasks.get(t.id),was);
+  if(!await job)return false;
+  if(won&&!step){const n=nextDue(t);if(n){const id=uid();await save('tasks',id,{...bare(t),id,status:'todo',due:n,top:null,completed_at:null,created_at:new Date().toISOString()});toast('It is back! Next one on '+fmtDay(n))}}
+  if(won&&t.ws==='work')await pullForward();
+  return true;
 }
 /* When today's work is clear, flexible work tasks (flex:true) each move to the slot before them; the oldest undated flexible task takes the last freed slot. Fixed-date tasks never move. */
 async function pullForward(){
   const td=today(),open=[...D.tasks.values()].filter(x=>x.ws==='work'&&!isDone(x));
   if(open.some(x=>x.due&&x.due<=td))return;
+  const slot=(x,d)=>({...x,due:d,...(x.link?.p&&eff(x)&&eff(x)!==d?{pull:{from:eff(x),to:d}}:{})}); // a project step keeps its own date in the project
   const flex=open.filter(x=>x.flex&&x.due&&x.due>td).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
   const und=open.filter(x=>x.flex&&!x.due).sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||'')||a.id.localeCompare(b.id));
   if(!flex.length&&!und.length)return;
-  let prev=td,n=flex.length;for(const x of flex){const old=x.due;await save('tasks',x.id,{...x,due:prev});prev=old}
-  if(und.length){await save('tasks',und[0].id,{...und[0],due:prev});n++}   // the undated queue feeds the slot that just opened
+  let prev=td,n=flex.length;for(const x of flex){const old=x.due;await save('tasks',x.id,slot(x,prev));prev=old}
+  if(und.length){await save('tasks',und[0].id,slot(und[0],prev));n++}   // the undated queue feeds the slot that just opened
   toast('Work is clear. Pulled '+n+' flexible task'+(n===1?'':'s')+' forward.');
 }
 function scoped(){return list('tasks').filter(t=>S.scope==='all'||t.ws===S.scope).filter(t=>!S.q||(t.title+' '+(t.notes||'')).toLowerCase().includes(S.q.toLowerCase()))}
 /* Work is split in three streams. t.stream: 'pm' | 'bd'; anything else is a regular work task. */
 const STREAMS=[['work','Work tasks','Work'],['pm','Product Management','Product'],['bd','Business Development','Business']];
 const streamOf=t=>t.ws!=='work'?'':(t.stream==='pm'||t.stream==='bd')?t.stream:'work';
+/* PM is split again: products, machines, ready meals, general. A project task follows its project; any other task keeps its own t.part. */
+const PARTS=[['product','Products'],['machine','Machines'],['meal','Ready meals'],['general','General']];
+const SECTIONS=[['work','Work tasks','work','Work'],...PARTS.map(([k,l])=>[k,'PM · '+l,'pm','PM · '+l]),['bd','Business Development','bd','BD']];
+const isPart=p=>PARTS.some(x=>x[0]===p);
+const sectionOf=t=>{const s=streamOf(t);if(s!=='pm')return s;const p=(t.link?.p&&D.projects.get(t.link.p)?.part)||t.part;return isPart(p)?p:'general'};
+const secName=t=>t.ws==='work'?SECTIONS.find(x=>x[0]===sectionOf(t))[3]:'Personal';
+/* the quick add line follows the section on screen; the list beside it can still change that */
+const placeOf=k=>k==='personal'?{ws:'personal'}:k==='bd'?{ws:'work',stream:'bd',part:'bd'}:isPart(k)?{ws:'work',stream:'pm',part:k}:{ws:'work'};
+const aim=()=>{const k=S.scope==='personal'?'personal':S.scope!=='work'?'':S.stream==='bd'?'bd':S.stream==='pm'?(isPart(S.part)?S.part:'general'):'work';if(k){S.qws=k;$('qws').value=k}};
 const priRank=p=>PRI.findIndex(x=>x[0]===p);
 const sortT=a=>a.sort((x,y)=>(x.due||'9999').localeCompare(y.due||'9999')||priRank(x.priority)-priRank(y.priority));
 function streak(h){let n=0,k=today();const ok=d=>(h.log?.[d]||0)>=(h.target||1);if(!ok(k))k=addDays(k,-1);while(ok(k)){n++;k=addDays(k,-1)}return n}
@@ -614,16 +681,16 @@ const when=n=>n===0?'Today!':n===1?'Tomorrow':'In '+n+' days';
 const typeName=t=>label([['birthday','Birthday'],['anniversary','Anniversary'],['other','Big day']],t);
 
 /* ---------- rows ---------- */
-function taskRow(t,c){ // c: 1 = inside a Personal or Work list, 2 = mixed list on Today
-  const p=PRI.find(x=>x[0]===t.priority)||PRI[2],fresh=seen&&!seen.has(t.id),late=overdue(t),rl=recLabel(t.recur);
+function taskRow(t,c){ // c: 1 = a section on Today, 2 = mixed list on Today, 3 = a section on Tasks
+  const p=PRI.find(x=>x[0]===t.priority)||PRI[2],full=!c||c===3,fresh=seen&&!seen.has(t.id),late=overdue(t),rl=recLabel(t.recur);
   const tags=[t.time?`<span class="tag">${esc(t.time)}</span>`:'',
-    !c||p[0]==='urgent'||p[0]==='high'?`<span class="tag ${p[2]}">${p[1]}</span>`:'',
-    t.due&&(!c||late)?`<span class="tag ${late?'acc':''}">${late?'Late · ':''}${esc(fmtDay(t.due))}</span>`:'',
-    c===1?'':`<span class="tag ${streamOf(t)||'pers'}">${t.ws==='work'?STREAMS.find(x=>x[0]===streamOf(t))[2]:'Personal'}</span>`,
+    full||p[0]==='urgent'||p[0]==='high'?`<span class="tag ${p[2]}">${p[1]}</span>`:'',
+    t.due&&(full||late)?`<span class="tag ${late?'acc':''}">${late?'Late · ':''}${esc(fmtDay(t.due))}</span>`:noDay(t)?'<span class="tag acc">Needs a date</span>':'',
+    c===1||c===3?'':`<span class="tag ${streamOf(t)||'pers'}">${secName(t)}</span>`,
     t.status!=='todo'&&t.status!=='completed'?`<span class="tag">${label(STATUSES,t.status)}</span>`:'',
-    rl?`<span class="tag">${c?rl[0].toUpperCase()+rl.slice(1):'Repeats '+rl}</span>`:''].join('');
+    rl&&!t.link?.p?`<span class="tag">${full?'Repeats '+rl:rl[0].toUpperCase()+rl.slice(1)}</span>`:''].join('');
   return `<div class="row ${fresh?'new':''}" data-ws="${t.ws==='work'?'work':'pers'}" data-st="${streamOf(t)}" data-row="${esc(t.id)}"><button class="chk ${t.status==='completed'?'on':''}" data-act="toggle" data-id="${esc(t.id)}" aria-label="${t.status==='completed'?'Mark as to do':'Mark as done'}">${t.status==='completed'?'✓':''}</button>
-  <div class="grow" data-act="edit" data-id="${esc(t.id)}" style="cursor:pointer"><div class="tt" style="${isDone(t)?'text-decoration:line-through;opacity:.55':''}">${esc(t.title)}</div>${tags?`<div class="tags">${tags}</div>`:''}</div>
+  <div class="grow" data-act="edit" data-id="${esc(t.id)}" style="cursor:pointer"><div class="tt" style="${isDone(t)?'text-decoration:line-through;opacity:.55':''}">${esc(t.title)}</div>${tags?`<div class="tags">${tags}</div>`:''}${wyRow(t)}</div>
   <button class="star s ${t.top===today()?'on':''}" data-act="top" data-id="${esc(t.id)}" aria-label="Top priority today">★</button></div>`;
 }
 const listOr=(rows,msg)=>rows.length?rows.join(''):`<div class="empty">${msg}</div>`;
@@ -631,7 +698,7 @@ const listOr=(rows,msg)=>rows.length?rows.join(''):`<div class="empty">${msg}</d
 /* ---------- views ---------- */
 function dayStats(){
   const td=today(),all=list('tasks');
-  const mine=sortT(all.filter(t=>!isDone(t)&&(t.top===td||(t.due&&t.due<=td))));
+  const mine=sortT(all.filter(t=>!isDone(t)&&(t.top===td||(t.due&&t.due<=td)||noDay(t))));
   const done=all.filter(t=>t.status==='completed'&&t.completed_at&&key(new Date(t.completed_at))===td);
   const tot=mine.length+done.length;
   return{td,all,mine,done,tot,pct:tot?Math.round(done.length/tot*100):0};
@@ -647,8 +714,8 @@ function listCard(title,rows,ws,msg){
   return `<div class="card"><h2><span>${title}</span>${late?`<span class="tag acc">${late} late</span>`:''}<span class="tag ${ws}">${rows.length} left</span></h2>${listOr(rows.slice(0,n).map(t=>taskRow(t,1)),msg)}${rows.length>cap?`<button class="s more" data-act="more" data-id="${k}">${S[k]?'Show less':'Show '+(rows.length-cap)+' more'}</button>`:''}</div>`;
 }
 function workCard(rows){
-  const late=rows.filter(overdue).length,k='more_work',cap=innerWidth<640?4:8,big=STREAMS.some(([s])=>rows.filter(t=>streamOf(t)===s).length>cap);
-  return `<div class="card"><h2><span>Work today</span>${late?`<span class="tag acc">${late} late</span>`:''}<span class="tag work">${rows.length} left</span></h2>${rows.length?STREAMS.map(([s,l])=>{const r=rows.filter(t=>streamOf(t)===s);return r.length?`<h3 class="stg">${l} <span class="tag ${s}">${r.length}</span></h3>${r.slice(0,S[k]?r.length:cap).map(t=>taskRow(t,1)).join('')}`:''}).join(''):'<div class="empty">No work fires today. Suspiciously calm.</div>'}${big?`<button class="s more" data-act="more" data-id="${k}">${S[k]?'Show less':'Show all'}</button>`:''}</div>`;
+  const late=rows.filter(overdue).length,k='more_work',cap=innerWidth<640?4:8,big=SECTIONS.some(([s])=>rows.filter(t=>sectionOf(t)===s).length>cap);
+  return `<div class="card"><h2><span>Work today</span>${late?`<span class="tag acc">${late} late</span>`:''}<span class="tag work">${rows.length} left</span></h2>${rows.length?SECTIONS.map(([s,l,c])=>{const r=rows.filter(t=>sectionOf(t)===s);return r.length?`<h3 class="stg">${l} <span class="tag ${c}">${r.length}</span></h3>${r.slice(0,S[k]?r.length:cap).map(t=>taskRow(t,1)).join('')}`:''}).join(''):'<div class="empty">No work fires today. Suspiciously calm.</div>'}${big?`<button class="s more" data-act="more" data-id="${k}">${S[k]?'Show less':'Show all'}</button>`:''}</div>`;
 }
 function vToday(){
   const st=dayStats(),{td,all,mine}=st,top=all.filter(t=>t.top===td),m=moodOf(td);
@@ -662,22 +729,25 @@ function vToday(){
 const vGarage=()=>`<div class="grid">${focusCard()}${sleepCard()}${wheelCard()}${careCard()}</div>`;
 function vTasks(){
   const td=today(),wk=addDays(td,7),inWork=S.scope==='work';let rows=scoped();
+  const inPM=inWork&&S.stream==='pm',cut=(r,k,cap)=>{const big=r.length>cap+2,all=!big||S[k];return[all?r:r.slice(0,cap),big?`<button class="s more" data-act="more" data-id="${k}">${all?'Show less':'Show all '+r.length}</button>`:'']},cap=innerWidth<640?5:8;
   if(inWork&&S.stream&&S.stream!=='all')rows=rows.filter(t=>streamOf(t)===S.stream);
+  if(inPM&&isPart(S.part))rows=rows.filter(t=>sectionOf(t)===S.part);
   const views=[['myday','My Day'],['upcoming','Upcoming'],['overdue','Oops (late)'],['all','All'],['board','Board'],['done','Victories']];
   let body;
   if(S.view==='board'){
-    body=`<div class="board">${STATUSES.map(([s,l])=>{const c=sortT(rows.filter(t=>t.status===s));return `<div class="col"><h3>${l} · ${c.length}</h3>${c.map(t=>`<div class="mini"><div data-act="edit" data-id="${esc(t.id)}" style="cursor:pointer;font-weight:800">${esc(t.title)}</div><div class="muted">${t.due?esc(fmtDay(t.due)):'No date'} · ${label(PRI,t.priority)}</div><select data-act="move" data-id="${esc(t.id)}" aria-label="Move ${esc(t.title)}" style="margin-top:6px;min-height:36px;padding:4px 8px;font-size:14px">${STATUSES.map(([v,n])=>`<option value="${v}" ${v===s?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`;
+    body=`<div class="board" data-roll="board">${STATUSES.map(([s,l])=>{const c=sortT(rows.filter(t=>t.status===s)),[some,more]=cut(c,'col_'+s,10);return `<div class="col"><h3>${l} · ${c.length}</h3>${some.map(t=>`<div class="mini"><div data-act="edit" data-id="${esc(t.id)}" style="cursor:pointer;font-weight:800">${esc(t.title)}</div><div class="muted">${t.due?esc(fmtDay(t.due)):'No date'} · ${label(PRI,t.priority)}${inWork||S.scope==='all'?' · '+secName(t):''}</div><select data-act="move" data-id="${esc(t.id)}" aria-label="Move ${esc(t.title)}" style="margin-top:6px;min-height:36px;padding:4px 8px;font-size:14px">${STATUSES.map(([v,n])=>`<option value="${v}" ${v===s?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}${more}</div>`}).join('')}</div>`;
   }else{
-    if(S.view==='myday')rows=rows.filter(t=>!isDone(t)&&(t.top===td||(t.due&&t.due<=td)));
+    if(S.view==='myday')rows=rows.filter(t=>!isDone(t)&&(t.top===td||(t.due&&t.due<=td)||noDay(t)));
     if(S.view==='upcoming')rows=rows.filter(t=>!isDone(t)&&t.due&&t.due>td&&t.due<=wk);
     if(S.view==='overdue')rows=rows.filter(overdue);
     if(S.view==='all')rows=rows.filter(t=>!isDone(t));
     if(S.view==='done')rows=rows.filter(isDone).sort((a,b)=>(b.completed_at||'').localeCompare(a.completed_at||''));else sortT(rows);
-    if(inWork&&rows.length)body=STREAMS.map(([s,l])=>{const r=rows.filter(t=>streamOf(t)===s);return r.length?`<div class="card" style="margin-bottom:14px"><h2><span>${l}</span><span class="tag ${s}">${r.length}</span></h2>${r.map(t=>taskRow(t)).join('')}</div>`:''}).join('');
+    if(S.scope!=='personal'&&rows.length)body=[['','Personal','pers'],...SECTIONS].map(([s,l,c])=>{const r=rows.filter(t=>sectionOf(t)===s),[some,more]=cut(r,'all_'+(s||'pers'),cap);return r.length?`<div class="card" style="margin-bottom:14px"><h2><span>${l}</span><span class="tag ${c}">${r.length}</span></h2>${some.map(t=>taskRow(t,3)).join('')}${more}</div>`:''}).join('');
     else body=`<div class="card">${listOr(rows.map(t=>taskRow(t)),S.view==='overdue'?'Nothing late. Who are you, and what did you do with the old you?':EMPTY.tasks)}</div>`;
   }
   return `<div class="seg">${(()=>{const o=list('tasks').filter(t=>!isDone(t));return[['personal','Personal',o.filter(t=>t.ws!=='work').length],['work','Work',o.filter(t=>t.ws==='work').length],['all','Combined',o.length]]})().map(([v,l,n])=>`<button data-act="scope" data-id="${v}" class="${S.scope===v?'on':''}">${l} · ${n}</button>`).join('')}</div>
-  ${inWork?`<div class="seg">${[['all','All work'],...STREAMS].map(([v,l])=>{const n=list('tasks').filter(t=>t.ws==='work'&&!isDone(t)&&(v==='all'||streamOf(t)===v)).length;return `<button data-act="stream" data-id="${v}" class="${(S.stream||'all')===v?'on':''}">${l} · ${n}</button>`}).join('')}</div>`:''}
+  ${inWork?`<div class="seg">${[['all','All work'],...STREAMS.map(([v,l])=>[v,{pm:'<span class="lng">'+l+'</span><span class="sht">PM</span>',bd:'<span class="lng">'+l+'</span><span class="sht">BD</span>'}[v]||l])].map(([v,l])=>{const n=list('tasks').filter(t=>t.ws==='work'&&!isDone(t)&&(v==='all'||streamOf(t)===v)).length;return `<button data-act="stream" data-id="${v}" class="${(S.stream||'all')===v?'on':''}">${l} · ${n}</button>`}).join('')}</div>`:''}
+  ${inPM?`<div class="seg">${[['all','All PM'],...PARTS].map(([v,l])=>{const n=list('tasks').filter(t=>streamOf(t)==='pm'&&!isDone(t)&&(v==='all'||sectionOf(t)===v)).length;return `<button data-act="part" data-id="${v}" class="${(S.part||'all')===v?'on':''}">${l} · ${n}</button>`}).join('')}</div>`:''}
   <div class="seg">${views.map(([v,l])=>`<button data-act="view" data-id="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-bottom:14px"><input id="tsearch" placeholder="Find that thing you swore you'd do" aria-label="Search tasks" value="${esc(S.q)}"><button class="p nb" data-act="newtask">New task</button></div>${body}`;
 }
@@ -1030,7 +1100,285 @@ function jarCard(){
 }
 let _rz;window.addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>placeCars(false),150)});
 document.addEventListener('input',e=>{if(e.target.id==='sbed'||e.target.id==='swake')sleepDraw()});
-const VIEWS={garage:vGarage,today:vToday,tasks:vTasks,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
+/* ---------- projects ----------
+   Every PM or BD project is a timeline of steps, from the one needed now to the end. The step he is on is an ordinary work task too: t.link.p is the project, t.link.s the step.
+   Closing it, from any list, opens the step after it and goes there. Closed steps stay on the timeline and in Victories, with date and proof. */
+const DATE=/^\d{4}-\d\d-\d\d$/;
+const eff=t=>(t.pull&&t.pull.to===t.due?t.pull.from:t.due)||''; // the project's own date, also when flexible work was pulled forward
+const noDay=t=>!!t.link?.p&&!t.due&&!isDone(t)&&t.status!=='waiting'; // needs a date from him; one that waits for somebody does not
+const stepKey=(p,s)=>'wp-'+p+'-'+s;
+const isShut=st=>st==='completed'||st==='cancelled';
+/* a second lane (l) goes on by itself; the main one never waits for it, except at the first production */
+const nextOf=(v,x)=>(x.l&&v.left.find(y=>y.i>x.i&&y.l===x.l))||v.left.find(y=>y.i!==x.i&&!y.l)||v.left.find(y=>y.i!==x.i)||null;
+/* a project with its steps as they are now: his own task rows first, then what the work page last sent. st: 0 to come, 1 open, 2 done, 3 not needed */
+function pv(id){
+  const p=D.projects.get(id);if(!p||!Array.isArray(p.steps))return null;
+  const R=new Map(),better=(a,b)=>isDone(a)!==isDone(b)?!isDone(a):(a.updated_at||'')>(b.updated_at||'');
+  for(const t of D.tasks.values())if(t.link?.p===id&&t.link.s&&(!R.has(t.link.s)||better(t,R.get(t.link.s))))R.set(t.link.s,t);
+  const L=p.steps.map((s,i)=>{const r=R.get(s.id)||null,st=!r?s.s||0:!isDone(r)?1:r.status==='completed'?2:!s.s&&r.link.h?0:3;
+    return{...s,i,r,st,due:st===1?(r?eff(r):s.o||''):'',pr:r?.proof||s.pr||'',dt:st>1?(r?.completed_at?key(new Date(r.completed_at)):s.dt||''):''}});
+  const left=p.stop?[]:L.filter(x=>x.st<2),opens=left.filter(x=>x.st===1).sort((a,b)=>dueRank(a).localeCompare(dueRank(b))||a.i-b.i);
+  /* expected dates: k days after the step before it, or its own fixed date (d). A step with neither is a gap, and the count goes on from the last known date. Same rules as the work page. */
+  const td=today(),far=(a,b)=>a>b?a:b,E={};let main='';
+  const go=(d,x)=>x.st===1?(x.due?far(far(x.due,td),d):''):x.d?far(x.d,d):d&&x.k!=null?addDays(d,x.k):'';
+  for(const x of left){
+    const l=x.l||0;if(x.id==='first')for(const k in E)main=far(main,E[k]);
+    const d=go(l&&l in E?E[l]:main,x);if(d){if(l)E[l]=d;else main=d}
+    x.at=x.st===1?x.due:d;
+  }
+  const z=left[left.length-1];
+  return{p,L,left,opens,cur:opens[0]||null,done:L.filter(x=>x.st>1).length,gaps:left.filter(x=>!x.at).length,end:z&&z.at?left.reduce((m,x)=>far(m,x.at),''):'',over:!!p.stop||!left.length};
+}
+const dueRank=x=>x.due||(x.r?.status==='waiting'||x.y?'9999':today());
+const headOf=v=>v.cur||v.left[0]||null;
+const nextDay=x=>{const td=today();if(x.d&&x.d>=td)return x.d;if(x.k==null&&!x.d)return'';const d=addDays(td,x.k||0);return parse(d).getDay()===5?addDays(d,1):d};
+/* the task of a step. An empty h tells the work page that this row was written here first. */
+function stepRow(v,x,after){
+  const title=v.p.name+': '+x.t,r=x.r||{title,recur:'none',notes:'',created_at:new Date().toISOString()};
+  return[x.r?.id||stepKey(v.p.id,x.id),{...r,ws:'work',stream:v.p.area==='BD'?'bd':'pm',priority:x.r?.priority||after?.priority||'medium',status:'todo',due:nextDay(x),top:null,completed_at:null,proof:x.st?x.pr||'':'',link:{v:1,h:'',p:v.p.id,s:x.id,a:after?.id||'',title}}];
+}
+/* a step was closed or opened again: open the one after it, or take back the one it had opened, and go there */
+async function stepTurn(t,was){
+  const p=t?.link?.p,v=p&&isShut(t.status)!==isShut(was)?pv(p):null,me=v?.L.find(x=>x.id===t.link.s);if(!me)return;
+  const jobs=[];let to=me.id;
+  if(isShut(t.status)){
+    const n=nextOf(v,me);S.pw=t.id;
+    if(n){to=n.id;if(!n.st)jobs.push(save('tasks',...stepRow(v,n,t)))}
+    else{to='end';if(!v.p.stop)celebrate(null,'Project finished. Chequered flag.',150)}
+  }else for(const r of list('tasks'))if(r.link?.p===p&&r.link.a===t.id&&r.id.startsWith('wp-')&&r.status==='todo'&&!r.notes&&!r.proof&&Date.parse(r.updated_at)-Date.parse(r.created_at)<2000)jobs.push(del('tasks',r.id)); // only the one it opened, and only if he never touched it
+  goStep(p,to);await Promise.all(jobs);
+}
+async function stepSet(v,x,st,el){
+  if(x.r&&x.st)return setStatus(x.r,st,el);
+  const[id,r]=stepRow(v,x),was=x.st===2?'completed':x.st===3?'cancelled':'todo'; // no task of its own yet: it gets one, so the history keeps it
+  if(st==='completed')celebrate(el,pick(WINS),46);
+  const ok=save('tasks',id,st==='todo'?r:{...r,due:x.due||'',status:st,completed_at:st==='completed'?new Date().toISOString():null});
+  await stepTurn(D.tasks.get(id),was);return ok;
+}
+function goStep(p,s){
+  S.hit=p+'/'+s;if(S.tab==='projects'&&!$('sheet').open)S.pid=p;else S.sheet=p;render();
+  const e=document.querySelector(($('sheet').open?'#sheet':'#main')+' .wyl>.hit');
+  e?.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});e?.focus({preventScroll:true});
+}
+/* inside a project everything is his own Arabic wording, right to left */
+const AR=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'],LACK='ناقص:';
+const dm=k=>{const d=parse(k),y=k.slice(0,4);return `<bdi>${d.getDate()}/${d.getMonth()+1}${y===today().slice(0,4)?'':'/'+y}</bdi>`};
+const days=n=>n===1?'يوم':n===2?'يومين':`<bdi>${n}</bdi> ${n<11?'أيام':'يوم'}`,steps=n=>n===1?'خطوة واحدة':n===2?'خطوتين':`<bdi>${n}</bdi> ${n<11?'خطوات':'خطوة'}`;
+const dueAr=(k,wait)=>{if(!k)return wait?'مستني ميعاد':'محتاج ميعاد';const n=Math.round((parse(today())-parse(k))/864e5);return n>0?'متأخر '+days(n):n===0?'النهارده':n===-1?'بكره':AR[parse(k).getDay()]+' '+dm(k)};
+const wyBar=v=>`<span class="wys" role="img" aria-label="${v.done} of ${v.L.length} steps closed">${v.L.map(x=>`<i class="${['','n','d','x'][x.st]}"></i>`).join('')}</span>`;
+/* under the task itself, in the ordinary lists */
+function wyRow(t){
+  const v=t.link?.p?pv(t.link.p):null,x=v?.L.find(z=>z.id===t.link.s);if(!x)return'';const n=isDone(t)?null:nextOf(v,x);
+  const say=isDone(t)?(t.status==='completed'?(x.pr?'الإثبات: '+esc(x.pr):'<b class="wyq">الإثبات ناقص</b>'):'مش لازمة'+(x.pr?': '+esc(x.pr):'')):n?'<b>بعدها:</b> '+esc(n.t):'<b>دي آخر خطوة</b>';
+  return `<button type="button" class="wym" data-act="sheet" data-id="${esc(v.p.id)}" data-s="${esc(x.id)}" dir="rtl">${wyBar(v)}<span>خطوة <bdi>${x.i+1}</bdi> من <bdi>${v.L.length}</bdi> · ${say}</span></button>`;
+}
+const wyField=(x,act,lab,type,val,ph)=>`<label class="wyf"><span>${lab}</span><input type="${type}" data-keep data-act="${act}" data-id="${esc(x.r.id)}" value="${esc(val)}"${ph?` placeholder="${ph}"`:''}></label>`;
+function wyStep(v,x){
+  const hit=S.hit===v.p.id+'/'+x.id,cls=['','n','d','x'][x.st],shut=x.st>1,ref=`data-p="${esc(v.p.id)}" data-id="${esc(x.id)}"`;
+  const name=x.r&&x.st?`<button type="button" class="wyn-t" data-act="edit" data-id="${esc(x.r.id)}">${esc(x.t)}</button>`:`<b>${esc(x.t)}</b>`,who=x.w?'مستني '+esc(x.w):'عليك';let b;
+  if(x.st===1){
+    const wait=x.r?.status==='waiting'||(!x.r&&x.y),bad=x.due?x.due<today():!wait;
+    b=`<div class="wyn">${name}${x.a?`<p>${esc(x.a)}</p>`:''}<small>${who} · <span class="${bad?'wyq':''}">${dueAr(x.due,wait)}</span>${x.y?` · السبب: ${esc(x.y)}`:''}</small>${x.e?`<small>تتقفل بـ: ${esc(x.e)}</small>`:''}${x.r?wyField(x,'stepday','الميعاد','date',x.due):''}<div class="wya"><button type="button" class="s" data-act="skip" ${ref}>مش لازمة</button></div></div>`;
+  }else if(shut){
+    const ask=x.r&&(S.pw===x.r.id||(hit&&!x.pr)),lab=x.st===2?'الإثبات':'السبب';
+    b=`<div>${name}<small>${x.st===2?'خلصت':'مش لازمة'}${x.dt?' '+dm(x.dt):''}${!ask&&x.pr?' · '+esc(x.pr):''}${!ask&&!x.pr&&x.st===2?` · ${x.r?`<button type="button" class="wyp wyq" data-act="proofopen" data-id="${esc(x.r.id)}">الإثبات ناقص</button>`:'<span class="wyq">الإثبات ناقص</span>'}`:''}</small>${ask?wyField(x,'proof',lab,'text',x.pr,x.st===2?'إيميل أو عرض سعر أو أمر تنفيذ، بتاريخه':'مين قرر، وإمتى'):''}</div>`;
+  }else{
+    const first=!v.opens.length&&v.left[0]===x;
+    b=`<div>${name}<small>${[who,x.e?esc(x.e):'',x.at?'متوقع '+dm(x.at):'<span class="wyq">ميعادها ناقص</span>'].filter(Boolean).join(' · ')}</small>${first?`<div class="wya"><button type="button" class="p s" data-act="begin" ${ref}>ابدأ الخطوة دي</button></div>`:''}</div>`;
+  }
+  return `<li class="${cls}${hit?' hit':''}"${hit?' tabindex="-1"':''}><button type="button" class="chk ${shut?'on':''}" data-act="step" ${ref} aria-pressed="${shut}" aria-label="${shut?'Open again':'Mark as done'}: ${esc(x.t)}">${x.st===2?'✓':x.st===3?'–':''}</button>${b}</li>`;
+}
+function wyLine(v,sheet){
+  const{p,L}=v,id=esc(p.id),head=L.findIndex(x=>x.st<2),fold=!v.over&&head>3&&S.hist!==p.id,show=(fold?L.slice(head-1):L).filter(x=>!p.stop||x.st>1),notes=(p.note||'').split('\n').filter(Boolean);
+  const sum=p.stop?`اتقفل بقرار${p.sd?' '+dm(p.sd):''}: ${esc(p.stop)}`:v.over?'خلص بالكامل.':`باقي ${steps(v.left.length)}. ${v.end?`الإقفال متوقع ${dm(v.end)}.${v.gaps?` ولسه ناقص ميعاد ${steps(v.gaps)} قبله.`:''}`:`ميعاد الإقفال ناقص: ${steps(v.gaps)} من غير مدة أو ميعاد.`}`;
+  return `<div class="wyt"><div><b>${esc(p.name)}</b>${sheet?'<button type="button" class="wyc" data-act="shut" aria-label="Close">×</button>':''}</div>${wyBar(v)}</div><p class="wyu">${sum}</p>
+  <ol class="wyl">${head>3&&!v.over?`<li class="f"><i></i><button type="button" class="wyp" data-act="hist" data-id="${id}" aria-expanded="${!fold}">${fold?`اللي خلص قبل كده: ${steps(head-1)}`:'اخفي اللي خلص'}</button></li>`:''}${show.map(x=>wyStep(v,x)).join('')}<li class="end${v.over?' d':''}${S.hit===p.id+'/end'?' hit" tabindex="-1':''}"><i></i><div><b>${v.over&&!p.stop?'خلص المشروع':'خلص لما'}</b><small>${p.goal?esc(p.goal):'<span class="wyq">ناقص</span>'}</small></div></li></ol>
+  ${notes.length?`<div class="wyo">${notes.map(n=>n.startsWith(LACK)?`<p class="wyq">${esc(n)}</p>`:`<p>${esc(n)}</p>`).join('')}</div>`:''}<div class="wya"><button type="button" class="s" data-act="editproj" data-id="${id}">عدّل المشروع وخطواته</button></div>`;
+}
+let LATE=false; // a redraw that waits until he leaves the field he is typing in
+const typing=box=>{const a=document.activeElement;return a?.dataset?.keep!==undefined&&box.contains(a)};
+/* redraw a box without losing the place: focus, and how far its parts were scrolled */
+function redraw(box,html){
+  const a=document.activeElement,k=a!==box&&box.contains(a)&&a.dataset?.act?`[data-act="${a.dataset.act}"]`+['id','p'].map(n=>a.dataset[n]?`[data-${n}="${CSS.escape(a.dataset[n])}"]`:'').join(''):'';
+  const at=[...box.querySelectorAll('[data-roll]')].map(e=>[e.dataset.roll,e.scrollTop,e.scrollLeft]),top=box.scrollTop;
+  box.innerHTML=html;box.scrollTop=top;for(const[r,y,x]of at){const e=box.querySelector(`[data-roll="${CSS.escape(r)}"]`);if(e){e.scrollTop=y;e.scrollLeft=x}}
+  if(k)box.querySelector(k)?.focus({preventScroll:true});
+}
+function drawSheet(){
+  const d=$('sheet'),v=S.sheet?pv(S.sheet):null;
+  if(!v){if(d.open)d.close();return}
+  if(d.open&&typing(d)){LATE=true;return}
+  redraw(d,`<div class="wyb" dir="rtl">${wyLine(v,true)}</div>`);if(!d.open)d.showModal();
+}
+/* date and proof are saved in place, without a form */
+function keepField(e,left){
+  const t=D.tasks.get(e.dataset.id),v=e.value.trim();if(!t)return;
+  if(e.dataset.act==='proof'){if(v!==(t.proof||''))save('tasks',t.id,{...t,proof:v})}
+  else if(v!==eff(t)&&(v?v>'2024'&&v<'2100':left))save('tasks',t.id,{...t,due:v,...(t.pull?{pull:null}:{})});
+}
+document.addEventListener('focusout',e=>{if(e.target.dataset?.keep===undefined)return;keepField(e.target,true);setTimeout(()=>{if(LATE){LATE=false;render()}})});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.keep!==undefined)e.target.blur()});
+$('sheet').addEventListener('close',()=>{const f=$('sheet').querySelector('input[data-act=proof]');if(f)keepField(f,true);S.sheet=S.hit=null});
+/* forget the project first: a snapshot that lands while the sheet is closing must not open it again */
+const shutSheet=()=>{S.sheet=null;$('sheet').close()};
+$('sheet').addEventListener('cancel',()=>{S.sheet=null});
+$('sheet').addEventListener('click',e=>{if(e.target===e.currentTarget)shutSheet()});
+addEventListener('hashchange',()=>{if($('sheet').open)shutSheet()});
+function wyCard(v,on,auto){
+  const{p}=v,h=headOf(v),n=h&&nextOf(v,h),wait=h&&(h.r?.status==='waiting'||(!h.r&&h.y)),late=h&&(!v.cur||(h.due?h.due<today():!wait)),last=v.over?v.L.reduce((m,x)=>x.dt>m?x.dt:m,p.sd||''):'';
+  return `<section class="wy${on?' on':auto?' auto':''}"><button type="button" class="wyh" data-act="proj" data-id="${esc(p.id)}" aria-expanded="${on}" dir="rtl"><span class="a"><b>${esc(p.name)}</b>${wyBar(v)}</span><span class="b">${v.over?(p.stop?'اتقفل بقرار':'خلص بالكامل')+(last?' '+dm(last):''):`<span class="wyi">خطوة <bdi>${h.i+1}</bdi> من <bdi>${v.L.length}</bdi></span><b class="${late?'wyq':''}">${v.cur?dueAr(h.due,wait):'محتاج يبدأ'}</b>`}</span>${h?`<span class="c"><b>${esc(h.t)}</b><small>${n?'بعدها: '+esc(n.t):'دي آخر خطوة'}</small></span>`:''}</button>${on||auto?`<div class="wyb" dir="rtl" data-roll="${esc(p.id)}">${wyLine(v)}</div>`:''}</section>`;
+}
+const partOf=p=>p.area==='BD'?'bd':isPart(p.part)?p.part:'general',segs=(act,on,L)=>`<div class="seg">${L.map(([k,l,n])=>`<button type="button" data-act="${act}" data-id="${k}" class="${on===k?'on':''}" aria-pressed="${on===k}">${l} · ${n}</button>`).join('')}</div>`;
+function vProjects(){
+  const V=[...D.projects.keys()].map(pv).filter(Boolean),f=S.pf||'all',g=f==='PM'?S.pg||'all':'all';
+  const is=(v,k,j)=>k==='done'?v.over:!v.over&&(k==='all'||v.p.area===k)&&(j==='all'||partOf(v.p)===j),n=(k,j='all')=>V.filter(v=>is(v,k,j)).length;
+  const at=v=>v.over?'':v.cur?dueRank(v.cur):today(),by=(a,b)=>at(a).localeCompare(at(b))||(a.p.n||0)-(b.p.n||0),held=S.hit&&S.pid&&S.hit.startsWith(S.pid+'/')?S.pid:'';
+  const rows=V.filter(v=>is(v,f,g)||v.p.id===held).sort(by),pick=rows.find(v=>v.p.id===S.pid),cap=f==='all'?3:f==='PM'&&g==='all'?5:1e3; // a short list: the nearest ones first, the rest one tap away
+  const groups=(f==='done'?[['done','Finished','work',rows]]:SECTIONS.slice(1).map(([k,l,c])=>[k,l,c,rows.filter(v=>partOf(v.p)===k)])).filter(x=>x[3].length).map(([k,l,c,r])=>{const big=r.length>cap+1,all=!big||S['pg_'+k];return{k,l,c,big,all,n:r.length,r:all?r:r.filter((v,i)=>i<cap||v===pick)}});
+  let first=!pick;const card=v=>{const auto=first;first=false;return wyCard(v,v===pick,auto)},lines=groups.reduce((a,x)=>a+1+x.r.length+x.big,0);
+  return `<div class="wybar"><div>${segs('pf',f,[['all','All projects',n('all')],['PM','PM',n('PM')],['BD','BD',n('BD')],['done','Finished',n('done')]])}${f==='PM'?segs('pg',g,[['all','All PM',n('PM')],...PARTS.map(([k,l])=>[k,l,n('PM',k)])]):''}</div><div class="wyx"><button type="button" class="p nb" data-act="newproj">New project</button><button type="button" class="nb" data-act="folders" id="fold"${FOLD?' disabled':''}>${FOLD||'Excel folders'}</button></div></div>
+  ${rows.length?`<div class="wyg" style="grid-template-rows:repeat(${lines},auto) 1fr">${groups.map(x=>`<h2 class="wyk">${x.l} <span class="tag ${x.c}">${x.n}</span></h2>${x.r.map(card).join('')}${x.big?`<button type="button" class="s more wyz" data-act="more" data-id="pg_${x.k}">${x.all?'Show less':'Show all '+x.n}</button>`:''}`).join('')}</div>`:`<div class="card"><div class="empty">${f==='done'?'No project has crossed the line yet.':V.length?'Nothing open here.':'Your projects arrive with the first link to the work page.'}</div></div>`}${linkBar()}`;
+}
+/* the steps as text: one per line, then between bars who, what closes it, and how many days after the one before it, or a fixed date */
+const digits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),dmy=k=>`${+k.slice(8)}/${+k.slice(5,7)}/${k.slice(0,4)}`,stepLine=s=>[s.t,s.w||'',s.e||'',s.d?dmy(s.d):s.k??''].join(' | ').replace(/(\s*\|\s*)+$/,'');
+const timing=x=>{const s=digits(x).trim(),m=s.match(/^(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}))?$/);if(!m){const n=parseInt(s,10);return{k:n>=0&&n<1000?n:null,d:''}}
+  const f=y=>`${y}-${pad(m[2])}-${pad(m[1])}`,d=f(+m[3]||+today().slice(0,4)),real=d=>DATE.test(d)&&key(parse(d))===d;return{k:null,d:!real(d)?'':!m[3]&&d<today()?f(+today().slice(0,4)+1):d}};
+function readSteps(text,old){
+  const L=text.split('\n').map(l=>{const[t,w,e,k]=l.split('|').map(x=>x.replace(/\s+/g,' ').trim());return{t,w:w||'',e:e||'',...timing(k)}}).filter(x=>x.t),used=new Set();
+  const at=L.map((x,i)=>{let j=old.findIndex((s,z)=>!used.has(z)&&s.t===x.t);if(j<0&&L.length===old.length&&!used.has(i)&&!L.some(y=>y.t===old[i].t))j=i;if(j>=0)used.add(j);return j}),ids=new Set(old.map(s=>s.id));let c=0;
+  return{steps:L.map((x,i)=>{if(at[i]>=0)return{...old[at[i]],...x};do c++;while(ids.has('n'+c));return{id:'n'+c,...x,add:true}}),cut:old.filter((s,z)=>!used.has(z))};
+}
+const TPL={
+  machine:'تأكيد الاحتياج\nالـ Checklist والمقاسات\nعرض السعر | فريق المشتريات | عرض السعر بتاريخه\nالموافقة على الشراء | {boss} | إيميل بالموافقة\nأمر التنفيذ والدفع | فريق المشتريات | أمر التنفيذ بتاريخه\nالوصول | فريق المشتريات | إذن الاستلام\nالتركيب | {tech} | محضر التركيب\nتشغيل وعينات | {tech} | نتيجة العينات مكتوبة\nالتسليم للإنتاج | فريق الإنتاج | إيميل بالاستلام',
+  design:'Brief بميعاد قرار | {art} | الـ Brief متبعت بإيميل\nالتصميم وتجاربه | {art} | آخر نسخة من التصميم | 30\nموافقة الفريق | الفريق | إيميل بالموافقة\nالاعتماد النهائي | {boss} | إيميل بالاعتماد\nملف الطباعة | {art} | الملف النهائي متبعت | 7\nعرض سعر الطباعة | فريق المشتريات | عرض السعر بتاريخه\nأمر التنفيذ | فريق المشتريات | أمر التنفيذ بتاريخه\nالاستلام | فريق المشتريات | إذن الاستلام',
+  sales:'الأرقام من ملف المسحوبات\nالسبب\nالحل ومسؤوله وميعاده | فريق المبيعات\nالموافقة على الحل | {boss} | إيميل بالموافقة\nالتنفيذ | فريق المبيعات | إثبات من المسؤول\nقياس الأثر | | الرقم قبل وبعد، من ملف المسحوبات'};
+/* ready steps name a role, not a person, so no name stands in this file */
+const ROLE={boss:'الإدارة',tech:'فريق الإنتاج',art:'فريق التصميم'},named=t=>t.replace(/\{(\w+)\}/g,(m,k)=>ROLE[k]||m);
+/* new project, a task that becomes the first step of one, or the steps of one that runs */
+function projForm(v,from){
+  const p=v?.p,old=v?v.L:[],bd=p?.area==='BD',secs=SECTIONS.slice(1).map(([k,l])=>[k,l]),start=from?sectionOf(from):S.pf==='BD'?'bd':S.pf==='PM'&&isPart(S.pg)?S.pg:'product';
+  openForm(p?'Edit project':from?'Plan it to the end':'New project',[
+    {k:'name',label:'Project',v:p?p.name:from?from.title:'',req:true},
+    ...(p?bd?[]:[{k:'part',label:'Section',type:'select',v:partOf(p),opts:secs.slice(0,4)}]:[{html:'<div class="two">'},{k:'part',label:'Section',type:'select',v:start==='work'?'general':start,opts:secs},{k:'day1',label:'Date of the first step',type:'date',v:from?from.due:''},{html:'</div>'},{k:'tpl',label:'Start from',type:'select',v:'',opts:[['','My own steps'],['machine','Machine or device'],['design','Design'],['sales','Sales issue']]}]),
+    {k:'steps',label:'Steps to the end, one per line. Optional after each: | who | closes with | days after the one before, or a date like 15/2',type:'area',v:old.map(stepLine).join('\n')},
+    {k:'goal',label:'Finished when',v:p?p.goal:'',ph:'The result that ends it'},
+    {k:'note',label:'Notes, one per line. Start a missing item with «'+LACK+'»',type:'area',v:p?p.note:''},
+    ...(p?[{k:'stop',label:'Closed by decision: who decided, and when. Leave it empty while it runs',v:p.stop}]:[])],
+    async f=>{
+      const{steps,cut}=readSteps(f.steps,old),busy=cut.find(s=>s.st),part=bd?'bd':f.part,area=part==='bd'?'BD':'PM',note=f.note.split('\n').map(l=>l.trim()).filter(Boolean).join('\n');
+      if(f.name.length<2)return'Name the project';if(!steps.length)return'Write the steps, one per line';if(!f.goal)return'Say what result ends it';
+      if(busy)return'“'+busy.t+'” already started, so it cannot be removed. Close it instead.';
+      const same=(a,b)=>(a??'')===(b??''),bit=(s,o)=>({id:s.id,t:s.t,w:s.w,e:s.e,a:o?.a||'',y:o?.y||'',k:s.k??null,d:s.d||'',o:o?.o||'',l:o?.l||0,s:o?.s||0,pr:o?.pr||'',dt:o?.dt||'',u:o?[...new Set((o.u||'')+['t','w','e','k','d'].filter(k=>!same(s[k],o[k])).join(''))].join(''):'+'});
+      if(p){
+        const now=D.projects.get(p.id)||p,by=new Map(now.steps.map(s=>[s.id,s])),next=steps.map(s=>bit(s,by.get(s.id))),kept=now.steps.filter(s=>!cut.some(c=>c.id===s.id)).map(s=>s.id).join();
+        const u=(f.name!==now.name?'n':'')+(f.goal!==now.goal?'g':'')+(note!==(now.note||'')?'x':'')+(part!==partOf(now)?'r':'')+(f.stop!==now.stop?'s':'')+(next.map(s=>s.id).join()!==kept||cut.length?'o':'');if(!u&&!next.some(s=>s.u))return;
+        const rows=list('tasks').filter(t=>t.link?.p===p.id);
+        await save('projects',p.id,{...now,name:f.name,part,goal:f.goal,note,stop:f.stop,sd:f.stop?(now.stop?now.sd:today()):'',steps:next,h:'',u:[...new Set((now.h?'':now.u||'')+u)].join(''),cut:[...new Set([...(now.h?[]:now.cut||[]),...cut.map(c=>c.id)])]});
+        /* closing the whole project closes its open steps with it, and opening it again brings them back */
+        if(f.stop&&!now.stop)for(const t of rows)if(!isDone(t))await save('tasks',t.id,{...t,status:'cancelled',proof:f.stop,completed_at:null});
+        if(!f.stop&&now.stop)for(const t of rows)if(t.status==='cancelled'&&t.proof===now.stop)await save('tasks',t.id,{...t,status:'todo',proof:''});
+        S.pid=p.id;return;
+      }
+      if(!f.day1)return'Set a date for the first step';
+      const id='p'+Date.now().toString(36),doc={v:1,h:'',u:'',cut:[],n:1000+D.projects.size,c:'',area,part,name:f.name,goal:f.goal,note,stop:'',sd:'',steps:steps.map(s=>bit(s))};
+      if(!await save('projects',id,doc))return'It was not saved. Try again.';const v=pv(id),[tid,r]=stepRow(v,v.L[0]),row={...r,due:f.day1};
+      await(from?save('tasks',from.id,{...(D.tasks.get(from.id)||from),ws:'work',stream:row.stream,due:f.day1,link:row.link}):save('tasks',tid,row));
+      if(S.pf!=='all')S.pf=area;S.pg='all';setTimeout(()=>{if(S.tab!=='projects')location.hash='projects';setTimeout(()=>goStep(id,steps[0].id),60)});
+    });
+  for(const k of ['name','steps','goal','note','stop'])if($('f_'+k))$('f_'+k).dir='auto';const st=$('f_steps'),tp=$('f_tpl');let put='';st.rows=9;const side=()=>{st.dir=/[\u0600-\u06ff]/.test(st.value)?'rtl':'auto'};st.addEventListener('input',side);side();
+  if(tp)tp.onchange=()=>{if(!st.value.trim()||st.value===put){st.value=put=named(TPL[tp.value]||'');side()}else{tp.value='';toast('Your own steps are kept. Clear them first to use ready ones.')}};
+  if($('f_note'))$('f_note').style.minHeight='84px';
+}
+/* ---------- link with the work page ----------
+   Whichever of the two is open runs the other one inside it, out of sight. The work page works out every change itself.
+   Here we only hand it the project tasks, and write back what it asks for: status, date, proof, and each project with its steps. */
+const WORK='https://claude.ai/artifact/UFAWKrHKRKUppwwLrMVvag';
+const LK={own:new Map(),h:null,child:false,k:'',at:'',seq:0,ids:[],sent:'',st:'',busy:false,heard:0,q:Promise.resolve(),n:0,err:false,t:0};
+const bare=t=>{const{link,pull,proof,...r}=t;return r}; // a copy that starts a life of its own
+function linkPush(force){
+  if(!LK.h||!LK.k||LK.n||!loaded.has('tasks')||!loaded.has('projects')||(LK.child&&!LK.heard))return; // inside another page: say nothing before it shows the shared key
+  const want=new Set(LK.ids),tasks=[],miss=LK.ids.filter(i=>!D.tasks.has(i)),ph={},np=[];
+  for(const t of D.tasks.values())if(want.has(t.id)||(t.link&&!t.link.h)||(!isDone(t)&&(t.link||t.id.startsWith('wp-'))))tasks.push({id:t.id,s:t.status,d:eff(t),u:t.updated_at||'',o:t.updated_at&&LK.own.get(t.id)===t.updated_at?1:0,h:t.link?.h||'',v:t.link?.v||0,p:t.link?.p||'',q:t.link?.s||'',a:t.link?.h?'':t.link?.a||'',f:t.proof||''});
+  for(const p of D.projects.values()){ph[p.id]=p.h||'';if(!p.h)np.push({id:p.id,area:p.area,part:p.part||'',name:p.name,goal:p.goal,note:p.note||'',stop:p.stop,u:p.u||'',cut:p.cut||[],steps:p.steps.map(s=>({id:s.id,t:s.t,w:s.w,e:s.e,k:s.k??null,d:s.d||'',u:s.u||''}))})}
+  const body={v:1,k:LK.k,tasks,miss,ph,np},s=JSON.stringify(body);
+  if(s===LK.sent&&!force)return;
+  LK.sent=s;LK.h({...body,seq:++LK.seq});
+}
+async function linkStart(){
+  if(LK.h||LK.busy||!LK.k||!loaded.has('tasks')||!loaded.has('projects'))return;LK.busy=true;
+  let e=null;try{e=await window.claude?.use?.('embed')}catch{}
+  const hear=m=>{LK.n++;LK.q=LK.q.then(()=>linkHear(m)).then(()=>{LK.err=false},()=>{LK.err=true;clearTimeout(LK.t);LK.t=setTimeout(()=>linkPush(true),20000)}).then(()=>{LK.n--;linkUi();if(!LK.err)linkPush()})};
+  const call=x=>({server:'Artifacts',tool:'render_artifact',input:{slug:WORK,input:x}});
+  try{
+    if(document.documentElement.dataset.embedded!=null){
+      LK.child=true;LK.st='none';LK.h=x=>e.emit(x);e.onInput(hear);const m=e.input();if(m)hear(m);
+    }else{
+      const h=await e.render($('proj'),call({v:1,k:LK.k,seq:0,tasks:[],miss:[]}));
+      LK.h=x=>h.update(call(x));h.onMessage(hear);
+      h.onStatus(s=>{LK.st=s.status;linkUi();if(s.status==='live')setTimeout(()=>{if(!LK.heard)linkPush(true)},12000)});
+      linkPush();
+    }
+  }catch{LK.st='none'}
+  linkUi();
+}
+const IDS=/^[\w-]{1,120}$/,STEP=/^[\w.-]{1,60}$/,txt=(x,n=600)=>typeof x==='string'?x.slice(0,n):'',int=x=>Number.isFinite(x)?x:0,day=x=>typeof x==='string'&&DATE.test(x)?x:'';
+const linkTo=l=>!l||typeof l!=='object'?null:{v:int(l.v),h:txt(l.h,40),p:typeof l.p==='string'&&IDS.test(l.p)?l.p:'',s:typeof l.s==='string'&&STEP.test(l.s)?l.s:'',a:typeof l.a==='string'&&IDS.test(l.a)?l.a:'',title:txt(l.title,400)};
+const projTo=d=>!d||typeof d!=='object'||!Array.isArray(d.steps)?null:{v:int(d.v),h:txt(d.h,40),n:int(d.n),c:txt(d.c,20),part:d.area==='BD'?'bd':isPart(d.part)?d.part:'general',area:d.area==='BD'?'BD':'PM',name:txt(d.name,200),goal:txt(d.goal),note:txt(d.note,3000),stop:txt(d.stop),sd:day(d.sd),
+  steps:d.steps.slice(0,120).filter(x=>x&&typeof x.id==='string'&&STEP.test(x.id)).map(x=>({id:x.id,t:txt(x.t,300),w:txt(x.w,120),e:txt(x.e),a:txt(x.a,1200),y:txt(x.y),k:Number.isFinite(x.k)?x.k:null,d:day(x.d),o:day(x.o),l:int(x.l),s:[0,1,2,3].includes(x.s)?x.s:0,pr:txt(x.pr,2000),dt:day(x.dt)}))};
+async function linkHear(m){
+  if(!LK.k||!m||m.v!==1||m.k!==LK.k||!Array.isArray(m.ids)||!Array.isArray(m.w))return;
+  LK.ids=m.ids.filter(i=>typeof i==='string'&&IDS.test(i)).slice(0,2000);
+  if(m.seq===LK.seq){ // an answer to older data is dropped: a newer one is on its way
+    for(const x of (Array.isArray(m.p)?m.p:[]).slice(0,200))await linkProj(x);
+    for(const w of m.w.slice(0,500))await linkApply(w);
+  }
+  LK.heard=Date.now();if(LK.child)LK.st='live';
+  if(LK.heard-Date.parse(LK.at||0)>36e5){LK.at=new Date().toISOString();await db.doc('link/work').update({at:LK.at})}
+}
+async function linkProj(x){
+  const id=x?.id;if(typeof id!=='string'||!IDS.test(id))return;
+  if(x.d===null)return D.projects.has(id)?db.doc('projects/'+id).delete():null; // only the copy of a project that is gone there. Its tasks stay.
+  const d=projTo(x.d);if(d&&d.h&&d.h!==D.projects.get(id)?.h)return db.doc('projects/'+id).set({...d,id,updated_at:new Date().toISOString()});
+}
+async function linkApply(w){
+  const id=w?.id,t=typeof id==='string'?D.tasks.get(id):null,own=/^wp-[\w-]{1,110}$/.test(id),now=new Date().toISOString();
+  const st=STATUSES.some(x=>x[0]===w?.s)?w.s:'',due=w?.d===''||day(w?.d)?w.d:null,at=typeof w?.at==='string'&&Date.parse(w.at)?w.at:now,done=st==='completed'?now:null,proof=typeof w?.f==='string'?txt(w.f,2000):null;
+  if(!w?.was){
+    const link=linkTo(w?.link);if(t||!own||!st||!link)return;
+    return db.doc('tasks/'+id).set({id,title:link.title,ws:'work',stream:w.n?.stream==='bd'?'bd':'pm',...(!link.p&&isPart(w.n?.part)?{part:w.n.part}:{}),status:st,due:due||'',priority:PRI.some(p=>p[0]===w.n?.pr)?w.n.pr:'medium',recur:'none',notes:'',top:null,created_at:now,updated_at:at,completed_at:done,proof:proof||'',link});
+  }
+  if(!t||(t.ws!=='work'&&!t.link)||t.status!==w.was.s||eff(t)!==w.was.d)return; // it changed here in the meantime: the next round decides
+  const p={};
+  if(st&&st!==t.status){p.status=st;p.completed_at=done}
+  if(due!==null&&due!==eff(t)){p.due=due;p.pull=null}
+  if(proof!==null&&proof!==(t.proof||''))p.proof=proof;
+  if(p.status||'due' in p)p.updated_at=at;
+  if(w.link===null)p.link=null;else{const link=linkTo(w.link);if(link&&link.h!==t.link?.h){p.link=link;if(own&&(!t.link?.title||t.title===t.link.title))p.title=link.title}}
+  if(Object.keys(p).length)return db.doc('tasks/'+id).update(p);
+}
+function linkUi(){const e=$('lkst');if(e)e.outerHTML=linkBar()}
+function linkBar(){
+  const live=LK.st==='live'&&LK.heard&&!LK.err,off=LK.st==='none'||LK.st==='fallback'||LK.st==='blocked',tm=x=>new Date(x).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  return `<div id="lkst" class="lkst" role="status"><span class="tag ${live?'ok':off||LK.err?'acc':''}">${live?'Linked':off?'Not linked here':LK.err?'Retrying':'Connecting'}</span><span class="muted">${live?`Every change reaches your work page, and the other way round. Last check ${esc(tm(LK.heard))}.`:off?'Your projects work here as usual. The work page catches up when you open either page in a browser.':LK.err?'Some changes have not reached the work page yet.':'Reaching your work page…'}</span><a href="${WORK}" target="_blank" rel="noopener">Open the work page</a></div>`;
+}
+/* ---------- Excel folders ----------
+   One zip with two folders. PM: one workbook with products, machines and projects. BD: a folder for each month, and in it one workbook for each task. All from what is here now. */
+let FOLD='',BOOK=null;
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('load'))};document.head.append(s)});
+const bookOf=()=>BOOK?Promise.resolve(BOOK):new Promise((ok,no)=>{let off=null;const t=setTimeout(()=>{off?.();no(new Error('book'))},15000);off=db.doc('book/2027').onSnapshot(s=>{if(!s.exists&&s.metadata?.fromCache)return;clearTimeout(t);BOOK=s.exists?s.data():{};setTimeout(()=>off?.());ok(BOOK)},e=>{clearTimeout(t);no(e)})});
+async function folders(){
+  if(FOLD)return;const say=x=>{FOLD=x;const b=$('fold');if(b){b.textContent=x||'Excel folders';b.disabled=!!x}};
+  if(!db||!loaded.has('tasks')||!loaded.has('projects'))return toast('Your projects are still loading. Try again in a moment.');
+  say('Getting ready…');
+  try{
+    const d=await window.claude?.use?.('downloads').catch(()=>null);if(!d)return toast('Saving files is not possible here. Open the page in a browser.');
+    const book=await bookOf();if(!self.Folders)await load('lib/folders.js');if(!self.ExcelJS)await load('lib/exceljs.min.js').catch(()=>load('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'));
+    const data=await self.Folders.build(self.ExcelJS,self.Folders.model({book,today:today(),views:[...D.projects.keys()].map(pv).filter(Boolean),loose:list('tasks').filter(t=>t.ws==='work'&&streamOf(t)!=='work'&&!pv(t.link?.p)).map(t=>({title:t.title,part:sectionOf(t),st:isDone(t)?t.status==='completed'?2:3:1,due:eff(t),dt:t.completed_at?key(new Date(t.completed_at)):'',pr:t.proof||''}))}),(n,all)=>say(`Building ${n} of ${all}…`));
+    say('Waiting for you to save…');await d.save({filename:'شغل 2027.zip',data});toast('Saved. Use Extract All to open the folders.');
+  }catch(e){if(e?.code!=='declined')toast(e?.code==='rate_limited'?'Too many downloads at once. Wait a minute and try again.':e?.message==='book'?'The product list did not load. Try again.':'The files were not made. Try again.')}
+  finally{say('')}
+}
+const VIEWS={garage:vGarage,today:vToday,tasks:vTasks,projects:vProjects,calendar:vCalendar,habits:vHabits,goals:vGoals,money:vMoney,journal:vJournal,dates:vDates,data:vData};
 
 function setLights(){const t=today();const n=[...D.tasks.values()].filter(x=>x.status!=='completed'&&x.status!=='cancelled'&&x.due&&x.due<=t).length;const l=$('lights');if(!l)return;[...l.children].forEach((e,k)=>e.classList.toggle('on',k<Math.min(5,n)))}
 function drawNav(){
@@ -1041,12 +1389,13 @@ function render(){
   setLights();drawNav();drawBar();face();
   const a=document.activeElement,fid=a?.id,pos=a?.selectionStart;
   if(fid==='jbody')return;
-  const main=$('main');
+  const main=$('main');if(lastTab===S.tab&&typing(main)){LATE=true;return drawSheet()}
   main.classList.toggle('enter',lastTab!==S.tab);lastTab=S.tab;
-  main.innerHTML=VIEWS[S.tab]();
+  redraw(main,VIEWS[S.tab]());
   placeCars(S.carTab!==S.tab);S.carTab=S.tab;focusDraw();
   if(loaded.size===COLS.length||seen)seen=new Set(D.tasks.keys());
   if(fid==='tsearch'){const e=$('tsearch');e?.focus();try{e.setSelectionRange(pos,pos)}catch{}}
+  drawSheet();
 }
 /* the page can stay open for days: move the clock each minute, start fresh on a new day */
 let lastDay=today();
@@ -1150,23 +1499,34 @@ function txForm(t){
   k.onchange=again;again();c.onchange=()=>{own=true};n.oninput=()=>{if(own)return;const ok=[...c.options].map(x=>x.value);c.value=guess(n.value,ok)||ok[ok.length-1]};
 }
 function taskForm(t,preset){
-  const n=!t;t=t||{ws:preset?.ws||(S.scope==='work'?'work':'personal'),status:'todo',priority:'medium',due:preset?.due??(S.view==='myday'?today():''),recur:'none'};
+  const n=!t,v=!n&&t.link?.p?pv(t.link.p):null,step=v?.L.find(x=>x.id===t.link.s);
+  t=t||{ws:preset?.ws||(S.scope==='work'?'work':'personal'),status:'todo',priority:'medium',due:preset?.due??(S.view==='myday'?today():''),recur:'none'};
   const recs=[['none','One and done'],['daily','Daily'],['d:2','Every 2 days'],['weekly','Weekly'],['d:10','Every 10 days'],['d:15','Every 15 days'],['monthly','Monthly']];
   if(t.recur&&!recs.some(r=>r[0]===t.recur))recs.push([t.recur,'Repeats '+recLabel(t.recur)]);
-  openForm(n?'New task':'Edit task',[
+  const sec=n?S.scope!=='work'||!S.stream||S.stream==='all'?'work':S.stream==='pm'?(isPart(S.part)?S.part:'general'):S.stream:sectionOf(t)||'work';
+  /* a step of a project belongs to its project: no section and no repeat of its own */
+  const shown={title:t.title||'',ws:t.ws,status:t.status,sec,priority:t.priority,due:n?t.due:eff(t),time:t.time||'',recur:t.recur||'none',proof:t.proof||'',notes:t.notes||''},alone=!step;
+  openForm(n?'New task':step?'Edit step':'Edit task',[
     {k:'title',label:'Title',v:t.title,req:true,ph:'e.g. Call the bank (ugh)'},
-    {html:'<div class="two">'},{k:'ws',label:'Personal or Work',type:'select',v:t.ws,opts:[['personal','Personal'],['work','Work']]},{k:'status',label:'Status',type:'select',v:t.status,opts:STATUSES},{html:'</div>'},{k:'stream',label:'Work section (work tasks only)',type:'select',v:t.stream||(n&&S.scope==='work'&&S.stream!=='all'&&S.stream)||'work',opts:STREAMS.map(x=>[x[0],x[1]])},{html:'<div class="two">'},
-    {k:'priority',label:'Priority',type:'select',v:t.priority,opts:PRI.map(p=>[p[0],p[1]])},{k:'due',label:'Date',type:'date',v:t.due},{html:'</div><div class="two">'},
-    {k:'time',label:'Time (optional, makes it an event)',type:'time',v:t.time},{k:'recur',label:'Repeats',type:'select',v:t.recur||'none',opts:recs},{html:'</div>'},
-    {k:'every',label:'Or repeat every N days (overrides Repeats)',type:'number',min:1,step:1,ph:'e.g. 3'},
-    {k:'notes',label:'Notes',type:'area',v:t.notes}],
-    async v=>{if(v.title.length<2)return'Give it a real name (2+ letters)';const{every,...rest}=v;if(every){const k=Math.round(+every);if(!(k>=1&&k<=365))return'Repeat every 1 to 365 days';rest.recur='d:'+k}
-      if(rest.recur!=='none'&&!rest.due)return'A repeating task needs a date';const id=t.id||uid();
-      const was=t.status;if(rest.status==='completed'&&was!=='completed')celebrate(null,pick(WINS),50);
-      await save('tasks',id,{...t,...rest,created_at:t.created_at||new Date().toISOString(),completed_at:rest.status==='completed'?(t.completed_at||new Date().toISOString()):null});
+    ...(step?[{html:`<div class="note">Step ${step.i+1} of ${v.L.length} in “<bdi>${esc(v.p.name)}</bdi>”<div style="margin-top:8px"><button type="button" class="s" data-act="sheet" data-id="${esc(v.p.id)}" data-s="${esc(step.id)}">Open all its steps</button></div></div>`}]:[]),
+    {html:'<div class="two">'},...(alone?[{k:'ws',label:'Personal or Work',type:'select',v:t.ws,opts:[['personal','Personal'],['work','Work']]}]:[]),{k:'status',label:'Status',type:'select',v:t.status,opts:STATUSES},{html:'</div>'},...(alone?[{k:'sec',label:'Work section (work tasks only)',type:'select',v:sec,opts:SECTIONS.map(x=>[x[0],x[1]])}]:[]),{html:'<div class="two">'},
+    {k:'priority',label:'Priority',type:'select',v:t.priority,opts:PRI.map(p=>[p[0],p[1]])},{k:'due',label:'Date',type:'date',v:shown.due},{html:'</div><div class="two">'},
+    {k:'time',label:'Time (optional, makes it an event)',type:'time',v:t.time},...(alone?[{k:'recur',label:'Repeats',type:'select',v:t.recur||'none',opts:recs}]:[]),{html:'</div>'},
+    ...(alone?[{k:'every',label:'Or repeat every N days (overrides Repeats)',type:'number',min:1,step:1,ph:'e.g. 3'}]:[]),
+    ...(t.link?[{k:'proof',label:t.status==='cancelled'?'Who decided, and when':'Proof: email, quote or signed order, with its date',v:t.proof}]:[]),
+    {k:'notes',label:'Notes',type:'area',v:t.notes},
+    ...(alone&&!n&&t.ws==='work'&&(t.recur||'none')==='none'&&!isDone(t)?[{html:`<button type="button" class="s" data-act="planit" data-id="${esc(t.id)}" style="justify-self:start">Plan it to the end</button>`}]:[])],
+    async f=>{if(f.title.length<2)return'Give it a real name (2+ letters)';const{every,...rest}=f;if(every){const k=Math.round(+every);if(!(k>=1&&k<=365))return'Repeat every 1 to 365 days';rest.recur='d:'+k}
+      if(rest.recur&&rest.recur!=='none'&&!rest.due)return'A repeating task needs a date';
+      const id=t.id||uid(),live=D.tasks.get(id)||t,was=live.status;if(!n)for(const k in rest)if(rest[k]===shown[k])delete rest[k]; // only what he changed here, so a sync in the meantime is kept
+      if('sec' in rest){const s=rest.sec;delete rest.sec;rest.stream=isPart(s)?'pm':s;rest.part=isPart(s)?s:''}
+      if(rest.due!==undefined&&live.pull)rest.pull=null;
+      const now={...live,...rest},won=now.status==='completed'&&was!=='completed';if(won)celebrate(null,pick(WINS),50);
+      if(!await save('tasks',id,{...now,created_at:live.created_at||new Date().toISOString(),completed_at:now.status==='completed'?(live.completed_at||new Date().toISOString()):null}))return'Not saved. Check your connection and try again.';
       if(n)toast('Added. Pit wall believes in you.');
-      if(rest.status==='completed'&&was!=='completed'&&!n){const nx=nextDue({...t,...rest});if(nx){const id2=uid();await save('tasks',id2,{...t,...rest,id:id2,status:'todo',due:nx,top:null,completed_at:null,created_at:new Date().toISOString()})}}},
-    n?null:()=>del('tasks',t.id));
+      if(step)return void await stepTurn(D.tasks.get(id),was);
+      if(won&&!n){const nx=nextDue(now);if(nx){const id2=uid();await save('tasks',id2,{...bare(now),id:id2,status:'todo',due:nx,top:null,completed_at:null,created_at:new Date().toISOString()})}}},
+    n||step?null:()=>del('tasks',t.id));
 }
 
 /* ---------- events ---------- */
@@ -1182,8 +1542,22 @@ document.addEventListener('click',async e=>{
     case 'myday':S.view='myday';S.scope='all';location.hash='tasks';return;
     case 'goday':S.calView='week';S.wk=null;S.calSel=id;location.hash='calendar';return;
     case 'more':S[id]=!S[id];return render();
-    case 'scope':S.scope=id;return render();
-    case 'stream':S.stream=id;return render();
+    case 'scope':S.scope=id;aim();return render();
+    case 'stream':S.stream=id;aim();return render();
+    case 'part':S.part=id;aim();return render();
+    /* projects */
+    case 'sheet':if($('dlg').open)$('dlg').close();return goStep(id,el.dataset.s);
+    case 'shut':return shutSheet();
+    case 'proj':S.pid=S.pid===id?null:id;S.hit=S.pw=null;return render();
+    case 'pf':S.pf=id;S.pg='all';S.pid=S.hit=S.pw=null;return render();
+    case 'pg':S.pg=id;S.pid=S.hit=S.pw=null;return render();
+    case 'hist':S.hist=S.hist===id?null:id;return render();
+    case 'step':case 'skip':case 'begin':{const v=pv(el.dataset.p),x=v?.L.find(z=>z.id===id);if(!x)return;S.pw=null;if(a==='begin'){const ok=save('tasks',...stepRow(v,x));goStep(v.p.id,x.id);return ok}return stepSet(v,x,a==='skip'?'cancelled':x.st>1?'todo':'completed',el)}
+    case 'proofopen':S.pw=id;render();return document.querySelector(($('sheet').open?'#sheet':'#main')+' input[data-act=proof]')?.focus();
+    case 'editproj':{const v=pv(id);return v&&projForm(v)}
+    case 'newproj':return projForm(null);
+    case 'planit':return t&&projForm(null,t);
+    case 'folders':return folders();
     case 'view':S.view=id;return render();
     case 'hab':case 'habminus':{const h=D.habits.get(id);if(!h)return;const log={...(h.log||{})},tg=h.target||1,before=log[td]||0;log[td]=Math.max(0,before+(a==='hab'?1:-1));if(a==='hab'&&tg===1&&before>=1)log[td]=0;if(before<tg&&log[td]>=tg){const s=streak({...h,log});celebrate(el,s>1?`${s}-day streak! You are on fire.`:'Habit done. Tiny step, big flex.',40)}return save('habits',id,{...h,log})}
     case 'fstart':{if(FOCUS.on){FOCUS.left=Math.max(1,Math.round((FOCUS.end-Date.now())/1000));FOCUS.on=false}else{FOCUS.end=Date.now()+FOCUS.left*1000;FOCUS.on=true;say('Out lap done. Push for '+FOCUS.len+' minutes.')}return focusDraw()}
@@ -1254,10 +1628,10 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='tsearch'){S.q=e.target.value;render()}if(e.target.id==='qtitle')S.qt=e.target.value});
 document.addEventListener('submit',async e=>{
-  if(e.target.id==='quick'){e.preventDefault();const v=$('qtitle').value.trim();if(v.length<2){jump();say('Type a task first. I cannot read minds. Yet.');return}$('qtitle').value=S.qt='';$('qtitle').blur();await save('tasks',uid(),{title:v,ws:$('qws').value==='work'?'work':'personal',status:'todo',priority:'medium',due:today(),recur:'none',created_at:new Date().toISOString()});toast('Added. Pit wall believes in you.')}
+  if(e.target.id==='quick'){e.preventDefault();const v=$('qtitle').value.trim();if(v.length<2){jump();say('Type a task first. I cannot read minds. Yet.');return}$('qtitle').value=S.qt='';$('qtitle').blur();await save('tasks',uid(),{title:v,...placeOf($('qws').value),status:'todo',priority:'medium',due:today(),recur:'none',created_at:new Date().toISOString()});toast('Added. Pit wall believes in you.')}
   if(e.target.id==='jform'){e.preventDefault();const b=$('jbody').value;$('jbody').blur();if(!b.trim())return toast('Write something first');await save('journal',today(),{body:b});toast('Saved. Your secrets are safe with Pit wall.')}
 });
-function route(){const h=location.hash.slice(1);S.tab=VIEWS[h]?h:'today';render();window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),was=S.tab;S.tab=VIEWS[h]?h:'today';if(was!==S.tab)S.hit=S.pw=null;render();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 const hot=window.claude?.hot;
 const start=d=>{setTimeout(()=>$('lights')?.classList.remove('go'),2600);if(d?.S)Object.assign(S,d.S);$('nav').innerHTML=TABS.map(([id,l,p])=>`<a href="#${id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</a>`).join('');$('key').innerHTML=KEY;$('qtitle').value=S.qt||'';$('qws').value=S.qws;hot?.snapshot?.(()=>({S}));route();boot();setTimeout(()=>say(pick(['Pit wall here. Tap me for a radio message.','Radio check. Lights out when you are.','Your life, but organised. Let us go.'])),900)};
